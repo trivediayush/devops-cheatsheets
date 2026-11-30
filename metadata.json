@@ -1,0 +1,6 @@
+{
+  "name": "DevOps Atlas — 2026–2027 Industry Cheatsheets",
+  "description": "Comprehensive DevOps, Cloud, Platform Engineering, SRE, AI, AIOps, and MLOps cheatsheet library combining trivediayush/devops-cheatsheets with 18 new 2026–2027 production guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

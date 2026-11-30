@@ -8,7 +8,7 @@ Most cheatsheets are either too shallow (just commands) or too dense (man-page w
 
 ## What's inside
 
-- **120+ cheatsheets across 20 tracks** covering Platform Engineering, SRE & Reliability, Kubernetes, Cloud, CI/CD, IaC, Observability, Security, DevSecOps, Networking, Linux, AI/GPU Infrastructure, and Programming
+- **140+ cheatsheets across 20 tracks** covering Platform Engineering, SRE & Reliability, Kubernetes, Cloud, CI/CD, IaC, Observability, Security, DevSecOps, Networking, Linux, AI/GPU Infrastructure, and Programming
 - **Daily ops sheets** — the commands you actually type every day
 - **Internals & architecture** — control-plane flows, kernel internals, packet walks, with diagrams
 - **Edge scenarios & war-room playbooks** — production outage cascades, Kubernetes/Cloud/Security edge cases with visual diagrams & answers, and air-gapped deploys

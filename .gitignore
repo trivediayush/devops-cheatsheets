@@ -1,8 +1,8 @@
 node_modules/
-.vitepress/dist/
-.vitepress/cache/
-*.zip
-.vercel/
-.aistudio/
+build/
+dist/
+coverage/
 .DS_Store
-npm-debug.log*
+*.log
+.env*
+!.env.example

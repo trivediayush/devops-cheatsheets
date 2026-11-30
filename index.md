@@ -4,7 +4,7 @@ layout: home
 hero:
   name: DevOps Cheatsheets
   text: Every tool. Every level. Interview-ready.
-  tagline: 120+ command-and-concept cheatsheets for DevOps, Platform & SRE Engineers — from Linux fundamentals to Backstage, Crossplane, Cilium eBPF, Karpenter, SLOs, and GPU clusters. Press Ctrl+K to search anything.
+  tagline: 140+ command-and-concept cheatsheets for DevOps, Platform, SRE & AI Infra Engineers — from Linux fundamentals to Backstage, Crossplane, kro/Kratix, vCluster, Talos, Cilium eBPF, HolmesGPT AIOps, Gateway API Inference (llm-d), SGLang, Kueue/DRA, MCP/A2A, and GPU clusters. Press Ctrl+K to search anything.
   image:
     light: /hero-light.svg
     dark: /hero-dark.svg
@@ -47,49 +47,49 @@ features:
       width: 28
       height: 28
     title: CI/CD Automation
-    details: GitHub Actions, GitLab CI, Dagger, Jenkins, Harness, JFrog and deployment strategies.
+    details: GitHub Actions, GitLab CI, Dagger, Nix Flakes & Devbox hermetic CI, Jenkins, Harness, JFrog and deployment strategies.
     link: /CI-CD/GitHub-Actions
   - icon:
       src: /icons/docker.svg
       width: 28
       height: 28
     title: Containers & Images
-    details: Docker, internals, distroless images, Harbor, Podman and CRI-O.
+    details: Docker, internals, distroless images, Harbor, Podman, CRI-O, SpinKube, wasmCloud and WASI 0.2.
     link: /Containerization/Docker
   - icon:
       src: /icons/kubernetes.svg
       width: 28
       height: 28
     title: Kubernetes
-    details: Workloads, internals, Helm, Kustomize, Gateway API, Karpenter/KEDA, Kyverno/OPA and Falco.
+    details: Workloads, internals, Helm, Kustomize, Gateway API, Karpenter/KEDA, Kyverno/OPA, Falco, Talos Linux and CloudNativePG.
     link: /Kubernetes/Kubernetes
   - icon:
       src: /icons/platform.svg
       width: 28
       height: 28
     title: Platform Engineering
-    details: IDPs & Golden Paths, Backstage, Crossplane, Argo CD, Rollouts, Flux v2, External Secrets and cert-manager.
+    details: IDPs & Golden Paths, Backstage, Crossplane, kro & Kratix, vCluster, Argo CD, Rollouts, Flux v2, External Secrets and cert-manager.
     link: /Platform-Engineering/Platform-Engineering-and-IDP
   - icon:
       src: /icons/terraform.svg
       width: 28
       height: 28
     title: Infrastructure as Code
-    details: Terraform, OpenTofu, Terragrunt, Pulumi, Ansible, Chef and Puppet.
+    details: Terraform, OpenTofu, Terragrunt, Terramate, Spacelift, Pulumi, Ansible, Chef and Puppet.
     link: /Infrastructure-Management/Terraform
   - icon:
       src: /icons/aws.svg
       width: 28
       height: 28
     title: Cloud
-    details: AWS, Azure, GCP, VPC/IPv4 subnetting plus Terraform and Kubernetes on AWS.
+    details: AWS, Azure, GCP, EKS Auto Mode & GKE Autopilot, VPC Lattice, VPC/IPv4 subnetting, Terraform and Kubernetes on AWS.
     link: /Cloud/AWS
   - icon:
       src: /icons/istio.svg
       width: 28
       height: 28
     title: Networking & Service Mesh
-    details: Cilium & eBPF (Hubble, Tetragon), Istio, Linkerd, Envoy and Consul.
+    details: Cilium & eBPF (Hubble, Tetragon), Istio, Linkerd, Envoy, Envoy AI Gateway, kgateway and Consul.
     link: /Networking/Cilium-and-eBPF
   - icon:
       src: /icons/nginx.svg
@@ -110,28 +110,28 @@ features:
       width: 28
       height: 28
     title: Observability
-    details: MELT, RED/USE frameworks, OpenTelemetry and the Grafana LGTM+P stack (Loki, Tempo, Mimir, Alloy, Pyroscope).
+    details: MELT, RED/USE, OpenTelemetry, Grafana LGTM+P, Beyla/Tetragon eBPF profiling, ClickHouse, VictoriaMetrics and HyperDX.
     link: /Observability/Observability-Concepts
   - icon:
       src: /icons/sre.svg
       width: 28
       height: 28
     title: SRE & Reliability
-    details: SLIs/SLOs & burn-rate alerts, incident command, blameless postmortems, Chaos Mesh, Velero DR and k6 load testing.
+    details: SLIs/SLOs, OpenSLO & Sloth burn rates, AIOps (HolmesGPT, K8sGPT, Keep), incident command, Chaos Mesh, Velero DR and k6.
     link: /SRE/SLIs-SLOs-and-Error-Budgets
   - icon:
       src: /icons/security.svg
       width: 28
       height: 28
     title: Security
-    details: IAM, Zero-Trust & SPIFFE/SPIRE, EKS Pod Identity, OIDC, Trivy, Snyk, SonarQube, AquaSec and Vault.
+    details: IAM, Zero-Trust, SPIFFE/SPIRE & OpenBao, EKS Pod Identity, OIDC, Trivy, Snyk, SonarQube, AquaSec and Vault.
     link: /Security/IAM-and-Identity
   - icon:
       src: /icons/devsecops.png
       width: 28
       height: 28
     title: DevSecOps
-    details: SAST, DAST, SCA, secrets, IaC security, Syft/Grype, Sigstore and SLSA.
+    details: SAST, DAST, SCA, secrets, IaC security, Syft/Grype, Sigstore, SLSA, OpenVEX, GUAC and AI-BOMs.
     link: /DevSecOps/DevSecOps
   - icon:
       src: /icons/edge-scenarios.svg
@@ -145,7 +145,7 @@ features:
       width: 28
       height: 28
     title: AI, GenAI & FinOps
-    details: AI fundamentals, LLMs/RAG/agents, GPU & vLLM Kubernetes infrastructure, AIOps, MLOps and FinOps.
+    details: AI fundamentals, GPU/vLLM/SGLang & llm-d inference, Kueue/DRA, KubeRay & SkyPilot, MCP/A2A sandboxing, OTel GenAI evals, AIOps/MLOps and AI FinOps (OpenCost/FOCUS).
     link: /AI-ML/AI-Fundamentals
   - icon:
       src: /icons/agile.svg
