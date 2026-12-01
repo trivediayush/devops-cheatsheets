@@ -68,7 +68,7 @@ onBeforeUnmount(() => {
             <span class="tabular-nums">{{ totalCount }}</span>
             <span> tracks</span>
             <span aria-hidden="true"> · </span>
-            <span>120+ cheatsheets</span>
+            <span>140+ cheatsheets</span>
           </p>
         </div>
 

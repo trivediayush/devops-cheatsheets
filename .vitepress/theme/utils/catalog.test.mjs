@@ -55,3 +55,26 @@ test('returns zero matches for unknown terms', () => {
   const results = filterCategories(sampleFeatures, { track: 'all', query: 'nonexistent-tool-xyz' })
   assert.equal(countVisible(results), 0)
 })
+
+test('matches newly added 2026-2027 industry tools across AI, AIOps, Platform, SRE, Cloud and DevSecOps', () => {
+  const checks = [
+    ['llm-d', 'AI, GenAI & FinOps'],
+    ['skypilot', 'AI, GenAI & FinOps'],
+    ['holmesgpt', 'SRE & Reliability'],
+    ['clickhouse', 'Observability'],
+    ['kratix', 'Platform Engineering'],
+    ['talos', 'Kubernetes'],
+    ['spinkube', 'Containers & Images'],
+    ['openbao', 'Security'],
+    ['openvex', 'DevSecOps'],
+    ['kgateway', 'Networking & Service Mesh'],
+    ['terramate', 'Infrastructure as Code'],
+  ]
+
+  for (const [query, expectedTitle] of checks) {
+    const results = filterCategories(sampleFeatures, { track: 'all', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.ok(matched.includes(expectedTitle), `Expected "${query}" to match "${expectedTitle}", got ${JSON.stringify(matched)}`)
+  }
+})
+
