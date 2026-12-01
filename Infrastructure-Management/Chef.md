@@ -1,7 +1,7 @@
-# 🧑‍🍳 Chef Cheat Sheet
+# Chef Cheat Sheet
 
 
-## 📘 Introduction
+## Introduction
 
 Chef (now part of Progress) is a powerful **Infrastructure as Code (IaC)** and configuration management tool written in Ruby and Erlang. It automates the process of provisioning, configuring, and maintaining servers and hybrid cloud infrastructure.
 
@@ -9,9 +9,9 @@ Chef operates under an **agent-server** (Chef Infra Server + Chef Infra Client) 
 
 ---
 
-## 🟢 Beginner Level
+## Beginner Level
 
-### 🔹 Key Concepts
+### Key Concepts
 
 * **Node**: A physical server, virtual machine, or container managed by Chef Infra Client.
 * **Cookbook**: The fundamental unit of distribution and configuration containing recipes, attributes, templates, and files.
@@ -22,32 +22,32 @@ Chef operates under an **agent-server** (Chef Infra Server + Chef Infra Client) 
 
 ---
 
-## 🍳 Chef Commands Quick Reference
+## Chef Commands Quick Reference
 
 <details>
 <summary>🟢 Beginner Commands (Click to Expand)</summary>
 
-### 🔹 Check Version
+### Check Version
 
 ```bash
 chef -v
 chef-client -v
 ```
 
-### 🔹 Generate Cookbook & Recipe
+### Generate Cookbook & Recipe
 
 ```bash
 chef generate cookbook my_cookbook
 chef generate recipe my_cookbook default
 ```
 
-### 🔹 Run Chef Client (Local Mode)
+### Run Chef Client (Local Mode)
 
 ```bash
 chef-client --local-mode --runlist 'recipe[my_cookbook]'
 ```
 
-### 🔹 Lint with Cookstyle
+### Lint with Cookstyle
 
 ```bash
 cookstyle
@@ -61,20 +61,20 @@ cookstyle -a   # Auto-correct linting errors
 <details>
 <summary>🟡 Intermediate Commands (Click to Expand)</summary>
 
-### 🔹 Knife Bootstrap Node
+### Knife Bootstrap Node
 
 ```bash
 knife bootstrap 192.168.1.50 -U ubuntu --sudo -N web-node-01 -r 'recipe[my_cookbook]'
 ```
 
-### 🔹 Upload Cookbooks to Server
+### Upload Cookbooks to Server
 
 ```bash
 knife cookbook upload my_cookbook
 knife cookbook list
 ```
 
-### 🔹 Node & Role Management
+### Node & Role Management
 
 ```bash
 knife node show web-node-01
@@ -83,7 +83,7 @@ knife role list
 knife role show webserver
 ```
 
-### 🔹 Run Chef Client Remotely
+### Run Chef Client Remotely
 
 ```bash
 knife ssh 'name:web-node-*' 'sudo chef-client' -x ubuntu
@@ -96,14 +96,14 @@ knife ssh 'name:web-node-*' 'sudo chef-client' -x ubuntu
 <details>
 <summary>🔴 Advanced Commands (Click to Expand)</summary>
 
-### 🔹 Knife Search
+### Knife Search
 
 ```bash
 knife search node 'role:webserver AND platform:ubuntu'
 knife search node 'ohai_time:[* TO 1600000000]'
 ```
 
-### 🔹 Data Bags
+### Data Bags
 
 ```bash
 knife data bag create secrets
@@ -111,7 +111,7 @@ knife data bag from file secrets db_creds.json --secret-file /path/to/encrypted_
 knife data bag show secrets db_creds
 ```
 
-### 🔹 Policyfiles
+### Policyfiles
 
 ```bash
 chef install Policyfile.rb
@@ -119,7 +119,7 @@ chef update Policyfile.rb
 chef push production Policyfile.lock.json
 ```
 
-### 🔹 Automated Testing (ChefSpec & Test Kitchen)
+### Automated Testing (ChefSpec & Test Kitchen)
 
 ```bash
 chef exec rspec                               # Run ChefSpec unit tests
@@ -131,9 +131,9 @@ kitchen converge && kitchen verify            # Fast development iteration
 
 ---
 
-## 🛠️ Installation & Setup
+## Installation & Setup
 
-### 🔹 Install Chef Workstation
+### Install Chef Workstation
 
 Chef Workstation includes the Chef CLI, Knife, Test Kitchen, Cookstyle, InSpec, and embedded Ruby.
 
@@ -150,9 +150,9 @@ chef -v
 
 ---
 
-## 📦 Cookbooks & Core Resources
+## Cookbooks & Core Resources
 
-### 🔹 Generate Cookbook
+### Generate Cookbook
 
 ```bash
 chef generate cookbook my_cookbook
@@ -175,7 +175,7 @@ my_cookbook/
 └── test/
 ```
 
-### 🔹 Core Resource Examples
+### Core Resource Examples
 
 ```ruby
 # recipes/default.rb
@@ -201,11 +201,11 @@ end
 
 ---
 
-## 🔔 Notifications & Subscriptions
+## Notifications & Subscriptions
 
 Notifications allow resources to communicate changes and trigger actions on other resources (e.g. restart a service when its configuration file updates).
 
-### 🔹 Forward Notification (`notifies`)
+### Forward Notification (`notifies`)
 
 ```ruby
 template '/etc/nginx/nginx.conf' do
@@ -219,7 +219,7 @@ service 'nginx' do
 end
 ```
 
-### 🔹 Reverse Notification (`subscribes`)
+### Reverse Notification (`subscribes`)
 
 ```ruby
 service 'nginx' do
@@ -230,9 +230,9 @@ end
 
 ---
 
-## 🟡 Intermediate Level
+## Intermediate Level
 
-### 🔸 Attributes & Precedence
+### Attributes & Precedence
 
 Attributes are variables defined across cookbooks, environments, or roles.
 
@@ -261,7 +261,7 @@ end
 
 ---
 
-### 🔸 Templates (Embedded Ruby - ERB)
+### Templates (Embedded Ruby - ERB)
 
 Create dynamic configuration files based on node attributes:
 
@@ -297,7 +297,7 @@ end
 
 ---
 
-### 🔸 Data Bags & Encrypted Secrets
+### Data Bags & Encrypted Secrets
 
 Data bags store global JSON data accessible by any node in your infrastructure.
 
@@ -326,9 +326,9 @@ end
 
 ---
 
-## 🔴 Advanced Level
+## Advanced Level
 
-### 🔹 Modern Custom Resources (Chef 17/18)
+### Modern Custom Resources (Chef 17/18)
 
 Custom resources allow you to build reusable domain-specific abstractions.
 
@@ -373,7 +373,7 @@ end
 
 ---
 
-### 🔹 Policyfiles (Modern Replacement for Roles & Environments)
+### Policyfiles (Modern Replacement for Roles & Environments)
 
 Policyfiles lock cookbook dependencies and run-lists into an immutable, versioned artifact (`Policyfile.lock.json`).
 
@@ -400,7 +400,7 @@ chef push production Policyfile.lock.json
 
 ---
 
-### 🔹 Testing with InSpec & Test Kitchen
+### Testing with InSpec & Test Kitchen
 
 File: `.kitchen.yml`:
 
@@ -450,7 +450,7 @@ end
 
 ---
 
-## 📌 Best Practices
+## Best Practices
 
 1. **Always enable `unified_mode true`**: Ensures execution phase matches compile phase behavior in modern Chef.
 2. **Lint with Cookstyle**: Run `cookstyle` before committing code to enforce RuboCop and Chef standards.
@@ -460,7 +460,7 @@ end
 
 ---
 
-## 📚 Learning Resources
+## Learning Resources
 
 * 🔗 [Official Chef Documentation](https://docs.chef.io/)
 * 📦 [Chef Supermarket (Community Cookbooks)](https://supermarket.chef.io/)

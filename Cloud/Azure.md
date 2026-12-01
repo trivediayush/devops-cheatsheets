@@ -1,4 +1,4 @@
-# 🔷 Azure Cheatsheet
+# Azure Cheatsheet
 
 <!-- <p align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Microsoft_Azure.svg" height="90"></p> -->
 
@@ -24,7 +24,7 @@ az group list --output table
 
 ## **2. Core Compute Services**
 
-### 🔹 Azure Virtual Machines (VMs)
+### Azure Virtual Machines (VMs)
 
 ```bash
 # Create a Resource Group
@@ -43,7 +43,7 @@ az vm create \
 az vm open-port --resource-group rg-production --name web-vm-01 --port 80
 ```
 
-### 🔹 Azure Container Apps (Serverless Containers)
+### Azure Container Apps (Serverless Containers)
 
 Built on Kubernetes, KEDA, and Envoy. Run microservices and background jobs without managing Kubernetes clusters:
 
@@ -66,7 +66,7 @@ az containerapp create \
   --max-replicas 10
 ```
 
-### 🔹 Azure Kubernetes Service (AKS)
+### Azure Kubernetes Service (AKS)
 
 ```bash
 # Create an AKS cluster with managed system identity and Azure CNI
@@ -87,7 +87,7 @@ az aks get-credentials --resource-group rg-production --name prod-aks-cluster
 
 ## **3. Storage Services**
 
-### 🔹 Azure Blob Storage
+### Azure Blob Storage
 
 Scalable object storage for unstructured data:
 
@@ -119,7 +119,7 @@ az storage blob upload \
 
 ## **4. Managed Databases**
 
-### 🔹 Azure Database for PostgreSQL / MySQL (Flexible Server)
+### Azure Database for PostgreSQL / MySQL (Flexible Server)
 
 > [!IMPORTANT]
 > **Architecture Note**: Azure Single Server is retired. Always deploy **Flexible Server** for zone-redundant high availability, burstable compute, and custom maintenance windows.
@@ -138,7 +138,7 @@ az postgres flexible-server create \
   --admin-password "StrongP@ssw0rd123!"
 ```
 
-### 🔹 Azure Cosmos DB (Multi-Model Globally Distributed DB)
+### Azure Cosmos DB (Multi-Model Globally Distributed DB)
 
 ```bash
 # Create Cosmos DB account with serverless capacity mode
@@ -180,7 +180,7 @@ az network nsg rule create \
 
 ## **6. Identity, Security & Governance**
 
-### 🔹 Microsoft Entra ID (Formerly Azure Active Directory / AAD)
+### Microsoft Entra ID (Formerly Azure Active Directory / AAD)
 
 Microsoft's enterprise cloud identity and access management service.
 
@@ -198,7 +198,7 @@ az role assignment create \
   --resource-group rg-production
 ```
 
-### 🔹 Managed Identities (Zero Credential Leaks)
+### Managed Identities (Zero Credential Leaks)
 
 Enable a System-Assigned Managed Identity on a VM so it can access Azure Key Vault without hardcoded credentials:
 
@@ -213,7 +213,7 @@ az keyvault set-policy \
   --secret-permissions get list
 ```
 
-### 🔹 Microsoft Defender for Cloud (Formerly Azure Security Center)
+### Microsoft Defender for Cloud (Formerly Azure Security Center)
 
 Continuously assesses cloud resource posture and generates Secure Score recommendations.
 
@@ -371,7 +371,7 @@ az monitor metrics alert create --name high-cpu --resource-group rg-prod ...
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Microsoft Azure Documentation](https://learn.microsoft.com/azure/)
 * 📦 [Azure Architecture Center](https://learn.microsoft.com/azure/architecture/)

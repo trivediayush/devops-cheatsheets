@@ -1,4 +1,4 @@
-# ☁️ Cloud, IaC, Security & AI/GPU Edge Cases — Playbook & Answers
+# Cloud, IaC, Security & AI/GPU Edge Cases — Playbook & Answers
 
 Cloud platforms, IaC state files, IAM evaluation rules, telemetry pipelines, and GPU clusters have notoriously sharp edges. Here are **10 high-stakes 2026 production edge cases** with architecture flows, diagnostic commands, and exact recovery answers.
 
@@ -183,7 +183,7 @@ Only the **AWS Account Root User** (which cannot be blocked by an S3 bucket poli
 
 ---
 
-## **📚 Practice & Related Playbooks**
+## **Practice & Related Playbooks**
 
 - 🧪 [Practice Live Cloud & Security Scenarios — practice.atrivedi.online](https://practice.atrivedi.online/)
 - 🔥 [Production Outage Scenarios](./Production-Outage-Scenarios.md)

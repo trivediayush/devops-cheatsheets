@@ -1,4 +1,4 @@
-# 🔑 Secrets Scanning Cheatsheet
+# Secrets Scanning Cheatsheet
 
 **Secrets scanning** detects API keys, tokens, private keys, and passwords committed to source control — **before** attackers find them (public repos get scraped within minutes of a leak). Tools: **Gitleaks**, **TruffleHog**, and **detect-secrets**.
 
@@ -39,7 +39,7 @@ gitleaks git --log-opts="main..HEAD" .
 gitleaks dir . --report-format json --report-path gitleaks.json --exit-code 1
 ```
 
-### 🔹 Pre-commit Hook
+### Pre-commit Hook
 
 ```yaml
 # .pre-commit-config.yaml
@@ -50,7 +50,7 @@ repos:
       - id: gitleaks
 ```
 
-### 🔹 Custom Config (`.gitleaks.toml`)
+### Custom Config (`.gitleaks.toml`)
 
 ```toml
 title = "gitleaks config"
@@ -158,7 +158,7 @@ git filter-repo --path secrets.env --invert-paths --force
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Gitleaks Documentation](https://github.com/gitleaks/gitleaks)
 * 📦 [TruffleHog Documentation](https://github.com/trufflesecurity/trufflehog)

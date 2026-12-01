@@ -1,4 +1,4 @@
-# 🦊 GitLab Cheatsheet
+# GitLab Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/gitlab" height="90"></p> -->
 
@@ -21,7 +21,7 @@
 
 ## **2. Account & SSH Key Setup**
 
-### 🔹 Generate Modern Ed25519 SSH Key
+### Generate Modern Ed25519 SSH Key
 
 Ed25519 is the modern cryptographic standard offering superior security and speed over legacy RSA:
 
@@ -41,7 +41,7 @@ Add your public key (`cat ~/.ssh/id_ed25519.pub`) to GitLab:
 
 ## **3. Modern GitLab CI/CD (`.gitlab-ci.yml`)**
 
-### 🔹 Modern Pipeline: `rules`, DAG Pipelines (`needs`), and Caching
+### Modern Pipeline: `rules`, DAG Pipelines (`needs`), and Caching
 
 > [!IMPORTANT]
 > **Modern Syntax Update**: The legacy `only` and `except` keywords are deprecated. Always use **`rules:`** to control job execution.
@@ -256,7 +256,7 @@ glab ci trace <job-id>
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official GitLab Documentation](https://docs.gitlab.com/)
 * 📜 [GitLab CI/CD Keyword Reference](https://docs.gitlab.com/ee/ci/yaml/)

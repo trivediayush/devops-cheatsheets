@@ -1,4 +1,4 @@
-# 🐍 Python Cheatsheet
+# Python Cheatsheet
 
 **Python** — the language of automation, data, and glue code. Readable by design, batteries-included stdlib, and the default scripting choice for ops, data engineering, ML, and backend services.
 
@@ -309,7 +309,7 @@ if __name__ == "__main__":
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Python Tutorial](https://docs.python.org/3/tutorial/)
 * 📦 [Real Python](https://realpython.com/)

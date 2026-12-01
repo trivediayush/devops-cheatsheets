@@ -1,4 +1,4 @@
-# 🎯 SLIs, SLOs & Error Budgets (SRE Math) Cheatsheet
+# SLIs, SLOs & Error Budgets (SRE Math) Cheatsheet
 
 **Site Reliability Engineering (SRE)** replaces gut feelings ("is prod healthy?") with quantitative reliability engineering. **SLIs** measure user happiness, **SLOs** set the target reliability bar, and **Error Budgets** govern the exact balance between shipping features fast and investing in stability.
 

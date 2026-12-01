@@ -1,4 +1,4 @@
-# 🐧 Linux Distributions — The Production Set
+# Linux Distributions — The Production Set
 
 **Only the distros you'll meet in production** — what they are, their package managers, install commands, and the daily errors each one actually throws.
 
@@ -135,7 +135,7 @@ command -v apt dnf apk zypper        # which family
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Debian Admin Handbook](https://www.debian.org/doc/manuals/debian-handbook/)
 * 📦 [RHEL Docs](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/)

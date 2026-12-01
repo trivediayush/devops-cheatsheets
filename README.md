@@ -1,4 +1,4 @@
-# 🚀 DevOps Tools Cheatsheet Collection  
+# DevOps Tools Cheatsheet Collection
 
 ![DevOps Cheatsheet]
 
@@ -14,7 +14,7 @@ Welcome to the **DevOps Tools Cheatsheet Collection** – your go-to resource fo
 
 ---
 
-## 🌐 Browse as a Website
+## Browse as a Website
 
 > [!TIP]
 >
@@ -31,7 +31,7 @@ Welcome to the **DevOps Tools Cheatsheet Collection** – your go-to resource fo
 
 ---
 
-## 📂 Repository Overview  
+## Repository Overview
 
 🔎 **Navigate the directory structure to find the tools you need:**  
 
@@ -168,9 +168,9 @@ Welcome to the **DevOps Tools Cheatsheet Collection** – your go-to resource fo
 
 ---
 
-## 📚 Cheatsheet Categories  
+## Cheatsheet Categories
 
-### 🔄 **CI/CD Automation**  
+### **CI/CD Automation**
 
 Boost deployment speed with continuous integration & continuous deployment:  
 🚀 [Jenkins](./CI-CD/Jenkins.md)  
@@ -179,7 +179,7 @@ Boost deployment speed with continuous integration & continuous deployment:
 🚀 [CircleCI](./CI-CD/CircleCI.md)  
 🚀 [Deployment Strategies](./CI-CD/Deployment-Strategies.md)  
 
-### 🐳 **Containers & Images**  
+### **Containers & Images**
 
 Build, manage, and deploy containers effortlessly:  
 🔹 [Docker](./Containerization/Docker.md)  
@@ -190,7 +190,7 @@ Build, manage, and deploy containers effortlessly:
 🔹 [Docker Architecture](./Containerization/Docker-Architecture.md)  
 🔹 [Docker Daily Ops](./Containerization/Docker-Daily-Ops.md)  
 
-### ☸️ **Kubernetes**  
+### **Kubernetes**
 
 Orchestration from first pod to production-grade operations:  
 ☸️ [Kubernetes](./Kubernetes/Kubernetes.md)  
@@ -202,14 +202,14 @@ Orchestration from first pod to production-grade operations:
 ☸️ [Helm](./Kubernetes/Helm.md)  
 ☸️ [OpenShift](./Kubernetes/OpenShift.md)  
 
-### 🌐 **Web Servers & Hosting**  
+### **Web Servers & Hosting**
 
 Front the internet and fix what's broken:  
 🌐 [Nginx](./Hosting/Nginx.md)  
 🌐 [Web Server Errors](./Hosting/Web-Server-Errors.md)  
 🌐 [Hosting Platforms](./Hosting/Hosting-Platforms.md)  
 
-### 📊 **Monitoring & Observability**  
+### **Monitoring & Observability**
 
 Track system health, logs, and performance metrics:  
 📈 [Prometheus](./Monitoring/Prometheus.md)  
@@ -219,7 +219,7 @@ Track system health, logs, and performance metrics:
 📈 [Nagios](./Monitoring/Nagios.md)  
 📈 [CloudWatch](./Monitoring/CloudWatch.md)  
 
-### 🔐 **Security & Compliance**  
+### **Security & Compliance**
 
 Ensure security best practices and vulnerability scanning:  
 🛡️ [Trivy](./Security/Trivy.md)  
@@ -228,7 +228,7 @@ Ensure security best practices and vulnerability scanning:
 🛡️ [HashiCorp Vault](./Security/HashiCorp-Vault.md)  
 🛡️ [IAM & Identity](./Security/IAM-and-Identity.md)
 
-### 🛡️ **DevSecOps**
+### **DevSecOps**
 
 Shift-left security: scanning, secrets, policy-as-code, and pipeline gates:
 🔒 [DevSecOps Overview](./DevSecOps/DevSecOps.md)  
@@ -242,7 +242,7 @@ Shift-left security: scanning, secrets, policy-as-code, and pipeline gates:
 🔒 [SLSA — Build Provenance](./DevSecOps/SLSA.md)  
 🔒 [Syft & Grype — SBOM & Scanning](./DevSecOps/Syft-and-Grype.md)  
 
-### 🔖 **Version Control & GitOps**  
+### **Version Control & GitOps**
 
 Efficiently manage repositories and collaboration:  
 📂 [GitLab](./Version-Control/GitLab.md)  
@@ -251,13 +251,13 @@ Efficiently manage repositories and collaboration:
 📂 [Gerrit](./Version-Control/Gerrit.md)  
 📂 [GitOps](./Version-Control/GitOps.md)  
 
-### 🧭 **Application Lifecycle Management**
+### **Application Lifecycle Management**
 
 Plan, track, review, and ship from one platform:
 🧭 [Tuleap](./ALM/Tuleap.md)  
 🧭 [Jira](./ALM/Jira.md)  
 
-### 🎯 **Interview Prep**
+### **Interview Prep**
 
 Tiered Q&A and revision notes to survive interview grilling at every level:
 🎯 [Fresher (0–1 years)](./Interview-Prep/Fresher-0-to-1-Years.md)  
@@ -266,7 +266,7 @@ Tiered Q&A and revision notes to survive interview grilling at every level:
 🎯 [Senior (5+ years)](./Interview-Prep/Senior-5-Plus-Years.md)  
 🎯 [Rapid-Fire Revision](./Interview-Prep/Rapid-Fire-Revision.md)  
 
-### 🧱 **Fundamentals**
+### **Fundamentals**
 
 The layer under every tool — internals, not textbook theory:
 🧱 [Linux Internals](./Fundamentals/Linux-Internals.md)  
@@ -277,19 +277,19 @@ The layer under every tool — internals, not textbook theory:
 🧱 [Nano](./Fundamentals/Nano.md)  
 🧱 [Modern DevOps Stack](./Fundamentals/Modern-DevOps-Stack.md)  
 
-### 📈 **Observability**
+### **Observability**
 
 Concepts, vocabulary, and instrumentation — beyond tools:
 📈 [Observability Concepts](./Observability/Observability-Concepts.md)  
 📈 [OpenTelemetry](./Observability/OpenTelemetry.md)  
 
-### 🧩 **Edge Scenarios**
+### **Edge Scenarios**
 
 Real-world situations nobody teaches until you've hit them:
 🧩 [Air-Gapped & Offline Deployments](./Edge-Scenarios/Air-Gapped-Deployments.md)  
 🧩 [Real-World Scenario Bank](./Edge-Scenarios/Real-World-Scenarios.md)  
 
-### 🤖 **AI, GenAI & FinOps**
+### **AI, GenAI & FinOps**
 
 AI fundamentals for infrastructure engineers plus cloud cost engineering:
 🤖 [AI Fundamentals](./AI-ML/AI-Fundamentals.md)  
@@ -298,14 +298,14 @@ AI fundamentals for infrastructure engineers plus cloud cost engineering:
 🤖 [Using LLMs for DevOps](./AI-ML/Using-LLMs-for-DevOps.md)  
 🤖 [FinOps](./AI-ML/FinOps.md)  
 
-### 💻 **Programming**
+### **Programming**
 
 The languages DevOps is written in — scripting to shipping binaries:
 💻 [Python](./Programming/Python.md)  
 💻 [Go](./Programming/Go.md)  
 💻 [Bash](./Programming/Bash.md)  
 
-### ☁️ **Cloud Services**  
+### **Cloud Services**
 
 Provision and manage cloud resources:  
 ☁️ [AWS](./Cloud/AWS.md)  
@@ -314,7 +314,7 @@ Provision and manage cloud resources:
 ☁️ [Terraform](./Cloud/Terraform-on-AWS.md)  
 ☁️ [Kubernetes on AWS](./Cloud/Kubernetes-on-AWS.md)  
 
-### 🌐 **Networking & Service Mesh**  
+### **Networking & Service Mesh**
 
 Enhance connectivity, security, and service discovery:  
 🌍 [Istio](./Networking/Istio.md)  
@@ -322,7 +322,7 @@ Enhance connectivity, security, and service discovery:
 🌍 [Consul](./Networking/Consul.md)  
 🌍 [Linkerd](./Networking/Linkerd.md)  
 
-### ⚙️ **Infrastructure as Code (IaC)**
+### **Infrastructure as Code (IaC)**
 
 Automate the provisioning and management of your infrastructure:  
 📂 [Terraform](./Infrastructure-Management/Terraform.md)  
@@ -332,7 +332,7 @@ Automate the provisioning and management of your infrastructure:
 
 ---
 
-## 👥 Who Should Use This?  
+## Who Should Use This?
 
 > [!IMPORTANT]
 >
@@ -345,7 +345,7 @@ Automate the provisioning and management of your infrastructure:
 
 ---
 
-## 🛠️ How to Use This Repository
+## How to Use This Repository
 
 > [!NOTE]
 >
@@ -355,7 +355,7 @@ Automate the provisioning and management of your infrastructure:
 
 ---
 
-## 🤝 Contributions Welcome!  
+## Contributions Welcome!
 
 💡 This is a **community-driven project**! If you have insights, fixes, or new tools to share, your contributions are **highly valued**.  
 
@@ -363,14 +363,14 @@ Automate the provisioning and management of your infrastructure:
 
 ---
 
-## 📢 Stay Updated  
+## Stay Updated
 
 🔔 **Regular updates** keep this collection **relevant and practical**.  
 ⭐ **Star this repository** to stay updated!  
 
 ---
 
-## 🛠️ Author & Community  
+## Author & Community
 
 This project is crafted with 💡 by .  
 Your feedback is always welcome! Let's build together. 🚀  
@@ -383,7 +383,7 @@ Your feedback is always welcome! Let's build together. 🚀
 
 ---
 
-## ⭐ Support the Project  
+## Support the Project
 
 If this helped you, consider:  
 ✅ **Starring** ⭐ this repository  
@@ -391,7 +391,7 @@ If this helped you, consider:
 
 ---
 
-## 🔥 Take Your DevOps Game to the Next Level with This Cheatsheet Collection! 🚀
+## Take Your DevOps Game to the Next Level with This Cheatsheet Collection!
 
-### 📢 Stay Connected  
+### Stay Connected
 

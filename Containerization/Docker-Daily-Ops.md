@@ -1,4 +1,4 @@
-# 🛠️ Docker Daily Ops — Commands, Troubleshooting, Volumes & Networking
+# Docker Daily Ops — Commands, Troubleshooting, Volumes & Networking
 
 **The Docker you use every day.** Container lifecycle, the issue-solving table, volume ops, and network debugging — the practical half of the Docker pages.
 
@@ -178,7 +178,7 @@ docker run -d \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Docker CLI Reference](https://docs.docker.com/reference/cli/docker/)
 * 📦 [Docker Storage Docs](https://docs.docker.com/storage/)

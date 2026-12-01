@@ -1,4 +1,4 @@
-# 🪪 Zero-Trust & Workload Identity (SPIFFE/SPIRE, OIDC & Pod Identity) Cheatsheet
+# Zero-Trust & Workload Identity (SPIFFE/SPIRE, OIDC & Pod Identity) Cheatsheet
 
 In 2026, **static long-lived credentials (`AWS_ACCESS_KEY_ID`, JSON service account keys, shared API tokens) are obsolete and an audit failure**. Modern platforms identify every pod, CI job, and VM cryptographically using **short-lived, automatically rotated workload identities** (**SPIFFE/SPIRE**, **AWS EKS Pod Identity**, **GCP Workload Identity Federation**, **GitHub OIDC**).
 

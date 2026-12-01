@@ -1,4 +1,4 @@
-# 🔍 Trivy Cheatsheet
+# Trivy Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/trivy" height="90"></p> -->
 
@@ -9,7 +9,7 @@
 
 ## **1. Installation Quickstart**
 
-### 🔹 Linux (Modern Debian / Ubuntu)
+### Linux (Modern Debian / Ubuntu)
 
 ```bash
 sudo apt-get install -y wget apt-transport-https gnupg
@@ -21,7 +21,7 @@ sudo apt-get update
 sudo apt-get install -y trivy
 ```
 
-### 🔹 macOS & Docker
+### macOS & Docker
 
 ```bash
 # macOS via Homebrew
@@ -116,7 +116,7 @@ trivy image --ignorefile .trivyignore my-app:latest
 
 ## **6. CI/CD Integration Examples**
 
-### 🔹 GitHub Actions Workflow
+### GitHub Actions Workflow
 
 ```yaml
 name: Security Scan
@@ -143,7 +143,7 @@ jobs:
           severity: 'CRITICAL,HIGH'
 ```
 
-### 🔹 GitLab CI (`.gitlab-ci.yml`)
+### GitLab CI (`.gitlab-ci.yml`)
 
 ```yaml
 trivy_scan:
@@ -186,7 +186,7 @@ trivy clean --scan-cache
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Trivy Documentation](https://aquasecurity.github.io/trivy/latest/)
 * 📦 [Trivy GitHub Repository](https://github.com/aquasecurity/trivy)

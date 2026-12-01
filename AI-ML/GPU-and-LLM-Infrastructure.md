@@ -1,4 +1,4 @@
-# 🧠 GPU & LLM Infrastructure on Kubernetes (AI Platform Engineering) Cheatsheet
+# GPU & LLM Infrastructure on Kubernetes (AI Platform Engineering) Cheatsheet
 
 In 2026, running **AI/LLM inference and training on Kubernetes** is one of the highest-impact specialties in DevOps, Platform, and SRE engineering. GPUs cost `$2–$40+/hour` per node — making **GPU scheduling (MIG, Time-Slicing, DRA)**, **high-throughput serving (vLLM, LeaderWorkerSet)**, **LLM-specific SLOs (TTFT/ITL)**, and **DCGM observability** mandatory platform skills.
 

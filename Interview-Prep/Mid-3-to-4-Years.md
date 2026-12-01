@@ -1,4 +1,4 @@
-# 🎯 DevOps Interview — Mid-Level (3–4 Years)
+# DevOps Interview — Mid-Level (3–4 Years)
 
 **What interviewers test at this level**: internals, trade-offs, and judgment. "It depends" with reasoning is a *better* answer than a confident absolute. Expect "design X", "why would you choose X over Y", and production-incident scenarios.
 
@@ -133,7 +133,7 @@ A: VPC CNI allocates IPs per pod; subnet exhausted → pods Pending. Fix: bigger
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Kubernetes Components Deep Dive](https://kubernetes.io/docs/concepts/overview/components/)
 * 📦 [Google SRE Workbook — Alerting](https://sre.google/workbook/alerting-on-slos/)

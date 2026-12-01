@@ -1,4 +1,4 @@
-# ✍️ Sigstore Cheatsheet — Cosign, Rekor & Fulcio
+# Sigstore Cheatsheet — Cosign, Rekor & Fulcio
 
 **Sigstore** — the open standard for signing, verifying, and attesting software artifacts. Three parts: **cosign** (the CLI that signs), **Fulcio** (a free CA issuing short-lived certs bound to your OIDC identity — "keyless" signing), **Rekor** (a transparency log recording every signature publicly).
 
@@ -143,7 +143,7 @@ cosign verify --certificate-identity-regexp=".*@myorg.com" \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Sigstore Docs](https://docs.sigstore.dev/)
 * 📦 [Cosign CLI](https://docs.sigstore.dev/cosign/signing/overview/)

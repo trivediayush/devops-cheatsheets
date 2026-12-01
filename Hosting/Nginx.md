@@ -1,4 +1,4 @@
-# 🌐 Nginx Cheatsheet — Config, Reverse Proxy & Errors
+# Nginx Cheatsheet — Config, Reverse Proxy & Errors
 
 **Nginx** — the web server, reverse proxy, and load balancer in front of most of the internet. Event-driven, single-thread-per-worker, handles 10k+ connections where thread-per-connection servers die.
 
@@ -158,7 +158,7 @@ ausearch -m avc -ts recent        # see the denials
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Nginx Beginner's Guide](https://nginx.org/en/docs/beginners_guide.html)
 * 📦 [Nginx Config Docs](https://nginx.org/en/docs/)

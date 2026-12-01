@@ -1,4 +1,4 @@
-# 🔴 OpenShift Cheatsheet
+# OpenShift Cheatsheet
 
 <!-- <p align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/OpenShift-LogoType.svg" height="90"></p> -->
 
@@ -56,12 +56,12 @@ oc project other-project
 
 ## 3. Projects, Deployments & Routes
 
-### 🔹 Kubernetes `Deployment` vs Legacy `DeploymentConfig`
+### Kubernetes `Deployment` vs Legacy `DeploymentConfig`
 
 > [!IMPORTANT]
 > **Deprecation Notice**: OpenShift `DeploymentConfig` (`dc`) has been officially deprecated. Always use standard Kubernetes **`Deployment`** resources for application workloads.
 
-### 🔹 Exposing Services with Routes
+### Exposing Services with Routes
 
 OpenShift Routes provide built-in Ingress with automatic DNS hostname generation and TLS termination.
 
@@ -107,7 +107,7 @@ OVN-Kubernetes supports:
 * Full Kubernetes `NetworkPolicy` and OpenShift `AdminNetworkPolicy` enforcement.
 * Dual-stack IPv4/IPv6 networking and internal multicast.
 
-### 🔹 Restricting Traffic with NetworkPolicy
+### Restricting Traffic with NetworkPolicy
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -128,7 +128,7 @@ spec:
 
 OpenShift uses SCCs to govern pod capabilities and user IDs, providing granular control over pod security settings.
 
-### 🔹 Common Default SCCs
+### Common Default SCCs
 
 | SCC Name | Description |
 | --- | --- |
@@ -147,7 +147,7 @@ oc adm policy add-scc-to-user anyuid -z my-service-account -n my-app-prod
 
 ## 6. OpenShift Pipelines (Tekton) & GitOps (Argo CD)
 
-### 🔹 OpenShift Pipelines (Cloud-Native CI)
+### OpenShift Pipelines (Cloud-Native CI)
 
 Powered by Tekton, OpenShift Pipelines run isolated CI tasks inside standard Kubernetes containers.
 
@@ -160,7 +160,7 @@ tkn pipeline start build-and-deploy \
   --showlog
 ```
 
-### 🔹 OpenShift GitOps (Declarative Continuous Delivery)
+### OpenShift GitOps (Declarative Continuous Delivery)
 
 Powered by Argo CD, OpenShift GitOps synchronizes cluster state directly from Git repositories:
 
@@ -215,7 +215,7 @@ oc adm upgrade --to=4.16.2
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Red Hat OpenShift Documentation](https://docs.openshift.com/)
 * 📦 [Red Hat Developer Portal](https://developers.redhat.com/products/openshift/overview)

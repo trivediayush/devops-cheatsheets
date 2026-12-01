@@ -1,4 +1,4 @@
-# 🔮 AIOps & MLOps — AI in Operations, Ops for AI
+# AIOps & MLOps — AI in Operations, Ops for AI
 
 **Two different things people confuse:** *AIOps* = using AI to run IT operations better. *MLOps* = DevOps practices applied to ML model lifecycle. Both are real jobs now — here's the vocabulary.
 
@@ -53,7 +53,7 @@ Data → Train → Evaluate → Register → Deploy → Monitor
 | **Deploy** | Release | Model servers, canary/shadow deploys, rollback — same patterns, different artifact |
 | **Monitor** | Observability | Model-specific: **drift**, prediction quality, latency, data quality in production |
 
-### 🔹 The ML-Only Problems
+### The ML-Only Problems
 
 * **Data drift** — input distribution changes (user behavior, upstream schema) → model silently degrades. Monitor input statistics vs training baseline.
 * **Model drift** — the world changes (fraud patterns, language) → predictions get worse over time even with clean data. Scheduled retraining.
@@ -107,7 +107,7 @@ Security for ML      → model supply chain (pickle scanning!), prompt injection
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [MLOps Zoomcamp (free)](https://github.com/DataTalksClub/mlops-zoomcamp)
 * 📦 [MLflow](https://mlflow.org/) / [DVC](https://dvc.org/)

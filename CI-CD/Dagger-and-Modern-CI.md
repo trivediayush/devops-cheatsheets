@@ -1,4 +1,4 @@
-# ⚡ Dagger, Reproducible Builds & Modern CI/CD Cheatsheet
+# Dagger, Reproducible Builds & Modern CI/CD Cheatsheet
 
 Legacy YAML-based CI suffers from **"push-and-pray"** debugging (25 commits named `fix ci yaml`), vendor lock-in, and works-on-my-machine drift. In 2026, modern platform teams use **Dagger** (programmable containerized pipelines), **Devbox / Nix / Devcontainers** (bit-for-bit reproducible toolchains), **OIDC keyless auth**, and **BuildKit remote caching**.
 

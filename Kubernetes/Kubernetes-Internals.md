@@ -1,4 +1,4 @@
-# 🧠 Kubernetes Internals — Control Plane Architecture
+# Kubernetes Internals — Control Plane Architecture
 
 **What actually happens inside the cluster.** This is the architecture interviewers mean when they say "explain Kubernetes" — components, the pod creation flow, and the extension machinery (RBAC, operators, autoscaling).
 
@@ -382,7 +382,7 @@ journalctl -u kubelet -f           # node-level pod errors live here
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Kubernetes Architecture Docs](https://kubernetes.io/docs/concepts/architecture/)
 * 📦 [Scheduler Docs](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/)

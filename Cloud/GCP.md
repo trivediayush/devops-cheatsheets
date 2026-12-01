@@ -1,4 +1,4 @@
-# 🌐 Google Cloud Platform (GCP) Cheatsheet
+# Google Cloud Platform (GCP) Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/googlecloud" height="90"></p> -->
 
@@ -26,7 +26,7 @@ gcloud config list
 
 ## **2. Core Compute Services**
 
-### 🔹 Google Compute Engine (GCE)
+### Google Compute Engine (GCE)
 
 Scalable virtual machines powered by Google infrastructure:
 
@@ -43,7 +43,7 @@ gcloud compute instances create web-instance-1 \
 gcloud compute ssh web-instance-1 --zone=us-central1-a --tunnel-through-iap
 ```
 
-### 🔹 Google Kubernetes Engine (GKE) & GKE Autopilot
+### Google Kubernetes Engine (GKE) & GKE Autopilot
 
 * **GKE Standard**: You manage node pools, machine types, and scaling configurations.
 * **GKE Autopilot (Recommended)**: Google automatically provisions, configures, and manages all underlying node infrastructure and security hardening.
@@ -57,7 +57,7 @@ gcloud container clusters create-auto prod-autopilot \
 gcloud container clusters get-credentials prod-autopilot --region=us-central1
 ```
 
-### 🔹 Cloud Run (Serverless Container Platform)
+### Cloud Run (Serverless Container Platform)
 
 Deploy and scale containerized applications from 0 to thousands of instances automatically:
 
@@ -76,7 +76,7 @@ gcloud run deploy api-service \
 
 ## **3. Storage Services**
 
-### 🔹 Cloud Storage (`gcloud storage`)
+### Cloud Storage (`gcloud storage`)
 
 > [!TIP]
 > **Performance Tip**: Always use the modern **`gcloud storage`** CLI instead of legacy `gsutil`. It provides up to 94% faster transfer performance through multi-threaded parallel transfers.
@@ -94,7 +94,7 @@ gcloud storage cp -r ./dist/* gs://my-company-assets-prod/dist/
 gcloud storage buckets update gs://my-company-assets-prod --lifecycle-file=lifecycle.json
 ```
 
-### 🔹 Artifact Registry (Modern Container & Package Registry)
+### Artifact Registry (Modern Container & Package Registry)
 
 The modern OCI-compliant registry replacing deprecated Google Container Registry (`gcr.io`):
 
@@ -113,7 +113,7 @@ gcloud auth configure-docker us-central1-docker.pkg.dev
 
 ## **4. Managed Databases**
 
-### 🔹 Cloud SQL (Managed MySQL / PostgreSQL)
+### Cloud SQL (Managed MySQL / PostgreSQL)
 
 ```bash
 # Create a high-availability PostgreSQL 15 instance
@@ -130,7 +130,7 @@ gcloud sql users set-password postgres \
   --password="SuperSecurePassword123!"
 ```
 
-### 🔹 Cloud Spanner (Global Relational Database)
+### Cloud Spanner (Global Relational Database)
 
 Combines the benefits of relational database structure with non-relational horizontal scale:
 
@@ -167,7 +167,7 @@ gcloud compute firewall-rules create allow-http \
 
 ## **6. Identity, Security & Workload Identity Federation**
 
-### 🔹 Workload Identity Federation (Eliminate Service Account Keys)
+### Workload Identity Federation (Eliminate Service Account Keys)
 
 > [!IMPORTANT]
 > **Zero Service Account Keys**: Never download or store long-lived JSON service account keys in CI/CD. Use **Workload Identity Federation** with GitHub Actions or GitLab CI to exchange OpenID Connect (OIDC) tokens for short-lived Google Cloud credentials.
@@ -216,7 +216,7 @@ gcloud billing budgets create \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Google Cloud Official Documentation](https://cloud.google.com/docs)
 * 🏛️ [Google Cloud Architecture Center](https://cloud.google.com/architecture)

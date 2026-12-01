@@ -1,4 +1,4 @@
-# ⚡ OWASP ZAP Cheatsheet
+# OWASP ZAP Cheatsheet
 
 
 **OWASP ZAP** (Zed Attack Proxy) is the world's most widely used free web application security scanner — an intercepting proxy, spider, and active/passive scanner maintained by the OWASP community. It's the standard open-source **DAST** engine for CI/CD pipelines.
@@ -142,7 +142,7 @@ Alert IDs are listed in the ZAP [alert catalog](https://www.zaproxy.org/docs/ale
 
 ## **7. CI/CD Integration**
 
-### 🔹 GitHub Actions
+### GitHub Actions
 
 ```yaml
 - name: ZAP Baseline Scan
@@ -153,7 +153,7 @@ Alert IDs are listed in the ZAP [alert catalog](https://www.zaproxy.org/docs/ale
     cmd_options: '-a'
 ```
 
-### 🔹 GitLab CI
+### GitLab CI
 
 ```yaml
 zap_baseline:
@@ -186,7 +186,7 @@ Official client libraries exist for Python (`zaproxy`), Java, and Node — usefu
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [ZAP Official Docs & Getting Started](https://www.zaproxy.org/docs/)
 * 📦 [ZAP Automation Framework](https://www.zaproxy.org/docs/automate/automation-framework/)

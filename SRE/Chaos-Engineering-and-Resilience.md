@@ -1,4 +1,4 @@
-# 🌪️ Chaos Engineering & Resilience Patterns Cheatsheet
+# Chaos Engineering & Resilience Patterns Cheatsheet
 
 **Chaos Engineering** is the discipline of injecting controlled, real-world faults into distributed systems to uncover hidden weaknesses *before* they trigger a 3 AM SEV1 outage. Rather than hoping your retries, failovers, and circuit breakers work, you prove it continuously.
 

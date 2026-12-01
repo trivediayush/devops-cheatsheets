@@ -1,4 +1,4 @@
-# 🧩 Real-World Edge Scenarios — The Scenario Bank
+# Real-World Edge Scenarios — The Scenario Bank
 
 **Situations nobody teaches until you've hit them.** Organized by domain — each is "problem → root cause → fix" so you can pattern-match in production *and* in interviews.
 
@@ -178,7 +178,7 @@
 
 ---
 
-## 📚 **Learning Resources & Hands-On Practice**
+## **Learning Resources & Hands-On Practice**
 
 * 🧪 [Hands-On DevOps, Linux & Kubernetes Practice Labs (practice.atrivedi.online)](https://practice.atrivedi.online/)
 * 🔗 [Kubernetes Troubleshooting Guide](https://kubernetes.io/docs/tasks/debug/)

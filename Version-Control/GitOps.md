@@ -1,4 +1,4 @@
-# 🔄 GitOps Cheatsheet
+# GitOps Cheatsheet
 
 **GitOps** — Git is the single source of truth for *what runs*. Agents inside the cluster continuously reconcile live state → Git state. No `kubectl apply` by hand, no "who changed prod" mystery.
 
@@ -191,7 +191,7 @@ git revert <deploy-commit> && git push   # controller syncs back
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [OpenGitOps Principles](https://opengitops.dev/) — the spec
 * 📦 [ArgoCD Docs](https://argo-cd.readthedocs.io/)

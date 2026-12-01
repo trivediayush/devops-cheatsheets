@@ -1,4 +1,4 @@
-# 🦊 GitLab CI Cheatsheet
+# GitLab CI Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/gitlab" height="90"></p> -->
 
@@ -227,7 +227,7 @@ deploy:aws:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official GitLab CI Documentation](https://docs.gitlab.com/ee/ci/)
 * 📜 [GitLab CI/CD Keyword Reference](https://docs.gitlab.com/ee/ci/yaml/)

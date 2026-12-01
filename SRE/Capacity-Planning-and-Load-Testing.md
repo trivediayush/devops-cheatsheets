@@ -1,4 +1,4 @@
-# 📈 Capacity Planning & Load Testing (k6 & SRE Performance) Cheatsheet
+# Capacity Planning & Load Testing (k6 & SRE Performance) Cheatsheet
 
 **Capacity Planning** ensures your infrastructure survives a 10x product launch or Black Friday spike without melting down *and* without wasting 60% of your cloud bill on idle headroom. Combine **queueing math** (Little's Law, Saturation, Tail Latency) with automated **k6** load testing in CI and staging.
 

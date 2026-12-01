@@ -1,4 +1,4 @@
-# 🚨 Incident Management, On-Call & Blameless Postmortems Cheatsheet
+# Incident Management, On-Call & Blameless Postmortems Cheatsheet
 
 When production breaks at 2:14 AM, heroics fail — **process saves you**. Modern 2026 SRE teams use structured **Incident Command System (ICS)** roles, tight severity definitions, automated chatops tooling (incident.io / Rootly / PagerDuty), and **blameless postmortems** that turn every outage into systemic resilience.
 

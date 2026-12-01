@@ -1,4 +1,4 @@
-# 📦 SCA (Software Composition Analysis) Cheatsheet
+# SCA (Software Composition Analysis) Cheatsheet
 
 **SCA** identifies **all third-party and open-source components** in your application and flags known vulnerabilities (CVEs), outdated versions, and **license compliance** risks. Since ~80% of modern codebases are dependencies, SCA is usually the highest-ROI security scan you can add.
 
@@ -105,7 +105,7 @@ trivy sbom sbom.json --severity CRITICAL --exit-code 1
 
 ## **7. Automated Dependency Updates**
 
-### 🔹 Dependabot (`.github/dependabot.yml`)
+### Dependabot (`.github/dependabot.yml`)
 
 ```yaml
 version: 2
@@ -121,7 +121,7 @@ updates:
       interval: weekly
 ```
 
-### 🔹 Renovate (`renovate.json`)
+### Renovate (`renovate.json`)
 
 ```json
 {
@@ -164,7 +164,7 @@ npx license-checker --summary --failOn "GPL;AGPL"
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/)
 * 📦 [OSV.dev — Open Vulnerability Database](https://osv.dev/)

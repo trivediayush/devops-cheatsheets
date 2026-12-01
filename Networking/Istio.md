@@ -1,4 +1,4 @@
-# ⛵ Istio Cheatsheet
+# Istio Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/istio" height="90"></p> -->
 
@@ -9,7 +9,7 @@
 
 ## **1. Modern Architecture: Istiod & Ambient Mesh**
 
-### 🔹 Consolidated Control Plane (`istiod`)
+### Consolidated Control Plane (`istiod`)
 
 > [!IMPORTANT]
 > **Modern Architecture Update**: Legacy Istio microservices (Pilot, Citadel, Galley, and Mixer) were consolidated. **Mixer was completely removed**, and remaining control plane functions run inside a single unified binary: **`istiod`**.
@@ -23,7 +23,7 @@
 
 ## **2. `istioctl` CLI Quick Reference**
 
-### 🔹 Installation & Pre-Flight Checks
+### Installation & Pre-Flight Checks
 
 ```bash
 # Verify Kubernetes cluster compatibility before installation
@@ -39,7 +39,7 @@ istioctl verify-install
 istioctl upgrade
 ```
 
-### 🔹 Namespace Injection & Troubleshooting
+### Namespace Injection & Troubleshooting
 
 ```bash
 # Enable automatic sidecar injection on a namespace
@@ -68,7 +68,7 @@ istioctl dashboard jaeger
 
 ## **3. Traffic Management Manifests**
 
-### 🔹 Ingress Gateway (`Gateway`)
+### Ingress Gateway (`Gateway`)
 
 Exposes mesh services to external traffic:
 
@@ -92,7 +92,7 @@ spec:
 
 ---
 
-### 🔹 Routing & Canary Traffic Splitting (`VirtualService`)
+### Routing & Canary Traffic Splitting (`VirtualService`)
 
 Splits traffic between two versions (`v1` 90%, `v2` 10%) and sets route timeouts:
 
@@ -130,7 +130,7 @@ spec:
 
 ---
 
-### 🔹 Subsets & Circuit Breaking (`DestinationRule`)
+### Subsets & Circuit Breaking (`DestinationRule`)
 
 Defines version subsets, load balancing algorithms, and connection pool thresholds:
 
@@ -169,7 +169,7 @@ spec:
 
 ## **4. Zero-Trust Security & Policies**
 
-### 🔹 Enforce Mutual TLS (`PeerAuthentication`)
+### Enforce Mutual TLS (`PeerAuthentication`)
 
 Enforce strict mTLS across all services in a namespace:
 
@@ -186,7 +186,7 @@ spec:
 
 ---
 
-### 🔹 Role-Based Access Control (`AuthorizationPolicy`)
+### Role-Based Access Control (`AuthorizationPolicy`)
 
 Allow only the `frontend` service account to access the `backend` service via HTTP GET:
 
@@ -226,7 +226,7 @@ kubectl apply -f https://raw.githubusercontent.com/istio/istio/master/samples/ad
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Istio Documentation](https://istio.io/latest/docs/)
 * 📦 [Istio GitHub Repository](https://github.com/istio/istio)

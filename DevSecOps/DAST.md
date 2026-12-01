@@ -1,4 +1,4 @@
-# 🎯 DAST (Dynamic Application Security Testing) Cheatsheet
+# DAST (Dynamic Application Security Testing) Cheatsheet
 
 **DAST** tests a **running application from the outside** — like an attacker would — by sending crafted HTTP requests and analyzing responses. It finds real exploitable issues (XSS, SQLi, auth flaws, misconfigurations) that SAST can't see, with almost no language dependency.
 
@@ -135,7 +135,7 @@ dast:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [OWASP ZAP Documentation](https://www.zaproxy.org/docs/)
 * 📦 [Nuclei Templates](https://github.com/projectdiscovery/nuclei-templates)

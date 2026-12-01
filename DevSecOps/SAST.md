@@ -1,4 +1,4 @@
-# 🧬 SAST (Static Application Security Testing) Cheatsheet
+# SAST (Static Application Security Testing) Cheatsheet
 
 **SAST** analyzes **source code, bytecode, or binaries without executing them** to find vulnerabilities — SQL injection, XSS, insecure crypto, hardcoded secrets — before the code ever runs. It runs early in the pipeline (commit/PR stage) where fixes are cheapest.
 
@@ -47,7 +47,7 @@ semgrep scan --config p/default --autofix
 semgrep scan --config p/ci --json --output results.json --error
 ```
 
-### 🔹 Write a Custom Rule (`rule.yml`)
+### Write a Custom Rule (`rule.yml`)
 
 ```yaml
 rules:
@@ -131,7 +131,7 @@ sast:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Semgrep Documentation](https://semgrep.dev/docs/)
 * 📦 [CodeQL Documentation](https://codeql.github.com/docs/)

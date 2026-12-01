@@ -1,4 +1,4 @@
-# 🤖 Using LLMs for DevOps — Prompt Engineering Cheatsheet
+# Using LLMs for DevOps — Prompt Engineering Cheatsheet
 
 **LLMs as a daily engineering tool** — ChatGPT, Devin, Claude, Gemini, Copilot. The prompting patterns that make them useful for ops work, and the safety rules that keep them from causing incidents.
 
@@ -151,7 +151,7 @@ On-call → paste logs → "what's the most likely failure chain here"
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [OpenAI Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)
 * 📦 [Anthropic Prompt Engineering](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)

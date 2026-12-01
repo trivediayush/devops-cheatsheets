@@ -9,6 +9,7 @@ import {
   completeRouteLoading,
   startRouteLoading,
 } from './navigation.js'
+import '@fontsource-variable/outfit'
 import '@fontsource-variable/figtree'
 import '@fontsource-variable/jetbrains-mono'
 import './custom.css'
@@ -35,6 +36,7 @@ export default {
       router.onBeforeRouteChange = async (to) => {
         const navId = startRouteLoading(to)
         armRouteRecovery(router, to, navId)
+        document.documentElement.classList.add('is-route-transitioning')
         if (typeof prevBefore === 'function') {
           return prevBefore(to)
         }
@@ -43,6 +45,12 @@ export default {
       router.onAfterRouteChanged = async (to) => {
         clearSuccessfulRecovery()
         completeRouteLoading(to)
+        window.requestAnimationFrame(() => {
+          document.documentElement.classList.remove('is-route-transitioning')
+          document.documentElement.classList.remove('route-entered')
+          void document.documentElement.offsetWidth
+          document.documentElement.classList.add('route-entered')
+        })
         if (typeof prevAfter === 'function') {
           return prevAfter(to)
         }

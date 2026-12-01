@@ -105,7 +105,7 @@ helm lint ./my-chart
 helm install my-release ./my-chart --dry-run --debug
 ```
 
-### 🔹 Inspect Changes before Upgrading (`helm-diff` Plugin)
+### Inspect Changes before Upgrading (`helm-diff` Plugin)
 
 ```bash
 # Install helm-diff plugin
@@ -132,7 +132,7 @@ my-chart/
     └── _helpers.tpl    # Reusable template snippets and definitions
 ```
 
-### 🔹 Example `Chart.yaml`
+### Example `Chart.yaml`
 
 ```yaml
 apiVersion: v2
@@ -159,7 +159,7 @@ dependencies:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Helm Documentation](https://helm.sh/docs/)
 * 📦 [Artifact Hub (Public Charts Search)](https://artifacthub.io/)

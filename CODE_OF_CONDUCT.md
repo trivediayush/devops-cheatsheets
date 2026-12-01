@@ -1,4 +1,4 @@
-# 📜 **Code of Conduct**
+# **Code of Conduct**
 
 > [!NOTE]
 > Thank you for being a part of our DevOps Cheatsheet! To ensure a welcoming and inclusive environment for everyone, we've established a Code of Conduct that all participants are expected to follow.

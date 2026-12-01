@@ -1,4 +1,4 @@
-# ⚙️ Kubernetes Production Ops — Workloads, Storage & Day-2
+# Kubernetes Production Ops — Workloads, Storage & Day-2
 
 **The ops layer between "I deployed a pod" and running a real service.** Workload objects in depth, probes, QoS, storage, policies, and the kubectl cookbook for daily operations.
 
@@ -209,7 +209,7 @@ Pod Running but broken?
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Kubernetes Workloads Docs](https://kubernetes.io/docs/concepts/workloads/)
 * 📦 [Pod Lifecycle & Probes](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)

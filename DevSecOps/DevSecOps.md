@@ -1,4 +1,4 @@
-# 🛡️ DevSecOps Cheatsheet
+# DevSecOps Cheatsheet
 
 **DevSecOps** is the practice of embedding **security controls and automation into every stage of the CI/CD pipeline** ("shifting security left") so vulnerabilities are caught as early and cheaply as possible — instead of being bolted on at the end.
 
@@ -127,7 +127,7 @@ Recommended starting policy:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [OWASP DevSecOps Guideline](https://owasp.org/www-project-devsecops-guideline/)
 * 📦 [OWASP DevSecOps Maturity Model (DSOMM)](https://dsomm.owasp.org/)

@@ -1,4 +1,4 @@
-# 📈 Observability — Concepts & Vocabulary
+# Observability — Concepts & Vocabulary
 
 **Monitoring ≠ observability.** Monitoring answers questions you predicted ("is CPU high?"). Observability lets you debug problems you *didn't* predict — arbitrary questions about arbitrary failures. This sheet is the vocabulary and mental models the industry actually uses.
 
@@ -20,7 +20,7 @@
 
 ## **2. The Three Pillars — With Their Failure Modes**
 
-### 🔹 Metrics — "Is something wrong, at scale?"
+### Metrics — "Is something wrong, at scale?"
 
 Numbers aggregated over time. Cheap, fast, alertable.
 
@@ -35,7 +35,7 @@ Numbers aggregated over time. Cheap, fast, alertable.
 
 **Cardinality — the #1 production metric failure:** every unique label-set = a new time series. `user_id` as a label on a 10M-user system = 10M series = Prometheus OOM. Rule: labels must be **bounded** (endpoint, status, region — never IDs/emails/UUIDs).
 
-### 🔹 Logs — "What exactly happened?"
+### Logs — "What exactly happened?"
 
 Discrete events. Richest detail, most expensive at scale.
 
@@ -44,7 +44,7 @@ Discrete events. Richest detail, most expensive at scale.
 * **Cost model**: ingestion $$ scales with volume — high-cardinality debug logs at scale is the classic bill shock. Sample, don't just ship everything.
 * Tools: Loki (label-indexed, cheap), ELK/OpenSearch (full-text, expensive), Datadog/Splunk (SaaS).
 
-### 🔹 Traces — "Where did this request spend its time?"
+### Traces — "Where did this request spend its time?"
 
 A **trace** = one request's journey; **spans** = timed operations within it (DB query, HTTP call), linked by parent-child IDs.
 
@@ -126,7 +126,7 @@ Metric alert fires (error rate ↑)
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Google SRE Book — Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
 * 📦 [SRE Workbook — Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)

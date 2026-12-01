@@ -1,4 +1,4 @@
-# ☸️ Kubernetes on AWS (Amazon EKS) Cheatsheet
+# Kubernetes on AWS (Amazon EKS) Cheatsheet
 
 <!-- <p align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" height="90"></p> -->
 
@@ -9,7 +9,7 @@
 
 ## **1. EKS Cluster Creation & Setup**
 
-### 🔹 Creating an EKS Cluster with AWS CLI
+### Creating an EKS Cluster with AWS CLI
 
 ```bash
 # Create IAM role for EKS control plane
@@ -29,7 +29,7 @@ aws eks create-cluster \
   --kubernetes-version 1.30
 ```
 
-### 🔹 Updating Local `kubeconfig`
+### Updating Local `kubeconfig`
 
 ```bash
 aws eks update-kubeconfig --name prod-cluster --region us-east-1
@@ -66,7 +66,7 @@ aws eks associate-access-policy \
 
 ## **3. Node Provisioning: Managed Node Groups & Karpenter**
 
-### 🔹 Managed Node Groups
+### Managed Node Groups
 
 ```bash
 aws eks create-nodegroup \
@@ -78,7 +78,7 @@ aws eks create-nodegroup \
   --node-role arn:aws:iam::123456789012:role/EKS-Node-Role
 ```
 
-### 🔹 Next-Gen Node Autoscaling with Karpenter
+### Next-Gen Node Autoscaling with Karpenter
 
 Karpenter is AWS's open-source, high-performance node auto-provisioner that rapidly launches right-sized EC2 instances directly in response to pending unschedulable pods.
 
@@ -133,7 +133,7 @@ kubectl apply -f nodepool.yaml
 
 ## **4. Pod Identity & IAM Authentication**
 
-### 🔹 EKS Pod Identity (Modern Replacement for IRSA)
+### EKS Pod Identity (Modern Replacement for IRSA)
 
 EKS Pod Identity simplifies granting AWS IAM permissions to Kubernetes pods without needing OIDC provider configuration or complex trust policies.
 
@@ -159,7 +159,7 @@ Pods using `serviceAccountName: s3-reader-sa` automatically receive temporary AW
 
 The AWS Load Balancer Controller manages ALBs (Application Load Balancers) and NLBs (Network Load Balancers).
 
-### 🔹 Ingress Manifest (Provisions AWS Application Load Balancer)
+### Ingress Manifest (Provisions AWS Application Load Balancer)
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -209,7 +209,7 @@ aws eks update-nodegroup-version \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Amazon EKS User Guide](https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html)
 * 🚀 [Karpenter Official Documentation](https://karpenter.sh/)

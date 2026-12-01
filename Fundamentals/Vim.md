@@ -1,4 +1,4 @@
-# ⌨️ Vim Cheatsheet
+# Vim Cheatsheet
 
 **Vim** — the editor that's on every server, in every container, in every rescue shell. Learn the language (verb + motion) and every `git commit`, `kubectl edit`, and emergency `vi /etc/fstab` becomes easy.
 
@@ -152,7 +152,7 @@ set clipboard=unnamedplus   " yank → system clipboard
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [vimtutor](https://vimhelp.org/) — run `vimtutor` in your shell for the built-in course
 * 📦 [Vim Help](https://vimhelp.org/) — `:help <anything>`

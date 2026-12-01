@@ -1,4 +1,4 @@
-# ⭕ CircleCI Cheatsheet
+# CircleCI Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/circleci" height="20"></p> -->
 
@@ -243,7 +243,7 @@ jobs:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official CircleCI Documentation](https://circleci.com/docs/)
 * 📦 [CircleCI Orbs Registry](https://circleci.com/developer/orbs)

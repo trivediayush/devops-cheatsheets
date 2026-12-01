@@ -1,4 +1,4 @@
-# 🪣 Bitbucket Cheatsheet
+# Bitbucket Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/bitbucket" height="90"></p> -->
 
@@ -21,7 +21,7 @@
 
 ## **2. Account & SSH Key Setup**
 
-### 🔹 Generate Modern Ed25519 SSH Key
+### Generate Modern Ed25519 SSH Key
 
 Ed25519 is the modern cryptographic standard, offering superior security and performance over legacy RSA:
 
@@ -60,7 +60,7 @@ git commit -m "PROJ-101: Implement OAuth2 login flow #comment Completed initial 
 git push -u origin feature/login-auth
 ```
 
-### 🔹 Jira Smart Commits Syntax
+### Jira Smart Commits Syntax
 
 Format: `<JIRA-ISSUE-KEY> #<COMMAND> <ARGUMENTS>`
 
@@ -75,7 +75,7 @@ PROJ-88 #close
 
 Pipelines run inside Docker containers defined directly in the root file `bitbucket-pipelines.yml`.
 
-### 🔹 Production Pipeline Example with Caching & Testing
+### Production Pipeline Example with Caching & Testing
 
 ```yaml
 image: node:20-alpine
@@ -143,7 +143,7 @@ pipelines:
 
 Pipes modularize pipeline steps without requiring custom bash scripts.
 
-### 🔹 Build and Push Docker Image
+### Build and Push Docker Image
 
 ```yaml
 - step:
@@ -159,7 +159,7 @@ Pipes modularize pipeline steps without requiring custom bash scripts.
           DOCKER_PASSWORD: $DOCKER_PASSWORD
 ```
 
-### 🔹 Run SonarCloud Static Code Analysis
+### Run SonarCloud Static Code Analysis
 
 ```yaml
 - step:
@@ -247,7 +247,7 @@ curl -X POST -u "$BB_USER:$BB_APP_PASSWORD" \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Bitbucket Documentation](https://support.atlassian.com/bitbucket-cloud/)
 * 📦 [Bitbucket Pipes Marketplace](https://bitbucket.org/product/features/pipelines/integrations)

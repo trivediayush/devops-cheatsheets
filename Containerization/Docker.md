@@ -1,4 +1,4 @@
-# 🐳 Docker Cheatsheet
+# Docker Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/docker" height="90"></p> -->
 
@@ -184,7 +184,7 @@ docker compose down -v
 
 ## **6. Networks & Volumes**
 
-### 🔹 Custom Networks
+### Custom Networks
 
 ```bash
 # Create an isolated bridge network
@@ -194,7 +194,7 @@ docker network create my-network
 docker network connect my-network webapp
 ```
 
-### 🔹 Named Volumes
+### Named Volumes
 
 ```bash
 # Create volume
@@ -239,7 +239,7 @@ docker system df
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Docker Documentation](https://docs.docker.com/)
 * 📦 [Docker Hub](https://hub.docker.com/)

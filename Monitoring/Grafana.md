@@ -1,4 +1,4 @@
-# 📊 Grafana Cheatsheet
+# Grafana Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/grafana" height="90"></p> -->
 
@@ -21,7 +21,7 @@
 
 ## **2. Installation & Quickstart**
 
-### 🔹 Run with Docker
+### Run with Docker
 
 ```bash
 docker run -d \
@@ -33,7 +33,7 @@ docker run -d \
 
 Default credentials: `admin` / `admin`.
 
-### 🔹 Linux Package Installation (Ubuntu / Debian)
+### Linux Package Installation (Ubuntu / Debian)
 
 ```bash
 sudo apt-get install -y apt-transport-https software-properties-common wget
@@ -46,7 +46,7 @@ sudo apt-get install -y grafana
 sudo systemctl enable --now grafana-server
 ```
 
-### 🔹 Kubernetes via Helm
+### Kubernetes via Helm
 
 ```bash
 helm repo add grafana https://grafana.github.io/helm-charts
@@ -60,7 +60,7 @@ helm install my-grafana grafana/grafana --namespace monitoring --create-namespac
 
 Instead of configuring data sources and dashboards manually via the UI, Grafana supports automated file-based provisioning.
 
-### 🔹 Data Source Provisioning (`/etc/grafana/provisioning/datasources/datasources.yaml`)
+### Data Source Provisioning (`/etc/grafana/provisioning/datasources/datasources.yaml`)
 
 ```yaml
 apiVersion: 1
@@ -83,7 +83,7 @@ datasources:
       maxLines: 1000
 ```
 
-### 🔹 Dashboard Provisioning (`/etc/grafana/provisioning/dashboards/dashboards.yaml`)
+### Dashboard Provisioning (`/etc/grafana/provisioning/dashboards/dashboards.yaml`)
 
 ```yaml
 apiVersion: 1
@@ -181,7 +181,7 @@ groups:
           summary: "Instance {{ $labels.instance }} CPU is {{ $values.B.Value }}%"
 ```
 
-### 🔹 Contact Points & Mute Timings
+### Contact Points & Mute Timings
 
 * **Contact Points**: Define notification destinations (e.g., Slack webhook URL, PagerDuty integration key, Microsoft Teams).
 * **Mute Timings**: Suppress alerts during planned maintenance windows or non-working hours.
@@ -233,7 +233,7 @@ quantile_over_time(0.99, {app="api-gateway"} | json | unwrap duration_ms [5m]) b
 
 ## **8. Security & User Management**
 
-### 🔹 Enforce HTTPS (`/etc/grafana/grafana.ini`)
+### Enforce HTTPS (`/etc/grafana/grafana.ini`)
 
 ```ini
 [server]
@@ -248,7 +248,7 @@ disable_gravatar = true
 cookie_secure = true
 ```
 
-### 🔹 Role-Based Access Control (RBAC)
+### Role-Based Access Control (RBAC)
 
 * **Viewer**: Read-only access to dashboards.
 * **Editor**: Create and edit dashboards and alerts (cannot modify data sources).
@@ -265,7 +265,7 @@ cookie_secure = true
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Grafana Documentation](https://grafana.com/docs/grafana/latest/)
 * 📦 [Grafana Community Dashboards](https://grafana.com/grafana/dashboards/)

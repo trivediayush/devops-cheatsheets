@@ -1,4 +1,4 @@
-# 🔐 HashiCorp Vault Cheatsheet
+# HashiCorp Vault Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/vault" height="90"></p> -->
 
@@ -21,7 +21,7 @@
 
 ## **2. Installation & CLI Quick Reference**
 
-### 🔹 Local Development Server
+### Local Development Server
 
 ```bash
 # Start an in-memory dev server with root token "root"
@@ -39,7 +39,7 @@ vault status
 
 ## **3. Initialization, Shamir Unseal & Auto-Unseal**
 
-### 🔹 Manual Initialization & Shamir Unsealing
+### Manual Initialization & Shamir Unsealing
 
 ```bash
 # Initialize Vault (generates unseal keys and initial root token)
@@ -51,7 +51,7 @@ vault operator unseal <unseal-key-2>
 vault operator unseal <unseal-key-3>
 ```
 
-### 🔹 Auto-Unseal (Production Best Practice)
+### Auto-Unseal (Production Best Practice)
 
 In production, avoid manual unsealing by configuring cloud KMS auto-unseal in `config.hcl`:
 
@@ -115,7 +115,7 @@ vault kv destroy -versions=1 secret/payment-service
 
 Dynamic secrets are generated on-demand and destroyed when their lease expires.
 
-### 🔹 Dynamic PostgreSQL Credentials
+### Dynamic PostgreSQL Credentials
 
 ```bash
 # Enable the database secrets engine
@@ -140,7 +140,7 @@ vault write database/roles/read-only-role \
 vault read database/creds/read-only-role
 ```
 
-### 🔹 Dynamic TLS Certificates (PKI Engine)
+### Dynamic TLS Certificates (PKI Engine)
 
 ```bash
 # Enable PKI secrets engine
@@ -191,7 +191,7 @@ vault policy write payment-service-policy app-policy.hcl
 
 ## **7. Authentication Methods**
 
-### 🔹 AppRole (Automated CI/CD & Systems)
+### AppRole (Automated CI/CD & Systems)
 
 ```bash
 # Enable AppRole
@@ -264,7 +264,7 @@ vault audit list
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Vault Documentation](https://developer.hashicorp.com/vault/docs)
 * 🎓 [HashiCorp Developer Tutorials](https://developer.hashicorp.com/vault/tutorials)

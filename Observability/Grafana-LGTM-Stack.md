@@ -1,4 +1,4 @@
-# 📊 Grafana LGTM Stack (Loki, Grafana, Tempo, Mimir, Alloy & Pyroscope) Cheatsheet
+# Grafana LGTM Stack (Loki, Grafana, Tempo, Mimir, Alloy & Pyroscope) Cheatsheet
 
 In 2026, the **Grafana LGTM+P Stack** is the dominant open-source, object-storage-backed observability platform — replacing expensive full-text Elasticsearch clusters and single-node Prometheus servers with horizontally scalable, S3/GCS-backed telemetry unified by **OpenTelemetry** and **Grafana Alloy**.
 

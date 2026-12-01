@@ -1,4 +1,4 @@
-# 🐙 GitHub Actions Cheatsheet
+# GitHub Actions Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/githubactions" height="90"></p> -->
 
@@ -140,7 +140,7 @@ jobs:
 
 ## **5. Matrix Builds & Dynamic Matrix Generation**
 
-### 🔹 Static Matrix Build
+### Static Matrix Build
 
 ```yaml
 jobs:
@@ -159,7 +159,7 @@ jobs:
       - run: npm test
 ```
 
-### 🔹 Dynamic Matrix via `fromJSON()`
+### Dynamic Matrix via `fromJSON()`
 
 Calculate the matrix dynamically based on changed directories or API responses:
 
@@ -266,7 +266,7 @@ runs:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official GitHub Actions Documentation](https://docs.github.com/en/actions)
 * 📦 [GitHub Actions Marketplace](https://github.com/marketplace?type=actions)

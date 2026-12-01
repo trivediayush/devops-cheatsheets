@@ -1,11 +1,11 @@
-# 📜 **Ansible Cheatsheet**  
+# **Ansible Cheatsheet**
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/ansible" height="90"></p> -->
 
 
-## **🔹 Introduction to Ansible**  
+## **Introduction to Ansible**
 
-### ✅ What is Ansible?  
+### What is Ansible?
 
 Ansible is an **open-source automation engine** by Red Hat used for:  
 * ✅ **Configuration Management** (e.g., configuring operating systems, installing & managing software packages)  
@@ -13,7 +13,7 @@ Ansible is an **open-source automation engine** by Red Hat used for:
 * ✅ **Orchestration** (e.g., coordinating multi-tier applications like load balancers + app + database)  
 * ✅ **Provisioning** (e.g., provisioning cloud infrastructure on AWS, Azure, GCP, or bare metal)  
 
-### ✅ Why Use Ansible?  
+### Why Use Ansible?
 
 * 🔹 **Agentless:** No daemons or agents to install on managed nodes (uses native SSH on Linux/Unix and WinRM on Windows)  
 * 🔹 **Idempotent:** Running tasks repeatedly guarantees the desired state without unwanted duplicate changes  
@@ -23,9 +23,9 @@ Ansible is an **open-source automation engine** by Red Hat used for:
 
 ---
 
-## **🛠️ 1. Installing & Setting Up Ansible**  
+## **1. Installing & Setting Up Ansible**
 
-### ✅ Installing Ansible on Control Node  
+### Installing Ansible on Control Node
 
 ```bash
 # Ubuntu/Debian
@@ -40,13 +40,13 @@ sudo dnf install -y ansible
 python3 -m pip install --user ansible ansible-lint
 ```
 
-### ✅ Checking Installation & Environment  
+### Checking Installation & Environment
 
 ```bash
 ansible --version
 ```
 
-### ✅ Ansible Configuration (`ansible.cfg`)
+### Ansible Configuration (`ansible.cfg`)
 
 Ansible searches for `ansible.cfg` in the following precedence order:
 1. `ANSIBLE_CONFIG` (environment variable)
@@ -77,9 +77,9 @@ pipelining = True
 
 ---
 
-## **🌐 2. Managing Inventories (INI & YAML Formats)**
+## **2. Managing Inventories (INI & YAML Formats)**
 
-### ✅ INI Format (`inventory.ini`)
+### INI Format (`inventory.ini`)
 
 ```ini
 [webservers]
@@ -98,7 +98,7 @@ ansible_python_interpreter=/usr/bin/python3
 env=production
 ```
 
-### ✅ YAML Format (`inventory.yml`)
+### YAML Format (`inventory.yml`)
 
 ```yaml
 all:
@@ -122,7 +122,7 @@ all:
     env: production
 ```
 
-### ✅ Testing Connectivity with `ping`
+### Testing Connectivity with `ping`
 
 ```bash
 # Ping all managed hosts
@@ -134,7 +134,7 @@ ansible webservers -m ping
 
 ---
 
-## **🚀 3. Running Ad-Hoc Commands**  
+## **3. Running Ad-Hoc Commands**
 
 Ad-hoc commands are ideal for quick one-off administrative tasks. Modern Ansible encourages using Fully Qualified Collection Names (FQCN) like `ansible.builtin.<module>`.
 
@@ -166,9 +166,9 @@ ansible all -m ansible.builtin.setup -a "filter=ansible_distribution*"
 
 ---
 
-## **📜 4. Writing Ansible Playbooks**  
+## **4. Writing Ansible Playbooks**
 
-### ✅ Basic Playbook Structure with Handlers
+### Basic Playbook Structure with Handlers
 
 Handlers run only once at the end of a play, and only when a task reporting a change triggers them via `notify`.
 
@@ -213,7 +213,7 @@ Handlers run only once at the end of a play, and only when a task reporting a ch
 
 ---
 
-## **🧩 5. Jinja2 Templates (`template` Module)**
+## **5. Jinja2 Templates (`template` Module)**
 
 Templates let you generate dynamic configuration files with embedded variables, conditions, and loops.
 
@@ -242,9 +242,9 @@ Example template: `templates/index.html.j2`
 
 ---
 
-## **🔹 6. Loops, Conditionals & Registers**  
+## **6. Loops, Conditionals & Registers**
 
-### ✅ Loop Example (`loop`)
+### Loop Example (`loop`)
 
 ```yaml
 - name: Install multiple packages
@@ -259,7 +259,7 @@ Example template: `templates/index.html.j2`
     - ufw
 ```
 
-### ✅ Register & Conditional Execution (`when`)
+### Register & Conditional Execution (`when`)
 
 ```yaml
 - name: Check if application configuration exists
@@ -277,11 +277,11 @@ Example template: `templates/index.html.j2`
 
 ---
 
-## **📂 7. Ansible Roles (Organizing Complex Projects)**  
+## **7. Ansible Roles (Organizing Complex Projects)**
 
 Roles allow you to automatically load related vars, files, tasks, handlers, and templates based on a known directory structure.
 
-### ✅ Generate Role Skeleton
+### Generate Role Skeleton
 
 ```bash
 ansible-galaxy role init roles/nginx
@@ -307,7 +307,7 @@ roles/nginx/
 └── README.md
 ```
 
-### ✅ Using Roles in a Playbook
+### Using Roles in a Playbook
 
 ```yaml
 ---
@@ -324,7 +324,7 @@ roles/nginx/
 
 ---
 
-## **🔐 8. Ansible Vault (Encrypting Sensitive Data)**  
+## **8. Ansible Vault (Encrypting Sensitive Data)**
 
 Ansible Vault encrypts sensitive variables, passwords, SSH keys, or entire files.
 
@@ -348,7 +348,7 @@ ansible-vault view vars/secrets.yml
 ansible-vault rekey vars/secrets.yml
 ```
 
-### ✅ Running Playbooks with Vault
+### Running Playbooks with Vault
 
 ```bash
 # Prompt for password interactively
@@ -360,7 +360,7 @@ ansible-playbook site.yml --vault-password-file ~/.vault_pass.txt
 
 ---
 
-## **🎯 9. Playbook Execution Flags & Workflow Control**  
+## **9. Playbook Execution Flags & Workflow Control**
 
 | Command / Flag | Purpose |
 | --- | --- |
@@ -376,7 +376,7 @@ ansible-playbook site.yml --vault-password-file ~/.vault_pass.txt
 
 ---
 
-## **📦 10. Ansible Galaxy Collections**
+## **10. Ansible Galaxy Collections**
 
 Ansible modularized features into collections (`namespace.collection`).
 
@@ -405,7 +405,7 @@ collections:
 
 ---
 
-## **🧠 Tips & Production Best Practices**
+## **Tips & Production Best Practices**
 
 1. **Always Use FQCN**: Specify `ansible.builtin.copy` rather than short name `copy` to avoid namespace collisions.
 2. **Lint Every Commit**: Use `ansible-lint` in CI pipelines to catch anti-patterns and deprecations.
@@ -416,7 +416,7 @@ collections:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Ansible Documentation](https://docs.ansible.com/ansible/latest/)
 * 📦 [Ansible Galaxy](https://galaxy.ansible.com/)

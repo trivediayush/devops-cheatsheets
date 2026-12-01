@@ -1,4 +1,4 @@
-# 📊 CloudWatch Cheatsheet
+# CloudWatch Cheatsheet
 
 <!-- <p align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" height="90"></p> -->
 
@@ -124,7 +124,7 @@ sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
 
 Logs Insights provides an interactive query language to analyze unstructured and JSON log streams.
 
-### 🔹 Top 20 Slowest Requests (Latency Analysis)
+### Top 20 Slowest Requests (Latency Analysis)
 
 ```sql
 fields @timestamp, @message, duration
@@ -133,7 +133,7 @@ fields @timestamp, @message, duration
 | limit 20
 ```
 
-### 🔹 Calculate 50th, 90th, and 99th Percentile Latency
+### Calculate 50th, 90th, and 99th Percentile Latency
 
 ```sql
 stats pct(duration, 50) as p50,
@@ -141,7 +141,7 @@ stats pct(duration, 50) as p50,
       pct(duration, 99) as p99 by bin(5m)
 ```
 
-### 🔹 Count HTTP Status Codes Over Time
+### Count HTTP Status Codes Over Time
 
 ```sql
 filter @message like /HTTP\//
@@ -150,7 +150,7 @@ filter @message like /HTTP\//
 | sort total desc
 ```
 
-### 🔹 Identify Top Application Exceptions
+### Identify Top Application Exceptions
 
 ```sql
 fields @timestamp, @message
@@ -166,7 +166,7 @@ fields @timestamp, @message
 
 Metric Math allows you to create calculated metrics from multiple raw time series.
 
-### 🔹 Calculate Request Error Rate Percentage
+### Calculate Request Error Rate Percentage
 
 Let:
 * `m1` = 5xx Server Errors (`HTTPCode_Target_5XX_Count`)
@@ -177,7 +177,7 @@ Let:
 (m1 / m2) * 100
 ```
 
-### 🔹 Network Throughput in Megabytes/sec (MB/s)
+### Network Throughput in Megabytes/sec (MB/s)
 
 Let `m1` = `NetworkIn` (bytes per period, period = 300s):
 
@@ -186,7 +186,7 @@ Let `m1` = `NetworkIn` (bytes per period, period = 300s):
 m1 / 300 / 1024 / 1024
 ```
 
-### 🔹 Dynamic Anomaly Detection Band
+### Dynamic Anomaly Detection Band
 
 Using built-in anomaly functions:
 
@@ -300,7 +300,7 @@ Example Rule: Intercept EC2 State Changes and trigger an AWS Lambda remediation 
 
 ---
 
-## **💰 Cost Optimization & Retention Strategies**
+## **Cost Optimization & Retention Strategies**
 
 1. **Set Log Retention Periods**: By default, log groups retain logs indefinitely. Always configure retention:
    ```bash
@@ -312,7 +312,7 @@ Example Rule: Intercept EC2 State Changes and trigger an AWS Lambda remediation 
 
 ---
 
-## 📚 **References & Documentation**
+## **References & Documentation**
 
 * 🔗 [Amazon CloudWatch User Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/)
 * 🔍 [CloudWatch Logs Insights Query Syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html)

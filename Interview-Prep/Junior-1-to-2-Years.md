@@ -1,4 +1,4 @@
-# 🎯 DevOps Interview — Junior (1–2 Years)
+# DevOps Interview — Junior (1–2 Years)
 
 **What interviewers test at this level**: you can own tasks end-to-end — write a pipeline, deploy to Kubernetes, debug a broken deploy — and you understand the *systems* behind the tools, not just the commands.
 
@@ -160,7 +160,7 @@ A: `kubectl describe pod` → usually insufficient resources (requests > node ca
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Kubernetes Docs — Concepts](https://kubernetes.io/docs/concepts/)
 * 📦 [Terraform Tutorials (HashiCorp)](https://developer.hashicorp.com/terraform/tutorials)

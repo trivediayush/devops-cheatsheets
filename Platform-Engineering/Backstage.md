@@ -1,4 +1,4 @@
-# 🎭 Backstage (Internal Developer Portal) Cheatsheet
+# Backstage (Internal Developer Portal) Cheatsheet
 
 **Backstage** (CNCF Graduated, originally created by Spotify) is the de facto open-source **Developer Portal** framework in 2026. It unifies service ownership, Golden Path scaffolding, technical documentation, and operational plugins (Kubernetes, Argo CD, CI/CD, Cost Insights) behind a single extensible UI.
 

@@ -1,4 +1,4 @@
-# 🔭 OpenTelemetry (OTel) Cheatsheet
+# OpenTelemetry (OTel) Cheatsheet
 
 **OpenTelemetry** is the CNCF standard for generating and shipping telemetry — traces, metrics, logs — in a **vendor-neutral** way. Instrument once with OTel SDKs/Collectors, send data anywhere (Jaeger, Tempo, Datadog, New Relic, Honeycomb) without re-instrumenting.
 
@@ -34,7 +34,7 @@ App code ──(OTel SDK / auto-instrumentation)──► OTLP ──► Collect
 | **Propagation** | HTTP header `traceparent: 00-<trace_id>-<span_id>-01` (W3C Trace Context); `baggage` for key-values |
 | **Sampler** | Decides which traces to keep — `always_on`, `traceidratio`, `parentbased`, `tail` (in Collector) |
 
-### 🔹 Manual instrumentation (Python example)
+### Manual instrumentation (Python example)
 
 ```python
 from opentelemetry import trace
@@ -53,7 +53,7 @@ with tracer.start_as_current_span("process-order") as span:
     # nested spans auto-link to this parent via context
 ```
 
-### 🔹 Zero-code auto-instrumentation
+### Zero-code auto-instrumentation
 
 ```bash
 # Java agent — no code changes
@@ -214,7 +214,7 @@ curl -H "traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01" \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [OpenTelemetry Docs](https://opentelemetry.io/docs/)
 * 📦 [Collector Configuration](https://opentelemetry.io/docs/collector/configuration/)

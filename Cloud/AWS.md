@@ -1,4 +1,4 @@
-# ☁️ AWS Cheatsheet
+# AWS Cheatsheet
 
 <!-- <p align="center"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" height="90"></p> -->
 
@@ -9,7 +9,7 @@
 
 ## **1. CLI Setup & Modern Authentication**
 
-### 🔹 AWS IAM Identity Center (AWS SSO)
+### AWS IAM Identity Center (AWS SSO)
 
 The recommended standard for secure, temporary CLI credential generation:
 
@@ -28,7 +28,7 @@ aws sts get-caller-identity
 
 ## **2. Core Compute Services**
 
-### 🔹 Amazon EC2 (Elastic Compute Cloud)
+### Amazon EC2 (Elastic Compute Cloud)
 
 Scalable virtual servers running across Intel, AMD, and AWS Graviton (ARM64) processors.
 
@@ -49,7 +49,7 @@ aws ec2 stop-instances --instance-ids i-0123456789abcdef0
 aws ec2 terminate-instances --instance-ids i-0123456789abcdef0
 ```
 
-### 🔹 AWS Lambda (Serverless Compute)
+### AWS Lambda (Serverless Compute)
 
 Execute code in response to events without provisioning or managing servers:
 
@@ -70,7 +70,7 @@ aws lambda invoke \
   response.json
 ```
 
-### 🔹 Amazon ECS & EKS (Containers)
+### Amazon ECS & EKS (Containers)
 
 * **ECS (Elastic Container Service)**: Highly scalable container orchestration using AWS Fargate or EC2.
 * **EKS (Elastic Kubernetes Service)**: Managed certified Kubernetes with native VPC CNI and IAM integration.
@@ -84,7 +84,7 @@ aws eks update-kubeconfig --name my-cluster --region us-east-1
 
 ## **3. Storage Services**
 
-### 🔹 Amazon S3 (Simple Storage Service)
+### Amazon S3 (Simple Storage Service)
 
 High-durability (99.999999999%) object storage:
 
@@ -103,7 +103,7 @@ aws s3api put-bucket-encryption \
 aws s3 sync ./dist s3://my-company-data-prod/dist --delete
 ```
 
-### 🔹 Amazon EBS (Elastic Block Store)
+### Amazon EBS (Elastic Block Store)
 
 Persistent block storage for EC2 instances. Always prefer **gp3** volumes for independent baseline IOPS and throughput provisioning without size scaling.
 
@@ -121,7 +121,7 @@ aws ec2 create-volume \
 
 ## **4. Databases: Relational, NoSQL & Serverless**
 
-### 🔹 Amazon RDS & Aurora Serverless v2
+### Amazon RDS & Aurora Serverless v2
 
 * **Aurora Serverless v2**: Automatically scales compute in fine-grained increments (ACUs) within fraction-of-a-second intervals.
 
@@ -135,7 +135,7 @@ aws rds create-db-cluster \
   --serverless-v2-scaling-configuration MinCapacity=0.5,MaxCapacity=16
 ```
 
-### 🔹 Amazon DynamoDB (NoSQL)
+### Amazon DynamoDB (NoSQL)
 
 Managed key-value and document database with single-digit millisecond latency:
 
@@ -152,7 +152,7 @@ aws dynamodb create-table \
 
 ## **5. Networking & Content Delivery**
 
-### 🔹 Amazon VPC (Virtual Private Cloud)
+### Amazon VPC (Virtual Private Cloud)
 
 Logically isolated virtual network for AWS resources:
 
@@ -164,7 +164,7 @@ aws ec2 create-vpc --cidr-block 10.0.0.0/16
 aws ec2 create-subnet --vpc-id vpc-0123456789abcdef0 --cidr-block 10.0.1.0/24 --availability-zone us-east-1a
 ```
 
-### 🔹 Elastic Load Balancing (ALB / NLB)
+### Elastic Load Balancing (ALB / NLB)
 
 * **Application Load Balancer (ALB)**: Layer 7 load balancer with path, host, and HTTP header routing.
 * **Network Load Balancer (NLB)**: Layer 4 ultra-high performance load balancer handling millions of requests per second.
@@ -183,7 +183,7 @@ aws elbv2 create-load-balancer \
 
 ## **6. Security, Identity & Secrets**
 
-### 🔹 IAM Roles & Least Privilege
+### IAM Roles & Least Privilege
 
 ```bash
 # Attach managed policy to role
@@ -192,7 +192,7 @@ aws iam attach-role-policy \
   --policy-arn arn:aws:iam::aws:policy/AmazonS3ReadOnlyAccess
 ```
 
-### 🔹 AWS Secrets Manager
+### AWS Secrets Manager
 
 Securely store and automatically rotate database credentials and API keys:
 
@@ -251,7 +251,7 @@ aws autoscaling create-auto-scaling-group \
 
 ## **9. IAM — The Depth That Matters**
 
-### 🔹 Policy Evaluation Logic
+### Policy Evaluation Logic
 
 ```text
 Default = implicit DENY. Explicit DENY always wins.
@@ -263,7 +263,7 @@ Request → any explicit DENY? → denied. Any explicit ALLOW? → allowed. Else
 * **Permission boundaries** = maximum permissions a user/role can ever have — used to let devs create roles safely.
 * **SCPs** (Organizations) = account-level permission ceilings — applies to *everything* including admins, but not the management account itself.
 
-### 🔹 Users vs Roles vs Identity Center
+### Users vs Roles vs Identity Center
 
 ```bash
 # ❌ long-lived access keys on IAM users — legacy pattern
@@ -338,7 +338,7 @@ aws ce get-cost-and-usage --time-period Start=2026-10-01,End=2026-11-01 \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official AWS Documentation](https://docs.aws.amazon.com/)
 * 🏛️ [AWS Well-Architected Framework](https://aws.amazon.com/architecture/well-architected/)

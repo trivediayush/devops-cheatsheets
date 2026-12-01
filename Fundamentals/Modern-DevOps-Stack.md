@@ -1,4 +1,4 @@
-# 🚀 The Modern DevOps Stack — Newer Tools by Category
+# The Modern DevOps Stack — Newer Tools by Category
 
 **The current-generation tooling landscape.** Not the classics (those have their own cheatsheets) — the newer tools reshaping each category. What they are, why they exist, and when they're worth it.
 
@@ -129,7 +129,7 @@ Adopt when it:                      Avoid when it:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [CNCF Landscape](https://landscape.cncf.io/) — the full map
 * 📦 [CNCF Graduated Projects](https://www.cncf.io/projects/) — the maturity signal
