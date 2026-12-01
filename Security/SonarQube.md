@@ -1,4 +1,4 @@
-# 📊 SonarQube Cheatsheet
+# SonarQube Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/sonar" height="90"></p> -->
 
@@ -21,7 +21,7 @@
 
 ## **2. Installation & Quickstart**
 
-### 🔹 Run with Docker (Community Edition)
+### Run with Docker (Community Edition)
 
 ```bash
 docker run -d \
@@ -38,7 +38,7 @@ Default credentials: `admin` / `admin` (forced change on first login).
 > [!IMPORTANT]
 > **Supported Databases**: SonarQube supports **PostgreSQL**, **Microsoft SQL Server**, and **Oracle**. *(MySQL support was discontinued in SonarQube 7.9+).*
 
-### 🔹 Linux Host Kernel Requirements
+### Linux Host Kernel Requirements
 
 Because SonarQube embeds Elasticsearch, you must increase the virtual memory map count on the host:
 
@@ -105,7 +105,7 @@ mvn clean verify sonar:sonar \
 
 ## **5. CI/CD Pipeline Integrations**
 
-### 🔹 GitHub Actions Workflow
+### GitHub Actions Workflow
 
 ```yaml
 name: SonarQube Analysis
@@ -136,7 +136,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
 
-### 🔹 GitLab CI Pipeline (`.gitlab-ci.yml`)
+### GitLab CI Pipeline (`.gitlab-ci.yml`)
 
 ```yaml
 stages:
@@ -187,7 +187,7 @@ Install the **SonarLint** extension in VS Code, IntelliJ, or Eclipse:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official SonarQube Documentation](https://docs.sonarsource.com/sonarqube/latest/)
 * 📦 [SonarQube Scanner CLI](https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonar-scanner/)

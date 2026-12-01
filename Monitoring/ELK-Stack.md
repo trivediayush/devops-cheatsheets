@@ -1,4 +1,4 @@
-# 🔍 ELK Stack Cheatsheet
+# ELK Stack Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/elastic" height="90"></p> -->
 
@@ -67,7 +67,7 @@ Access Kibana at `http://localhost:5601` and Elasticsearch at `http://localhost:
 
 ## **3. Elasticsearch Operations & Diagnostics**
 
-### 🔹 Cluster Health & Node Inspection
+### Cluster Health & Node Inspection
 
 ```bash
 # Check cluster status (green, yellow, red)
@@ -86,7 +86,7 @@ curl -s -X GET "http://localhost:9200/_cat/shards?v"
 curl -s -X GET "http://localhost:9200/_cluster/allocation/explain?pretty"
 ```
 
-### 🔹 CRUD Operations & Search
+### CRUD Operations & Search
 
 ```bash
 # Index a single document
@@ -225,7 +225,7 @@ Validate and run:
 
 ## **6. Beats & Modern Elastic Agent**
 
-### 🔹 Filebeat Configuration (`/etc/filebeat/filebeat.yml`)
+### Filebeat Configuration (`/etc/filebeat/filebeat.yml`)
 
 ```yaml
 filebeat.inputs:
@@ -245,7 +245,7 @@ output.logstash:
   hosts: ["logstash:5044"]
 ```
 
-### 🔹 Elastic Agent & Fleet (Modern Unified Architecture)
+### Elastic Agent & Fleet (Modern Unified Architecture)
 
 In Elastic 8.x+, **Elastic Agent** replaces individual standalone Beats (Filebeat, Metricbeat, Heartbeat, Packetbeat) with a single unified binary managed centrally from Kibana via **Fleet**:
 
@@ -295,7 +295,7 @@ Elasticsearch 8.x enables TLS and user authentication by default.
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Elasticsearch Official Documentation](https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html)
 * 📖 [Logstash Reference](https://www.elastic.co/guide/en/logstash/current/index.html)

@@ -1,4 +1,4 @@
-# ☸️ Kubernetes Production Edge Cases — Diagrams & Answers
+# Kubernetes Production Edge Cases — Diagrams & Answers
 
 Every Kubernetes engineer knows `kubectl get pods`. Senior Platform & SRE engineers know the **subtle kernel, controller, scheduler, and storage race conditions** that only appear under real production traffic.
 
@@ -219,7 +219,7 @@ spec:
 
 ---
 
-## **📚 Practice & Related Playbooks**
+## **Practice & Related Playbooks**
 
 - 🧪 [Practice Live Kubernetes Troubleshooting — practice.atrivedi.online](https://practice.atrivedi.online/)
 - 🔥 [Production Outage Scenarios](./Production-Outage-Scenarios.md)

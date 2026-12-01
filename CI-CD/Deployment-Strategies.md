@@ -1,4 +1,4 @@
-# 🚦 Deployment Strategies Cheatsheet
+# Deployment Strategies Cheatsheet
 
 **How you roll out a new version** — every strategy from "just replace it" to shadow traffic. Which to use, the trade-offs, and how to implement each on Kubernetes.
 
@@ -201,7 +201,7 @@ Never do a breaking schema change and an app deploy in one step — that forces 
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [K8s Deployment Strategies — official](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#strategy)
 * 📦 [Argo Rollouts](https://argoproj.github.io/rollouts/)

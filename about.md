@@ -1,4 +1,4 @@
-# 👤 About
+# About
 
 **DevOps Cheatsheets** — a practical, interview-depth reference for DevOps, SRE, and platform engineering work. Built to be the place you look things up instead of hunting through tutorials.
 

@@ -1,4 +1,4 @@
-# 🌐 Consul Cheatsheet
+# Consul Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/consul" height="90"></p> -->
 
@@ -22,7 +22,7 @@
 
 ## **2. CLI Quick Reference**
 
-### 🔹 Starting & Inspecting Clusters
+### Starting & Inspecting Clusters
 
 ```bash
 # Start a local development server
@@ -142,13 +142,13 @@ consul kv delete -recurse config/web/
 
 Consul Connect injects Envoy sidecars to provide mutual TLS (mTLS) and traffic segmentation.
 
-### 🔹 Starting Envoy Sidecar Proxy
+### Starting Envoy Sidecar Proxy
 
 ```bash
 consul connect envoy -sidecar-for=web-1
 ```
 
-### 🔹 Traffic Authorization (Intentions)
+### Traffic Authorization (Intentions)
 
 Intentions control which services are allowed to establish connections:
 
@@ -222,7 +222,7 @@ syncCatalog:
   enabled: true
 ```
 
-### 🔹 Automatic Sidecar Injection in Pods
+### Automatic Sidecar Injection in Pods
 
 Add annotations to your Kubernetes deployment:
 
@@ -248,7 +248,7 @@ spec:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Consul Documentation](https://developer.hashicorp.com/consul/docs)
 * 🎓 [HashiCorp Developer Tutorials](https://developer.hashicorp.com/consul/tutorials)

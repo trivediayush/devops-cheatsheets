@@ -1,4 +1,4 @@
-# 🤖 AI Fundamentals for Engineers
+# AI Fundamentals for Engineers
 
 **The vocabulary that makes AI conversations make sense** — ML vs GenAI, training vs inference, tokens, embeddings, GPUs. Written for infrastructure/platform people who need to *run* AI workloads and understand the engineers building them.
 
@@ -115,7 +115,7 @@ ollama serve                       # serves http://localhost:11434 — OpenAI-co
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [LLM Visualization (bbycroft)](https://bbycroft.net/llm) — see the internals visually
 * 📦 [Hugging Face](https://huggingface.co/) — model hub, docs, inference endpoints

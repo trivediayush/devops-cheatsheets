@@ -1,4 +1,4 @@
-# 💾 Disaster Recovery, Backups & Multi-Region Architecture Cheatsheet
+# Disaster Recovery, Backups & Multi-Region Architecture Cheatsheet
 
 Backups you have never restored are **just expensive files on S3**. Production SRE teams design **Disaster Recovery (DR)** around explicit **RPO** and **RTO** targets, automate Kubernetes + database backups, and verify restores through scheduled drills.
 

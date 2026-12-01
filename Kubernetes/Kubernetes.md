@@ -1,4 +1,4 @@
-# ☸️ Kubernetes Cheatsheet
+# Kubernetes Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/kubernetes" height="90"></p> -->
 
@@ -35,7 +35,7 @@
 
 ## **2. Everyday `kubectl` Quick Reference**
 
-### 🔹 Cluster & Node Management
+### Cluster & Node Management
 
 ```bash
 # Cluster health and API endpoint
@@ -55,7 +55,7 @@ kubectl top nodes
 kubectl top pods -A --sort-by=cpu
 ```
 
-### 🔹 Pod & Workload Operations
+### Pod & Workload Operations
 
 ```bash
 # Run a quick disposable test pod
@@ -94,7 +94,7 @@ kubectl debug node/worker-1 -it --image=busybox
 
 ## **4. Workload Manifests**
 
-### 🔹 Production Deployment Manifest
+### Production Deployment Manifest
 
 ```yaml
 apiVersion: apps/v1
@@ -142,7 +142,7 @@ spec:
 
 ## **5. Services & The Modern Gateway API**
 
-### 🔹 ClusterIP & Headless Service
+### ClusterIP & Headless Service
 
 ```yaml
 apiVersion: v1
@@ -158,7 +158,7 @@ spec:
       targetPort: 80
 ```
 
-### 🔹 Kubernetes Gateway API (Official Evolution of Ingress)
+### Kubernetes Gateway API (Official Evolution of Ingress)
 
 The Gateway API provides expressive, role-oriented routing:
 
@@ -224,7 +224,7 @@ kubectl auth can-i create deployments --namespace default
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Kubernetes Documentation](https://kubernetes.io/docs/)
 * 📦 [Kubernetes Gateway API Specification](https://gateway-api.sigs.k8s.io/)

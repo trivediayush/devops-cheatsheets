@@ -1,4 +1,4 @@
-# 🏠 Hosting Platforms — Shared, VPS, Cloud & Common Errors
+# Hosting Platforms — Shared, VPS, Cloud & Common Errors
 
 **Where apps actually live.** Shared hosting vs VPS vs cloud vs PaaS, control panels (hPanel/cPanel), deployment flows, and the hosting-specific errors nobody explains.
 
@@ -151,7 +151,7 @@ curl -I https://example.com        # now hits the NEW server
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Hostinger Tutorials](https://www.hostinger.com/tutorials/) — hPanel walkthroughs
 * 📦 [DigitalOcean Community Tutorials](https://www.digitalocean.com/community/tutorials) — excellent VPS/server guides

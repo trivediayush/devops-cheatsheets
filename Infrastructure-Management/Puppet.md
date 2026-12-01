@@ -1,7 +1,7 @@
-# 🤖 Puppet Cheat Sheet
+# Puppet Cheat Sheet
 
 
-## 📘 Introduction
+## Introduction
 
 [Puppet](https://puppet.com) is an **enterprise-grade configuration management tool** that automates the provisioning, configuration, and compliance of infrastructure across multi-cloud and on-premises environments.
 
@@ -9,7 +9,7 @@ Puppet uses a **declarative domain-specific language (DSL)** based on Ruby to mo
 
 ---
 
-## 🧠 Key Concepts
+## Key Concepts
 
 | Term | Description |
 | --- | --- |
@@ -24,33 +24,33 @@ Puppet uses a **declarative domain-specific language (DSL)** based on Ruby to mo
 
 ---
 
-## 🧾 Puppet Commands Quick Reference
+## Puppet Commands Quick Reference
 
 <details>
 <summary>🟢 Beginner Commands (Click to Expand)</summary>
 
-### 🔹 Check Version & Environment
+### Check Version & Environment
 
 ```bash
 puppet --version
 facter --version
 ```
 
-### 🔹 Apply Manifest Locally
+### Apply Manifest Locally
 
 ```bash
 puppet apply manifest.pp
 puppet apply --noop manifest.pp   # Dry-run mode (no changes applied)
 ```
 
-### 🔹 Syntax Validation & Linting
+### Syntax Validation & Linting
 
 ```bash
 puppet parser validate manifest.pp
 puppet-lint manifest.pp
 ```
 
-### 🔹 Inspect & Query System Resources
+### Inspect & Query System Resources
 
 ```bash
 puppet resource user root
@@ -58,7 +58,7 @@ puppet resource service sshd
 puppet resource package nginx
 ```
 
-### 🔹 View System Facts
+### View System Facts
 
 ```bash
 facter
@@ -74,7 +74,7 @@ facter memory.system.available
 <details>
 <summary>🟡 Intermediate Commands (Click to Expand)</summary>
 
-### 🔹 PDK (Puppet Development Kit)
+### PDK (Puppet Development Kit)
 
 ```bash
 pdk new module my_module
@@ -83,7 +83,7 @@ pdk validate                      # Syntax, linting, metadata check
 pdk test unit                     # Run RSpec unit tests
 ```
 
-### 🔹 Manage Modules
+### Manage Modules
 
 ```bash
 puppet module list
@@ -92,7 +92,7 @@ puppet module install puppetlabs-docker
 puppet module upgrade puppetlabs-apt
 ```
 
-### 🔹 Trigger Agent Run Manually
+### Trigger Agent Run Manually
 
 ```bash
 # Run agent once and print verbose output
@@ -112,7 +112,7 @@ puppet agent -t --debug
 <details>
 <summary>🔴 Advanced Commands (Click to Expand)</summary>
 
-### 🔹 Certificate Authority Management (`puppetserver ca`)
+### Certificate Authority Management (`puppetserver ca`)
 
 ```bash
 # List all pending certificate signing requests (CSRs)
@@ -129,7 +129,7 @@ puppetserver ca revoke --certname node1.example.com
 puppetserver ca clean --certname node1.example.com
 ```
 
-### 🔹 PuppetDB & PQL Queries
+### PuppetDB & PQL Queries
 
 ```bash
 # Query nodes by operating system
@@ -139,13 +139,13 @@ puppet query 'inventory[certname] { facts.os.family = "Debian" }'
 puppet query 'resources[certname] { type = "Package" and title = "openssl" }'
 ```
 
-### 🔹 Hiera CLI Lookup
+### Hiera CLI Lookup
 
 ```bash
 puppet lookup my_module::port --node web1.example.com --explain
 ```
 
-### 🔹 Puppet Bolt (Agentless Task Execution)
+### Puppet Bolt (Agentless Task Execution)
 
 ```bash
 bolt command run "uptime" --targets linux_servers
@@ -157,9 +157,9 @@ bolt plan run myplan::deploy --targets all
 
 ---
 
-## 🟢 Beginner Level: Syntax & Resources
+## Beginner Level: Syntax & Resources
 
-### 🔹 Basic Resource Declaration
+### Basic Resource Declaration
 
 ```puppet
 # Manage file
@@ -185,11 +185,11 @@ service { 'nginx':
 
 ---
 
-## 🔗 Resource Relationships & Chaining
+## Resource Relationships & Chaining
 
 In Puppet, resources do not execute in linear top-to-bottom order by default. You must declare explicit dependencies using metaparameters or chaining arrows.
 
-### 🔹 Relationship Metaparameters
+### Relationship Metaparameters
 
 | Metaparameter | Behavior |
 | --- | --- |
@@ -216,7 +216,7 @@ service { 'nginx':
 }
 ```
 
-### 🔹 Chaining Arrows
+### Chaining Arrows
 
 Use `->` (ordering) and `~>` (ordering with notification):
 
@@ -226,9 +226,9 @@ Package['nginx'] -> File['/etc/nginx/nginx.conf'] ~> Service['nginx']
 
 ---
 
-## 🟡 Intermediate Level: Classes, Defined Types & Modules
+## Intermediate Level: Classes, Defined Types & Modules
 
-### 🔸 Classes vs Defined Types
+### Classes vs Defined Types
 
 * **Class**: Singleton. Can only be declared once per node.
 * **Defined Type**: Reusable prototype. Can be instantiated multiple times with different titles.
@@ -289,7 +289,7 @@ nginx::vhost { 'shop.example.com':
 
 ---
 
-### 🔸 Templates: EPP (Embedded Puppet) vs ERB
+### Templates: EPP (Embedded Puppet) vs ERB
 
 Modern Puppet favors **EPP (`.epp`)** templates using native Puppet DSL over legacy ERB.
 
@@ -319,9 +319,9 @@ file { '/etc/nginx/conf.d/site.conf':
 
 ---
 
-## 🔴 Advanced Level: Hiera & Directory Environments
+## Advanced Level: Hiera & Directory Environments
 
-### 🔹 Modern Hiera 5 Configuration (`hiera.yaml`)
+### Modern Hiera 5 Configuration (`hiera.yaml`)
 
 Hiera separates code logic from site-specific data:
 
@@ -355,7 +355,7 @@ app::db_user: 'app_admin'
 
 ---
 
-### 🔹 Encrypted Secrets with Hiera-eYAML
+### Encrypted Secrets with Hiera-eYAML
 
 Encrypt passwords directly in your git repository:
 
@@ -373,7 +373,7 @@ app::db_password: >
 
 ---
 
-## 📌 Puppet Best Practices
+## Puppet Best Practices
 
 1. **Use PDK for Module Authoring**: Standardize code style, unit tests, and validation.
 2. **Always Declare Explicit Dependencies**: Use `require`, `notify`, or chaining arrows (`->`, `~>`) rather than relying on evaluation order.
@@ -383,7 +383,7 @@ app::db_password: >
 
 ---
 
-## 📚 Learning Resources
+## Learning Resources
 
 * 📘 [Official Puppet Documentation](https://puppet.com/docs/puppet/latest/puppet_index.html)
 * 📦 [Puppet Forge (Community Modules)](https://forge.puppet.com/)

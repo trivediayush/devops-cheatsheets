@@ -1,4 +1,4 @@
-# 🚀 Envoy Proxy Cheatsheet
+# Envoy Proxy Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/envoyproxy" height="90"></p> -->
 
@@ -101,7 +101,7 @@ static_resources:
 
 ## **3. Running & Validating Envoy**
 
-### 🔹 Run with Docker
+### Run with Docker
 
 ```bash
 # Run Envoy container mounting your configuration
@@ -113,7 +113,7 @@ docker run -d \
   envoyproxy/envoy:v1.30-latest
 ```
 
-### 🔹 CLI Validation
+### CLI Validation
 
 ```bash
 # Validate configuration file without starting proxy
@@ -196,7 +196,7 @@ clusters:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Envoy Documentation](https://www.envoyproxy.io/docs/envoy/latest/)
 * 📦 [Envoy GitHub Repository](https://github.com/envoyproxy/envoy)

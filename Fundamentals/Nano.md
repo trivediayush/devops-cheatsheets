@@ -1,4 +1,4 @@
-# 📝 Nano Cheatsheet
+# Nano Cheatsheet
 
 **Nano** — the friendly terminal editor. No modes, shortcuts shown at the bottom, opens instantly on nearly every server. For quick config edits it's often the fastest correct tool.
 
@@ -88,7 +88,7 @@ sed -i → scripted edits across many files
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [GNU Nano Manual](https://www.nano-editor.org/docs.php)
 * 📦 `nano --help` and `man nano` — the cheatsheet is built in

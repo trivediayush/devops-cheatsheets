@@ -1,4 +1,4 @@
-# 👨‍✈️ Jenkins Cheatsheet
+# Jenkins Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/jenkins" height="90"></p> -->
 
@@ -12,7 +12,7 @@
 > [!IMPORTANT]
 > Modern Jenkins requires **Java 17 or Java 21 LTS**. Support for Java 8 and Java 11 has been retired. Deprecated `apt-key add` has been replaced by the official `/etc/apt/keyrings` workflow.
 
-### 🔹 Running with Docker (Recommended)
+### Running with Docker (Recommended)
 
 ```bash
 docker run -d \
@@ -23,7 +23,7 @@ docker run -d \
   jenkins/jenkins:lts-jdk17
 ```
 
-### 🔹 Ubuntu / Debian (Modern Keyring Method)
+### Ubuntu / Debian (Modern Keyring Method)
 
 ```bash
 # Install Java 17 LTS
@@ -53,7 +53,7 @@ sudo systemctl enable --now jenkins
 | **Error Handling** | Built-in `post` blocks (`always`, `failure`) | Groovy `try-catch-finally` |
 | **Recommendation** | **Industry Standard** for modern pipelines | Legacy or advanced conditional flows |
 
-### 🔹 Using the `script` Block Escape Hatch in Declarative
+### Using the `script` Block Escape Hatch in Declarative
 
 When complex procedural logic (loops, dynamic maps) is unavoidable, use the `script` block:
 
@@ -302,7 +302,7 @@ tar -czvf jenkins_backup_$(date +%F).tar.gz \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Jenkins Documentation](https://www.jenkins.io/doc/)
 * 📦 [Jenkins Plugin Index](https://plugins.jenkins.io/)

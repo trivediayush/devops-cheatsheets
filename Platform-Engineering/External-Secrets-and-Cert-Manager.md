@@ -1,4 +1,4 @@
-# 🔐 External Secrets Operator & cert-manager Cheatsheet
+# External Secrets Operator & cert-manager Cheatsheet
 
 Never commit plaintext secrets to Git, and never renew TLS certificates manually. In 2026, **External Secrets Operator (ESO)** and **cert-manager** are mandatory foundational add-ons on every production Kubernetes platform.
 

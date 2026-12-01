@@ -1,4 +1,4 @@
-# ⚡ Linkerd Cheatsheet
+# Linkerd Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/linkerd" height="90"></p> -->
 
@@ -20,7 +20,7 @@
 
 ## **2. `linkerd` CLI Quick Reference**
 
-### 🔹 Installation & Verification
+### Installation & Verification
 
 ```bash
 # Validate Kubernetes cluster readiness
@@ -36,7 +36,7 @@ linkerd install | kubectl apply -f -
 linkerd check
 ```
 
-### 🔹 Installing Observability Extension (`viz`)
+### Installing Observability Extension (`viz`)
 
 ```bash
 # Install the visualization & metrics extension
@@ -55,14 +55,14 @@ linkerd viz dashboard
 
 Linkerd injects the micro-proxy via Kubernetes annotations.
 
-### 🔹 Mesh a Namespace
+### Mesh a Namespace
 
 ```bash
 # Label a namespace for automatic proxy injection
 kubectl annotate namespace default linkerd.io/inject=enabled
 ```
 
-### 🔹 Mesh an Existing Deployment via CLI
+### Mesh an Existing Deployment via CLI
 
 ```bash
 kubectl get deploy my-app -o yaml | linkerd inject - | kubectl apply -f -
@@ -97,7 +97,7 @@ linkerd viz tap deploy/web --path /api/v1 --status 500
 
 Linkerd uses `Server` and `AuthorizationPolicy` CRDs to enforce zero-trust inbound access control.
 
-### 🔹 Define a Protected Server (`Server`)
+### Define a Protected Server (`Server`)
 
 ```yaml
 apiVersion: policy.linkerd.io/v1beta1
@@ -113,7 +113,7 @@ spec:
   proxyProtocol: HTTP/1
 ```
 
-### 🔹 Authorize Client Access (`AuthorizationPolicy`)
+### Authorize Client Access (`AuthorizationPolicy`)
 
 Allow only the `ingress-controller` service account to access the `admin-http` server:
 
@@ -166,7 +166,7 @@ spec:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Linkerd Documentation](https://linkerd.io/2/overview/)
 * 📦 [Linkerd GitHub Repository](https://github.com/linkerd/linkerd2)

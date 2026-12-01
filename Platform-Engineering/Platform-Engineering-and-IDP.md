@@ -1,4 +1,4 @@
-# 🏗️ Platform Engineering & Internal Developer Platforms (IDP) Cheatsheet
+# Platform Engineering & Internal Developer Platforms (IDP) Cheatsheet
 
 **Platform Engineering** treats internal infrastructure and delivery tooling as a **product** built for application developers. Instead of filing tickets to an ops queue or forcing every product team to master Terraform, Helm, IAM, and Istio from scratch, a platform team builds an **Internal Developer Platform (IDP)** with self-service **Golden Paths** (paved roads) that encode security, compliance, FinOps, and observability by default.
 

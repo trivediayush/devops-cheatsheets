@@ -1,4 +1,4 @@
-# 🪪 IAM & Identity — Authentication & Authorization
+# IAM & Identity — Authentication & Authorization
 
 **Identity is the new perimeter.** In cloud-native systems, "who/what is calling" matters more than "where the call comes from." This covers the concepts, protocols, and vendors — Okta, Entra ID, Keycloak — that show up in real architectures.
 
@@ -98,7 +98,7 @@ Modern stacks layer them: RBAC for coarse groups + ABAC conditions for precision
 
 ## **6. The Vendors — What Each Actually Is**
 
-### 🔹 Okta
+### Okta
 
 Cloud IdP for workforce identity: **Universal Directory** (user store), SSO to SAML/OIDC apps, Adaptive MFA, **Lifecycle Management** (SCIM provisioning/deprovisioning — joiner/mover/leaver automation), Okta Workflows (no-code automation), Advanced Server Access (SSH/RDP via OIDC short-lived certs), Okta API Access Management (OAuth as a service).
 
@@ -109,15 +109,15 @@ Leaver: HR offboard → Okta → disable + deprovision everywhere → no orphan 
 
 Okta concepts to know: *Okta Identity Engine (OIE)* vs Classic, *Okta orgs* (tenant), *Okta Verify* (MFA app), *Sign-on policies*, *Inline hooks* (custom logic during flows).
 
-### 🔹 Microsoft Entra ID (ex-Azure AD)
+### Microsoft Entra ID (ex-Azure AD)
 
 Same class as Okta but Microsoft-native: SSO, Conditional Access (context-aware policies — device + location + risk), PIM (Privileged Identity Management — **just-in-time** admin elevation with approval + audit), B2B/B2C guest flows, workload identities (managed identities + service principals).
 
-### 🔹 Keycloak
+### Keycloak
 
 Self-hosted open-source IdP (Red Hat) — full OIDC/SAML/social-login/broker in one Java app. The standard for "need an IdP we control" (on-prem, air-gap, cost-sensitive).
 
-### 🔹 Auth0 / Cognito / WorkOS / Clerk
+### Auth0 / Cognito / WorkOS / Clerk
 
 CIAM (customer identity) — auth for your *product's* users, not your workforce. Managed login, social providers, MFA, user migration.
 
@@ -162,7 +162,7 @@ Practical stack: IdP (Okta/Entra) → device trust (MDM) → context-aware polic
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [OAuth 2.0 Simplified (oauth.com)](https://www.oauth.com/)
 * 📦 [OIDC Primer (Okta)](https://developer.okta.com/docs/concepts/oauth-openid/)

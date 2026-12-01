@@ -1,4 +1,4 @@
-# 🔥 Production Outage Scenarios — War-Room Playbook & Answers
+# Production Outage Scenarios — War-Room Playbook & Answers
 
 **High-severity SEV0/SEV1 production failures rarely have obvious error messages.** Each scenario below follows the exact war-room structure asked in Senior/Staff SRE interviews and lived at 2 AM: **Symptom → Architecture Diagram → Diagnostic Commands → Root Cause Answer → Immediate Mitigation → Permanent Fix.**
 
@@ -216,7 +216,7 @@ ping -M do -s 1392 -c 3 <target-ip>   # Succeeds -> MTU is ~1420!
 
 ---
 
-## **📚 Practice & Related Playbooks**
+## **Practice & Related Playbooks**
 
 - 🧪 [Hands-On Production Troubleshooting Labs — practice.atrivedi.online](https://practice.atrivedi.online/)
 - ☸️ [Kubernetes Production Edge Cases](./Kubernetes-Edge-Cases.md)

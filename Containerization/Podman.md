@@ -1,4 +1,4 @@
-# 🦭 Podman Cheatsheet
+# Podman Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/podman" height="90"></p> -->
 
@@ -241,7 +241,7 @@ podman run -d --memory 512m --cpus 0.5 --pids-limit 100 myapp
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Podman Documentation](https://podman.io/)
 * 📦 [Podman GitHub Repository](https://github.com/containers/podman)

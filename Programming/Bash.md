@@ -1,4 +1,4 @@
-# 🐚 Bash & Shell Scripting Cheatsheet
+# Bash & Shell Scripting Cheatsheet
 
 **Bash** — the lingua franca of automation. Every CI pipeline, Docker entrypoint, cron job, and ops script touches it. This is the version that survives production: strict mode, quoting discipline, and the text-processing toolkit.
 
@@ -322,7 +322,7 @@ curl -s -o /dev/null -w "%{http_code} %{time_total}\n" URL      # status+timing
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Greg's Bash Guide](https://mywiki.wooledge.org/BashGuide) — the definitive reference
 * 📦 [ShellCheck](https://www.shellcheck.net/) — lint everything

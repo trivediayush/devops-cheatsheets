@@ -1,4 +1,4 @@
-# 🧠 GenAI, RAG & Agents — Applied AI Cheatsheet
+# GenAI, RAG & Agents — Applied AI Cheatsheet
 
 **How modern GenAI apps are actually built.** Prompting, RAG, function calling, agents — the architecture patterns behind "AI features" in products, plus the infra that runs them.
 
@@ -153,7 +153,7 @@ Real-time classification at scale    → Small specialized model, not a giant LL
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Prompt Engineering Guide](https://www.promptingguide.ai/)
 * 📦 [Model Context Protocol](https://modelcontextprotocol.io/)

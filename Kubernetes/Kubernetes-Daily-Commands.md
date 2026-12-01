@@ -1,4 +1,4 @@
-# 🛠️ Kubernetes Daily Commands — The kubectl Workbench
+# Kubernetes Daily Commands — The kubectl Workbench
 
 **The kubectl you actually type every day.** Context juggling, inspection, debugging, rollouts, and the error→fix table.
 
@@ -205,7 +205,7 @@ krew install neat ctx ns     # the plugin manager
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [kubectl Reference](https://kubernetes.io/docs/reference/kubectl/)
 * 📦 [kubectl Cheat Sheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/) — the official quick list

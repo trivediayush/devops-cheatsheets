@@ -1,4 +1,4 @@
-# 🏛️ Platform & SRE System Design Interview Playbook (2026)
+# Platform & SRE System Design Interview Playbook (2026)
 
 Senior, Staff, and Principal **DevOps, Platform, and SRE** interviews in 2026 go far beyond "write a Dockerfile" — interviewers evaluate how you architect **multi-region resilience, zero-downtime migrations, high-scale IDPs, observability pipelines, and calm incident debugging under pressure**.
 

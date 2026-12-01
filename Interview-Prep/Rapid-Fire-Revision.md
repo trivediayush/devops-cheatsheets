@@ -1,4 +1,4 @@
-# ⚡ Rapid-Fire Revision — DevOps/SRE Flash Cheatsheet
+# Rapid-Fire Revision — DevOps/SRE Flash Cheatsheet
 
 **The 10-minute pre-interview scan.** One-line definitions and commands across the whole stack — when the interviewer says "in 30 seconds, what is X?"
 

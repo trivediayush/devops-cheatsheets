@@ -1,4 +1,4 @@
-# 📋 Jira Cheatsheet
+# Jira Cheatsheet
 
 **Jira** — Atlassian's issue tracker that runs most enterprise delivery. Boards, sprints, JQL, workflows, automation, and the REST API for wiring it into your pipelines.
 
@@ -152,7 +152,7 @@ DEV-123 #transition "In Review"
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Jira REST API v3](https://developer.atlassian.com/cloud/jira/platform/rest/v3/)
 * 📦 [JQL Reference](https://support.atlassian.com/jira-software-cloud/docs/advanced-searching/)

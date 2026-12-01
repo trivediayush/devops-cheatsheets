@@ -1,4 +1,4 @@
-# 🛠️ OpenTofu, Terragrunt & Pulumi (2026 IaC Stack) Cheatsheet
+# OpenTofu, Terragrunt & Pulumi (2026 IaC Stack) Cheatsheet
 
 After HashiCorp's 2023 BSL license change, the 2026 Infrastructure-as-Code landscape solidified around **OpenTofu** (the Linux Foundation open-source successor to Terraform), **Terragrunt** (DRY multi-environment orchestration), and **Pulumi** (real programming-language IaC in TypeScript, Go, and Python).
 

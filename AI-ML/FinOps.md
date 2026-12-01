@@ -1,4 +1,4 @@
-# 💰 FinOps — Cloud Cost Engineering
+# FinOps — Cloud Cost Engineering
 
 **FinOps = bringing financial accountability to variable cloud spend.** Not "spend less" — "spend smarter, with data." It's an engineering discipline now, and cloud bills are the fastest-growing line item at most companies.
 
@@ -46,7 +46,7 @@ The big surprise costs:
 
 ## **3. The Levers — What You Actually Do**
 
-### 🔹 Visibility (Inform phase)
+### Visibility (Inform phase)
 
 ```bash
 # AWS: Cost Explorer / CUR — the source of truth
@@ -65,7 +65,7 @@ az billing account list
 
 **Allocation models:** *Showback* (each team sees their bill — visibility without charging) → *Chargeback* (real internal billing). Showback first; chargeback when data is trustworthy.
 
-### 🔹 Optimization (Optimize phase)
+### Optimization (Optimize phase)
 
 | Lever | What it is | Savings |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ az billing account list
 | **Off-hours scheduling** | Dev/staging off nights+weekends | ~65% on non-prod (only ~30% of hours are business hours) |
 | **Architecture** | Fewer AZ hops, VPC endpoints, CDN caching | Removes transfer costs structurally |
 
-### 🔹 Unit economics — the mature metric
+### Unit economics — the mature metric
 
 ```text
 Cost per request = total service cost / requests
@@ -158,7 +158,7 @@ The FinOps endgame: engineers who can *do the math* — "this change adds $X/mo 
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [FinOps Foundation](https://www.finops.org/framework/)
 * 📦 [Infracost](https://www.infracost.io/) — cloud cost in your PRs

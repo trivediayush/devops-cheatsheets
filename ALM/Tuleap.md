@@ -1,4 +1,4 @@
-# 🧭 Tuleap Cheatsheet
+# Tuleap Cheatsheet
 
 ![text](https://www.tuleap.org/themes/tuleap/img/tuleap-logo.svg)
 
@@ -21,7 +21,7 @@
 
 ## **2. Installation Quickstart**
 
-### 🔹 Docker (Community Edition)
+### Docker (Community Edition)
 
 ```bash
 # Create volumes for data persistence
@@ -42,7 +42,7 @@ docker run -d \
 docker logs -f tuleap
 ```
 
-### 🔹 RHEL / Rocky Linux (Production)
+### RHEL / Rocky Linux (Production)
 
 ```bash
 dnf install -y tuleap \
@@ -102,7 +102,7 @@ curl -X POST -H "X-Auth-AccessKey: $TULEAP_KEY" \
 
 ## **6. CI/CD Integration**
 
-### 🔹 Jenkins Plugin
+### Jenkins Plugin
 
 Install the **Tuleap** plugin in Jenkins to get build status reported back onto artifacts and Git commits:
 
@@ -125,7 +125,7 @@ pipeline {
 }
 ```
 
-### 🔹 Webhooks / Generic CI
+### Webhooks / Generic CI
 
 ```bash
 # Update an artifact from any CI job via REST
@@ -178,7 +178,7 @@ tuleap queue-task-worker                    # Process background jobs
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Tuleap Documentation](https://docs.tuleap.org/)
 * 📦 [Tuleap REST API Reference](https://docs.tuleap.org/user-guide/integration/api/rest.html)

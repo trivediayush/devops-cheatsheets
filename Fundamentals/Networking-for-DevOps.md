@@ -1,4 +1,4 @@
-# 🌐 Networking for DevOps — The Production View
+# Networking for DevOps — The Production View
 
 **Not the OSI model from class — the networking that actually breaks your deploys at 2 AM.** DNS, TCP, TLS, LB types, NAT, MTU, and the debug commands that find "it works on my machine" problems.
 
@@ -143,7 +143,7 @@ Fix: clamp MSS (`iptables -t mangle -A POSTROUTING -p tcp --tcp-flags SYN,RST SY
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Julia Evans' Networking Zines (wizardzines)](https://wizardzines.com/)
 * 📦 [Cloudflare Learning Center](https://www.cloudflare.com/learning/)

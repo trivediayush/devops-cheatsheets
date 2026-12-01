@@ -1,4 +1,4 @@
-# 🚪 Kubernetes Gateway API Cheatsheet
+# Kubernetes Gateway API Cheatsheet
 
 **Gateway API** — the successor to Ingress. Ingress was one resource doing too many jobs; Gateway API splits it into **infrastructure** (Gateway, owned by platform teams) and **routes** (HTTPRoute etc., owned by app teams), with role-based separation and protocol extensibility built in.
 
@@ -231,7 +231,7 @@ ingress2gateway print --providers=ingress-nginx --input-file ingress.yaml
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Gateway API Docs](https://gateway-api.sigs.k8s.io/)
 * 📦 [Implementations](https://gateway-api.sigs.k8s.io/implementations/)

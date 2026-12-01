@@ -1,4 +1,4 @@
-# 🎯 DevOps Interview — Fresher (0–1 Years)
+# DevOps Interview — Fresher (0–1 Years)
 
 **What interviewers test at this level**: fundamentals, curiosity, and whether you can explain *why* — not just commands. They don't expect production war stories; they expect you to not freeze on "what happens when you type a URL?"
 
@@ -168,7 +168,7 @@ A: Object (S3) = files as objects over HTTP, infinitely scalable, no filesystem.
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [90DaysOfDevOps](https://github.com/MichaelCade/90DaysOfDevOps)
 * 📦 [DevOps Exercises (practice Q&A)](https://github.com/bregman-arie/devops-exercises)

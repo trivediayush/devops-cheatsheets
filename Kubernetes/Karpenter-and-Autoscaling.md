@@ -1,4 +1,4 @@
-# ⚡ Karpenter, KEDA & Kubernetes Autoscaling Cheatsheet
+# Karpenter, KEDA & Kubernetes Autoscaling Cheatsheet
 
 In 2026, production Kubernetes clusters combine **three complementary autoscaling layers**:
 1. **Pod Horizontal Scaling** — **HPA** (CPU/Memory) and **KEDA** (event-driven queues, Kafka, Prometheus, scale-to-zero).

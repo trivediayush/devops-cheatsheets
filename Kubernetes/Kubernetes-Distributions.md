@@ -1,4 +1,4 @@
-# 🗺️ Kubernetes Distributions & Flavors
+# Kubernetes Distributions & Flavors
 
 **"Kubernetes" isn't one thing** — upstream K8s, lightweight distros, dev tools, enterprise platforms, and cloud-managed services all speak the same API but differ wildly in ops burden. Choosing the right one is an architecture decision.
 
@@ -29,7 +29,7 @@
 
 ## **2. Lightweight Distros — Deep Cuts**
 
-### 🔹 K3s — The One You'll Actually Meet
+### K3s — The One You'll Actually Meet
 
 ```bash
 # Server (control plane + worker in one)
@@ -48,7 +48,7 @@ INSTALL_K3S_SKIP_DOWNLOAD=true ./install.sh
 
 K3s changes vs upstream: single binary, **SQLite** instead of etcd (etcd still available for HA), bundled flannel/traefik/servicelb (all disableable), runs on 512MB RAM. Ships images via airgap tarball — designed for disconnected sites.
 
-### 🔹 kind — K8s in Docker (CI favorite)
+### kind — K8s in Docker (CI favorite)
 
 ```bash
 kind create cluster --name ci --config kind.yaml
@@ -67,7 +67,7 @@ nodes:
   - role: worker
 ```
 
-### 🔹 k3d / minikube / MicroK8s — Quick Reference
+### k3d / minikube / MicroK8s — Quick Reference
 
 ```bash
 k3d cluster create dev --servers 1 --agents 2 --port 8080:80@loadbalancer
@@ -130,7 +130,7 @@ kubectl get events -A --sort-by=.lastTimestamp | tail -20
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [K3s Documentation](https://docs.k3s.io/)
 * 📦 [kind — Kubernetes IN Docker](https://kind.sigs.k8s.io/)

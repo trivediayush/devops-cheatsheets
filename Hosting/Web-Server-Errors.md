@@ -1,4 +1,4 @@
-# 🚨 Web Server Errors — Diagnosis Playbook
+# Web Server Errors — Diagnosis Playbook
 
 **When "the site is down" lands on your desk.** HTTP error decoding, the layer-by-layer diagnosis method, SSL/DNS failures, and Apache/Caddy quick references.
 
@@ -145,7 +145,7 @@ curl -o /dev/null -s -w "dns:%{time_namelookup} connect:%{time_connect} tls:%{ti
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [HTTP Status Codes — MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
 * 📦 [Nginx Error Log Docs](https://nginx.org/en/docs/ngx_core_module.html#error_log)

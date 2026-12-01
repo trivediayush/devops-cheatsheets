@@ -1,4 +1,4 @@
-# ✈️ Crossplane Cheatsheet
+# Crossplane Cheatsheet
 
 **Crossplane** (CNCF Graduated) turns Kubernetes into a **Universal Control Plane** for provisioning and continuously reconciling cloud infrastructure (AWS, GCP, Azure, Vault, GitHub, SQL) using Kubernetes CRDs. Instead of one-shot CLI runs (`terraform apply`), Crossplane reconciles desired cloud state continuously — fixing drift automatically and exposing clean, self-service APIs to application teams.
 

@@ -1,4 +1,4 @@
-# 🏗️ SLSA Cheatsheet — Supply-chain Levels for Software Artifacts
+# SLSA Cheatsheet — Supply-chain Levels for Software Artifacts
 
 **SLSA** ("salsa") — the framework that answers *"was this artifact built by the pipeline it claims, from the source it claims?"* It's a provenance standard + maturity levels, not a single tool.
 
@@ -134,7 +134,7 @@ slsa-verifier verify-image "$IMAGE" \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [SLSA Framework](https://slsa.dev/) — levels + spec
 * 📦 [slsa-github-generator](https://slsa.dev/how-to/get-started/) — provenance for GHA builds

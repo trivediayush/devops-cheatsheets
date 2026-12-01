@@ -1,4 +1,4 @@
-# 🏗️ Terraform on AWS Cheatsheet
+# Terraform on AWS Cheatsheet
 
 ![text](https://stratusgrid.com/hubfs/AWS%20Configuration%20Recorder%20Module%20on%20Terraform.webp)
 
@@ -162,7 +162,7 @@ resource "aws_internet_gateway" "gw" {
 
 ## **5. Modern Refactoring & Continuous Checks**
 
-### 🔹 Declarative `import` Blocks (Terraform 1.5+)
+### Declarative `import` Blocks (Terraform 1.5+)
 
 Import existing cloud resources directly through code:
 
@@ -173,7 +173,7 @@ import {
 }
 ```
 
-### 🔹 Refactoring without Downtime (`moved` Blocks)
+### Refactoring without Downtime (`moved` Blocks)
 
 Rename a resource in your configuration without Terraform planning to destroy and recreate it:
 
@@ -184,7 +184,7 @@ moved {
 }
 ```
 
-### 🔹 Continuous Health Assertions (`check` Blocks)
+### Continuous Health Assertions (`check` Blocks)
 
 ```hcl
 check "api_gateway_health" {
@@ -225,7 +225,7 @@ terraform apply -replace="aws_instance.api_gateway"
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Terraform AWS Provider Documentation](https://registry.terraform.io/providers/hashicorp/aws/latest/docs)
 * 📘 [HashiCorp AWS Tutorials](https://developer.hashicorp.com/terraform/tutorials/aws)

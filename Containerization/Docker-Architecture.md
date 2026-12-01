@@ -1,4 +1,4 @@
-# 🐋 Docker Architecture — Internals Deep Dive
+# Docker Architecture — Internals Deep Dive
 
 **How the pieces fit under `docker run`.** Docker (the product) is a stack of daemons and protocols — knowing the layers explains every weird behavior, from `docker.sock` security to why builds changed in BuildKit.
 
@@ -389,7 +389,7 @@ ENTRYPOINT ["/bin/sh","-c","exec /app/server"]   # the fix
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Docker Engine Architecture](https://docs.docker.com/engine/docker-overview/)
 * 📦 [containerd Project](https://containerd.io/)

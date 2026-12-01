@@ -1,4 +1,4 @@
-# 🏗️ IaC Security Scanning Cheatsheet
+# IaC Security Scanning Cheatsheet
 
 **IaC security scanning** finds misconfigurations in infrastructure code — open security groups, public S3 buckets, unencrypted storage, over-privileged IAM — **before** they're deployed to real environments. Tools: **Checkov**, **tfsec**, **Terrascan**, and **OPA/Conftest** for custom policy-as-code.
 
@@ -37,7 +37,7 @@ checkov -d . -o sarif --output-file-path results.sarif
 checkov -d . --check HIGH --soft-fail-on LOW,MEDIUM   # gate on severity
 ```
 
-### 🔹 Skip / Baseline
+### Skip / Baseline
 
 ```hcl
 # Inline suppression with a reason — always leave the why
@@ -154,7 +154,7 @@ docker run --rm -it --network host aquasec/kube-hunter:latest --remote worker-1
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Checkov Documentation](https://www.checkov.io/1.Welcome/Quick%20Start.html)
 * 📦 [Conftest & Open Policy Agent](https://www.conftest.dev/)

@@ -1,9 +1,9 @@
-# 🧾 Terraform Cheat Sheet (Beginner → Advanced)
+# Terraform Cheat Sheet (Beginner → Advanced)
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/terraform" height="90"></p> -->
 
 
-## 📘 **Introduction**
+## **Introduction**
 
 Terraform by [HashiCorp](https://www.hashicorp.com/products/terraform) is an **open-source Infrastructure as Code (IaC)** tool used to provision and manage cloud, on-prem, and SaaS infrastructure through configuration files written in **HCL (HashiCorp Configuration Language)**.
 
@@ -12,7 +12,7 @@ With Terraform, you define infrastructure in a **declarative format**, allowing 
 > [!NOTE]
 > **OpenTofu Compatibility**: OpenTofu is the open-source, community-driven fork of Terraform (Linux Foundation). Almost all CLI commands and HCL syntax (`terraform ...` ⇄ `tofu ...`) are drop-in interchangeable.
 
-## 🔹 **Key Concepts**
+## **Key Concepts**
 
 | Term | Description |
 | --- | --- |
@@ -26,37 +26,37 @@ With Terraform, you define infrastructure in a **declarative format**, allowing 
 
 ---
 
-## 🌍 Terraform Commands Quick Reference
+## Terraform Commands Quick Reference
 
 <details>
 <summary>🟢 Beginner Commands (Click to Expand)</summary>
 
-### 🔹 Check Version
+### Check Version
 
 ```bash
 terraform version
 ```
 
-### 🔹 Initialize Working Directory
+### Initialize Working Directory
 
 ```bash
 terraform init
 ```
 
-### 🔹 Validate Configuration
+### Validate Configuration
 
 ```bash
 terraform validate
 ```
 
-### 🔹 Format Code
+### Format Code
 
 ```bash
 terraform fmt
 terraform fmt -recursive
 ```
 
-### 🔹 Show Help
+### Show Help
 
 ```bash
 terraform -help
@@ -70,14 +70,14 @@ terraform plan -help
 <details>
 <summary>🟡 Intermediate Commands (Click to Expand)</summary>
 
-### 🔹 Plan Infrastructure Changes
+### Plan Infrastructure Changes
 
 ```bash
 terraform plan
 terraform plan -out=tfplan
 ```
 
-### 🔹 Apply Infrastructure Changes
+### Apply Infrastructure Changes
 
 ```bash
 terraform apply
@@ -85,20 +85,20 @@ terraform apply -auto-approve
 terraform apply tfplan
 ```
 
-### 🔹 Targeted Recreation (Modern Replacement for Taint)
+### Targeted Recreation (Modern Replacement for Taint)
 
 ```bash
 terraform apply -replace="aws_instance.web"
 ```
 
-### 🔹 Destroy Infrastructure
+### Destroy Infrastructure
 
 ```bash
 terraform destroy
 terraform destroy -auto-approve
 ```
 
-### 🔹 Output Variables
+### Output Variables
 
 ```bash
 terraform output
@@ -106,7 +106,7 @@ terraform output -json
 terraform output instance_ip
 ```
 
-### 🔹 Manage State
+### Manage State
 
 ```bash
 terraform state list
@@ -122,27 +122,27 @@ terraform state rm <resource>
 <details>
 <summary>🔴 Advanced Commands (Click to Expand)</summary>
 
-### 🔹 Target Specific Resources
+### Target Specific Resources
 
 ```bash
 terraform apply -target=aws_instance.example
 terraform destroy -target=module.vpc
 ```
 
-### 🔹 Work with Modules
+### Work with Modules
 
 ```bash
 terraform get
 terraform init -upgrade
 ```
 
-### 🔹 Backend Configuration
+### Backend Configuration
 
 ```bash
 terraform init -backend-config="key=my-state.tfstate" -reconfigure
 ```
 
-### 🔹 Import Existing Infrastructure (CLI & Modern Import Block)
+### Import Existing Infrastructure (CLI & Modern Import Block)
 
 ```bash
 # Classic CLI import
@@ -152,20 +152,20 @@ terraform import aws_instance.example i-12345678
 terraform plan -generate-config-out=generated.tf
 ```
 
-### 🔹 Native Automated Tests (Terraform 1.6+)
+### Native Automated Tests (Terraform 1.6+)
 
 ```bash
 terraform test
 terraform test -verbose
 ```
 
-### 🔹 Graph Dependency Tree
+### Graph Dependency Tree
 
 ```bash
 terraform graph | dot -Tpng > graph.png
 ```
 
-### 🔹 Force Unlock State
+### Force Unlock State
 
 ```bash
 terraform force-unlock <LOCK_ID>
@@ -175,9 +175,9 @@ terraform force-unlock <LOCK_ID>
 
 ---
 
-## 🟢 **Beginner Commands & Core Workflow**
+## **Beginner Commands & Core Workflow**
 
-### 🔹 `terraform version`
+### `terraform version`
 
 Shows the installed version of Terraform and configured provider plugins.
 
@@ -187,7 +187,7 @@ terraform version
 
 ---
 
-### 🔹 `terraform init`
+### `terraform init`
 
 Initializes the working directory containing Terraform configuration files. Downloads required provider plugins and configures the backend.
 
@@ -206,7 +206,7 @@ terraform init -reconfigure
 
 ---
 
-### 🔹 `terraform fmt`
+### `terraform fmt`
 
 Automatically rewrites Terraform configuration files to a canonical format and style.
 
@@ -223,7 +223,7 @@ terraform fmt -check
 
 ---
 
-### 🔹 `terraform validate`
+### `terraform validate`
 
 Validates your configuration files syntactically and checks whether internal references and arguments are valid without accessing remote services.
 
@@ -233,7 +233,7 @@ terraform validate
 
 ---
 
-### 🔹 `terraform plan`
+### `terraform plan`
 
 Creates an execution plan, letting you preview what actions Terraform will take to reach the desired state before making changes.
 
@@ -255,7 +255,7 @@ terraform plan -var-file="prod.tfvars"
 
 ---
 
-### 🔹 `terraform apply`
+### `terraform apply`
 
 Executes the actions proposed in a Terraform plan to create, update, or delete infrastructure.
 
@@ -272,7 +272,7 @@ terraform apply tfplan
 
 ---
 
-### 🔹 `terraform destroy`
+### `terraform destroy`
 
 Terminates all resources tracked by the current configuration and state.
 
@@ -289,9 +289,9 @@ terraform plan -destroy
 
 ---
 
-## 🟡 **Intermediate Commands & State Operations**
+## **Intermediate Commands & State Operations**
 
-### 🔹 Modern Replacement for `terraform taint` (`-replace`)
+### Modern Replacement for `terraform taint` (`-replace`)
 
 > [!WARNING]
 > `terraform taint` is **deprecated** since Terraform v0.15.2 and v1.x. Use `terraform apply -replace` instead.
@@ -307,7 +307,7 @@ terraform untaint aws_instance.example
 
 ---
 
-### 🔹 `terraform show`
+### `terraform show`
 
 Displays human-readable output of the current state or a saved plan file.
 
@@ -324,7 +324,7 @@ terraform show -json
 
 ---
 
-### 🔹 `terraform output`
+### `terraform output`
 
 Extracts the values of output variables from the state file.
 
@@ -344,7 +344,7 @@ terraform output -json
 
 ---
 
-### 🔹 `terraform state` Management
+### `terraform state` Management
 
 Directly inspect and modify the Terraform state file.
 
@@ -370,7 +370,7 @@ terraform state pull > backup.tfstate
 
 ---
 
-### 🔹 `terraform workspace`
+### `terraform workspace`
 
 Manages separate state instances within the same configuration directory (useful for multi-environment deployments like `dev`, `staging`, `prod`).
 
@@ -401,7 +401,7 @@ locals {
 
 ---
 
-### 🔹 `terraform console`
+### `terraform console`
 
 Launches an interactive shell for evaluating expressions, testing built-in functions, and inspecting variables.
 
@@ -421,9 +421,9 @@ terraform console
 
 ---
 
-## 🔴 **Advanced Concepts & Modern Features (Terraform 1.5 - 1.10+)**
+## **Advanced Concepts & Modern Features (Terraform 1.5 - 1.10+)**
 
-### 🔹 Declarative `import` Blocks (Terraform 1.5+)
+### Declarative `import` Blocks (Terraform 1.5+)
 
 Terraform 1.5 introduced declarative imports in `.tf` code alongside automatic configuration generation.
 
@@ -453,7 +453,7 @@ terraform import aws_instance.web i-0123456789abcdef0
 
 ---
 
-### 🔹 Native Automated Testing (`terraform test`, 1.6+)
+### Native Automated Testing (`terraform test`, 1.6+)
 
 Terraform 1.6+ provides a built-in testing framework using `.tftest.hcl` files without external tools like Terratest.
 
@@ -482,7 +482,7 @@ terraform test -verbose
 
 ---
 
-### 🔹 `check` Blocks (Continuous Validation, 1.5+)
+### `check` Blocks (Continuous Validation, 1.5+)
 
 Assert conditions in your infrastructure without failing the entire `plan` or `apply`:
 
@@ -501,7 +501,7 @@ check "health_check" {
 
 ---
 
-### 🔹 Resource Lifecycle Meta-Arguments
+### Resource Lifecycle Meta-Arguments
 
 Control how Terraform creates, updates, and deletes individual resources:
 
@@ -532,7 +532,7 @@ resource "aws_instance" "web" {
 
 ---
 
-### 🔹 `for_each` vs `count`
+### `for_each` vs `count`
 
 | Feature | `count` | `for_each` |
 | --- | --- | --- |
@@ -564,7 +564,7 @@ resource "aws_subnet" "main" {
 
 ---
 
-### 🔹 `dynamic` Blocks
+### `dynamic` Blocks
 
 Generate nested configuration blocks dynamically from maps or lists:
 
@@ -591,7 +591,7 @@ resource "aws_security_group" "web" {
 
 ---
 
-### 🔹 Remote Backend & State Locking (S3 + DynamoDB)
+### Remote Backend & State Locking (S3 + DynamoDB)
 
 Store state files centrally with concurrency locking to prevent state corruption:
 
@@ -621,7 +621,7 @@ terraform {
 
 ---
 
-### 🔹 Sensitive Values & Secret Protection
+### Sensitive Values & Secret Protection
 
 Mask passwords and credentials in CLI logs and plan outputs:
 
@@ -645,7 +645,7 @@ terraform output -raw database_url
 
 ---
 
-## 🛠 Useful Environment Variables
+## Useful Environment Variables
 
 | Variable | Description |
 | --- | --- |
@@ -657,7 +657,7 @@ terraform output -raw database_url
 
 ---
 
-## 🧠 **Tips & Production Best Practices**
+## **Tips & Production Best Practices**
 
 1. **Protect Your State**: Always use a remote backend (S3, GCS, Azure Blob, Terraform Cloud) with encryption enabled and state locking.
 2. **Never Commit State Files or Secrets**: Keep `.tfstate`, `*.tfvars`, and `.terraform/` in `.gitignore`.
@@ -668,7 +668,7 @@ terraform output -raw database_url
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Terraform Documentation](https://developer.hashicorp.com/terraform/docs)
 * 📘 [Terraform Registry](https://registry.terraform.io/)

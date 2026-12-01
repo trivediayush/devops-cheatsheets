@@ -1,4 +1,4 @@
-# 🐙 GitHub Cheatsheet
+# GitHub Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/github" height="90"></p> -->
 
@@ -21,7 +21,7 @@
 
 ## **2. SSH Keys & Authentication**
 
-### 🔹 Generate Modern Ed25519 Key
+### Generate Modern Ed25519 Key
 
 Ed25519 is the modern cryptographic standard, providing faster operations and stronger security than legacy RSA:
 
@@ -74,7 +74,7 @@ git stash pop
 
 Workflows reside under `.github/workflows/*.yml`.
 
-### 🔹 Production Workflow: Matrix Builds, Caching & Concurrency
+### Production Workflow: Matrix Builds, Caching & Concurrency
 
 ```yaml
 name: CI/CD Pipeline
@@ -126,7 +126,7 @@ jobs:
           path: coverage/
 ```
 
-### 🔹 Deployment with Environments & Approvals
+### Deployment with Environments & Approvals
 
 ```yaml
   deploy:
@@ -204,7 +204,7 @@ gh release create v1.2.0 --generate-notes
 
 ## **7. Security: CodeQL, Secret Scanning & Dependabot**
 
-### 🔹 Automated Dependency Updates (`.github/dependabot.yml`)
+### Automated Dependency Updates (`.github/dependabot.yml`)
 
 ```yaml
 version: 2
@@ -225,12 +225,12 @@ updates:
       interval: "monthly"
 ```
 
-### 🔹 Secret Scanning & Push Protection
+### Secret Scanning & Push Protection
 
 * **Secret Scanning**: Scans commits for exposed API keys, private certificates, and tokens.
 * **Push Protection**: Blocks developers from pushing commits containing known secret formats directly to GitHub.
 
-### 🔹 CodeQL SAST Analysis
+### CodeQL SAST Analysis
 
 ```yaml
 - name: Initialize CodeQL
@@ -260,7 +260,7 @@ updates:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official GitHub Documentation](https://docs.github.com/)
 * 📦 [GitHub Actions Marketplace](https://github.com/marketplace?type=actions)

@@ -1,4 +1,4 @@
-# 🖥️ Nagios Cheatsheet
+# Nagios Cheatsheet
 
 
 **Nagios Core** is a battle-tested, open-source host, service, and network monitoring system. It monitors specified hosts and services, alerting administrators when things go wrong and notifying them again when issues are resolved.
@@ -7,7 +7,7 @@
 
 ## **1. Core Concepts & Exit Codes**
 
-### 🔹 Service Status Return Codes
+### Service Status Return Codes
 
 Nagios plugins communicate health status back to the core daemon via strict exit codes:
 
@@ -18,7 +18,7 @@ Nagios plugins communicate health status back to the core daemon via strict exit
 | `2` | **CRITICAL** | Service has failed, is down, or has crossed dangerous thresholds. |
 | `3` | **UNKNOWN** | Plugin encountered an error or unable to determine status. |
 
-### 🔹 Key Terminology
+### Key Terminology
 
 * **Host**: A physical server, VM, network switch, or IP device.
 * **Service**: An endpoint, daemon, or attribute associated with a host (e.g. HTTP, SSH, CPU, Disk).
@@ -89,7 +89,7 @@ sudo systemctl enable --now nagios
 
 All object definitions reside under `/usr/local/nagios/etc/objects/`.
 
-### 🔹 Defining a Host (`hosts.cfg`)
+### Defining a Host (`hosts.cfg`)
 
 ```cfg
 define host {
@@ -107,7 +107,7 @@ define host {
 }
 ```
 
-### 🔹 Defining a Service (`services.cfg`)
+### Defining a Service (`services.cfg`)
 
 ```cfg
 define service {
@@ -124,7 +124,7 @@ define service {
 }
 ```
 
-### 🔹 Grouping Hosts & Services (`groups.cfg`)
+### Grouping Hosts & Services (`groups.cfg`)
 
 ```cfg
 define hostgroup {
@@ -139,7 +139,7 @@ define servicegroup {
 }
 ```
 
-### 🔹 Contacts & Notifications (`contacts.cfg`)
+### Contacts & Notifications (`contacts.cfg`)
 
 ```cfg
 define contact {
@@ -166,7 +166,7 @@ define contactgroup {
 
 NRPE (Nagios Remote Plugin Executor) allows the central Nagios server to execute plugins securely on remote target hosts.
 
-### 🔹 On Remote Target Host (`/etc/nagios/nrpe.cfg`)
+### On Remote Target Host (`/etc/nagios/nrpe.cfg`)
 
 ```bash
 sudo apt-get install -y nagios-nrpe-server monitoring-plugins
@@ -189,7 +189,7 @@ Restart remote daemon:
 sudo systemctl restart nagios-nrpe-server
 ```
 
-### 🔹 On Nagios Server
+### On Nagios Server
 
 Test connectivity:
 
@@ -281,7 +281,7 @@ chmod +x /usr/local/nagios/libexec/check_mem.sh
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Nagios Core Documentation](https://library.nagios.com/)
 * 📦 [Nagios Exchange (Plugins & Extensions)](https://exchange.nagios.com/)

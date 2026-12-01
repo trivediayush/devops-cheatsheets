@@ -1,4 +1,4 @@
-# 🎯 DevOps Interview — Senior / Lead (5+ Years)
+# DevOps Interview — Senior / Lead (5+ Years)
 
 **What interviewers test at this level**: architecture, organizational leverage, and decision quality under ambiguity. You're evaluated on *trade-off articulation*, cost awareness, failure-mode thinking, and whether you multiply the team around you.
 
@@ -99,7 +99,7 @@ A: Total cost incl. maintenance/on-call (the hidden 70%), maturity & community, 
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [The Site Reliability Workbook](https://sre.google/workbook/table-of-contents/)
 * 📦 [Platform Engineering — Team Topologies](https://teamtopologies.com/)

@@ -1,4 +1,4 @@
-# 🧩 Kustomize Cheatsheet
+# Kustomize Cheatsheet
 
 **Kustomize** is Kubernetes' built-in, template-free configuration management tool (`kubectl apply -k`). Instead of wrapping YAML in Go-template braces (`{{ .Values }}`), Kustomize keeps every manifest valid Kubernetes YAML and layers environment-specific **overlays** cleanly on top of a shared **base**.
 

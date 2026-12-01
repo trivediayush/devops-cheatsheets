@@ -1,4 +1,4 @@
-# 🐙 Argo CD, Argo Rollouts & Flux v2 Cheatsheet
+# Argo CD, Argo Rollouts & Flux v2 Cheatsheet
 
 In 2026, **GitOps** is the universal standard for Kubernetes delivery. **Argo CD** (with **ApplicationSets** and **Argo Rollouts**) and **Flux v2** are the two CNCF Graduated controllers that continuously reconcile cluster state from Git and OCI registries.
 

@@ -1,4 +1,4 @@
-# 🧊 CRI-O Cheatsheet
+# CRI-O Cheatsheet
 
 
 **CRI-O** is an open-source, lightweight Container Runtime Interface (CRI) implementation specifically optimized for Kubernetes. It allows Kubernetes to run containers directly using Open Container Initiative (OCI) compatible runtimes (like `runc` or `crun`) without the overhead of full general-purpose container engines.
@@ -28,7 +28,7 @@ Linux Kernel (cgroups v2, namespaces, seccomp, SELinux)
 
 ## **2. Installation & Prerequisites**
 
-### 🔹 Kernel Modules & Sysctl Settings
+### Kernel Modules & Sysctl Settings
 
 ```bash
 # Load required kernel modules
@@ -50,7 +50,7 @@ EOF
 sudo sysctl --system
 ```
 
-### 🔹 Install via Kubernetes Community Repositories (`pkgs.k8s.io`)
+### Install via Kubernetes Community Repositories (`pkgs.k8s.io`)
 
 ```bash
 KUBERNETES_VERSION=v1.30
@@ -84,7 +84,7 @@ timeout: 10
 debug: false
 ```
 
-### 🔹 Essential `crictl` Commands
+### Essential `crictl` Commands
 
 ```bash
 # 1. Check runtime and networking status
@@ -161,7 +161,7 @@ nodeRegistration:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official CRI-O Documentation](https://cri-o.io/)
 * 📦 [CRI-O GitHub Repository](https://github.com/cri-o/cri-o)

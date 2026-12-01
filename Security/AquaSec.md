@@ -1,4 +1,4 @@
-# 🛡️ Aqua Security Cheatsheet
+# Aqua Security Cheatsheet
 
 
 **Aqua Security** is a leading cloud-native security platform delivering full-lifecycle security for containerized, Kubernetes, and serverless environments. Aqua combines an enterprise Cloud Native Application Protection Platform (CNAPP) with industry-standard open-source tools including **Trivy**, **Tracee**, and **Kube-bench**.
@@ -19,7 +19,7 @@
 
 ## **2. Open-Source Ecosystem Quick Reference**
 
-### 🔹 Kube-bench (CIS Kubernetes Benchmark)
+### Kube-bench (CIS Kubernetes Benchmark)
 
 Audit Kubernetes nodes against the Center for Internet Security (CIS) benchmarks:
 
@@ -35,7 +35,7 @@ kubectl apply -f https://raw.githubusercontent.com/aquasecurity/kube-bench/main/
 kubectl logs -l job-name=kube-bench
 ```
 
-### 🔹 Tracee (eBPF Runtime Threat Detection)
+### Tracee (eBPF Runtime Threat Detection)
 
 Detect privilege escalations, rootkit attempts, and reverse shells in real time:
 
@@ -96,7 +96,7 @@ Aqua Enforcer ensures **container immutability** by strictly enforcing the princ
 
 Integrate Aqua scanner or Trivy directly into your deployment pipeline:
 
-### 🔹 GitHub Actions Security Gate
+### GitHub Actions Security Gate
 
 ```yaml
 name: Container Security Scan
@@ -135,7 +135,7 @@ jobs:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Aqua Security Official Documentation](https://docs.aquasec.com/)
 * 🛡️ [Tracee eBPF Project](https://aquasecurity.github.io/tracee/latest/)

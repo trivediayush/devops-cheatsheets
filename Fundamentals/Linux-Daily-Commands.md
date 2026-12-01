@@ -1,4 +1,4 @@
-# 🛠️ Linux Daily Commands — The Ops Workbench
+# Linux Daily Commands — The Ops Workbench
 
 **The commands you actually type every day.** Organized by task, not alphabet — system info, disk, memory, processes, services, files, network, packages, logs.
 
@@ -182,7 +182,7 @@ top                               # what's consuming
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Linux man pages](https://man7.org/linux/man-pages/)
 * 📦 [tldr — simplified man pages](https://tldr.sh/) — `tldr tar` for instant examples

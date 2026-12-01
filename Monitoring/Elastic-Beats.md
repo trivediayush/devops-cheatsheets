@@ -1,4 +1,4 @@
-# 📦 Elastic Beats Cheatsheet
+# Elastic Beats Cheatsheet
 
 **Beats** — lightweight single-purpose data shippers that send data from hosts to Elasticsearch or Logstash. The edge layer of the Elastic stack: one job per Beat, tiny footprint, no JVM.
 
@@ -155,7 +155,7 @@ elastic-agent install --url=https://fleet.local:8220 \
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Beats Overview](https://www.elastic.co/beats/)
 * 📦 [Filebeat Reference](https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-overview.html)

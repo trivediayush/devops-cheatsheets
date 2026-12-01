@@ -1,4 +1,4 @@
-# 🛡️ Kubernetes Policy-as-Code & Runtime Security (Kyverno, OPA, CEL & Falco) Cheatsheet
+# Kubernetes Policy-as-Code & Runtime Security (Kyverno, OPA, CEL & Falco) Cheatsheet
 
 In 2026, cluster governance enforces **defense-in-depth** across two moments in time:
 1. **Admission Time (Before a Pod Runs)** — Native **Pod Security Admission**, Kubernetes **ValidatingAdmissionPolicy (CEL)**, **Kyverno**, and **OPA Gatekeeper**.

@@ -1,4 +1,4 @@
-# 🔎 Gerrit Cheatsheet
+# Gerrit Cheatsheet
 
 <!-- ![text](https://gerrit-review.googlesource.com/static/gerrit-icon.png) -->
 
@@ -21,7 +21,7 @@
 
 ## **2. Installation Quickstart**
 
-### 🔹 Run Gerrit with Docker
+### Run Gerrit with Docker
 
 ```bash
 docker run -d \
@@ -42,7 +42,7 @@ docker run -d \
 
 ## **3. Repository Setup & Git Workflow**
 
-### 🔹 Clone and Install the `commit-msg` Hook
+### Clone and Install the `commit-msg` Hook
 
 The hook appends a `Change-Id:` footer to every commit — **required** for reviews:
 
@@ -56,7 +56,7 @@ gitdir=$(git rev-parse --git-dir)
 scp -p -P 29418 user@gerrit.example.com:hooks/commit-msg ${gitdir}/hooks/
 ```
 
-### 🔹 Push a Change for Review
+### Push a Change for Review
 
 ```bash
 git checkout -b my-feature
@@ -65,7 +65,7 @@ git commit -am "Add feature X"
 git push origin HEAD:refs/for/main
 ```
 
-### 🔹 Update an Existing Change (New Patch Set)
+### Update an Existing Change (New Patch Set)
 
 ```bash
 # Make fixes, amend the SAME commit (keeps Change-Id)
@@ -76,7 +76,7 @@ git push origin HEAD:refs/for/main
 > [!IMPORTANT]
 > Never squash or rebase away the `Change-Id:` line — Gerrit uses it to attach the new patch set to the existing Change.
 
-### 🔹 Useful Push Options
+### Useful Push Options
 
 ```bash
 # Push as a draft work-in-progress
@@ -143,7 +143,7 @@ age:1week                           # Recently updated
 
 ## **7. CI Integration (Verified Label)**
 
-### 🔹 Jenkins (Gerrit Trigger Plugin)
+### Jenkins (Gerrit Trigger Plugin)
 
 ```groovy
 // Jenkinsfile triggered on patchset-created event
@@ -167,7 +167,7 @@ pipeline {
 }
 ```
 
-### 🔹 Zuul (Gerrit's native CI companion)
+### Zuul (Gerrit's native CI companion)
 
 ```yaml
 # zuul.d/jobs.yaml — pipeline reacting to Gerrit events
@@ -204,7 +204,7 @@ Key config file: `$GERRIT_SITE/etc/gerrit.config` — controls auth type, canoni
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Gerrit Documentation](https://gerrit-review.googlesource.com/Documentation/)
 * 📦 [Gerrit Code Review for Git — Intro & Workflow](https://gerrit-review.googlesource.com/Documentation/intro-gerrit-walkthrough.html)

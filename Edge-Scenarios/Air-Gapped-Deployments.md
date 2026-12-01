@@ -1,4 +1,4 @@
-# 🚫 Air-Gapped & Offline Deployments
+# Air-Gapped & Offline Deployments
 
 **The "no internet on the server" playbook.** Physical servers, classified networks, edge sites, regulated environments — everything you need to ship software when `apt`, `docker pull`, and `git clone` don't work.
 
@@ -21,7 +21,7 @@ Two strategies, often combined:
 
 ## **2. Docker Without Internet — The Exact Recipe**
 
-### 🔹 Get the image to the server
+### Get the image to the server
 
 ```bash
 # === ONLINE machine ===
@@ -39,7 +39,7 @@ docker load -i app-bundle.tar        # restores images + tags, no registry neede
 docker images                        # verify
 ```
 
-### 🔹 Get the app binaries into the image without internet
+### Get the app binaries into the image without internet
 
 You can't `RUN apt-get install` offline — so build **on the connected box** and ship the *image*, OR build with pre-fetched artifacts:
 
@@ -67,7 +67,7 @@ npm ci --prefer-offline
 tar czf node_modules.tar.gz node_modules     # or use an offline npm cache/mirror
 ```
 
-### 🔹 Multi-image bundles, tags, and digests
+### Multi-image bundles, tags, and digests
 
 ```bash
 docker save -o bundle.tar $(docker images -q)          # everything
@@ -207,7 +207,7 @@ Online world → Artifact repo (boundary) → Offline world
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [K3s Air-Gap Install](https://docs.k3s.io/installation/airgap)
 * 📦 [Distribution Registry](https://distribution.github.io/distribution/)

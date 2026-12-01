@@ -1,4 +1,4 @@
-# 📦 Syft & Grype Cheatsheet — SBOM Generation & Vulnerability Scanning
+# Syft & Grype Cheatsheet — SBOM Generation & Vulnerability Scanning
 
 **Syft** generates the SBOM (Software Bill of Materials — the full ingredient list of an image/filesystem). **Grype** scans that SBOM for known CVEs. Anchore's pair: Syft inventories, Grype checks.
 
@@ -164,7 +164,7 @@ ignore:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Syft](https://anchore.io/sbom/) — SBOM generation
 * 📦 [Grype](https://anchore.io/opensource/) — vulnerability scanner

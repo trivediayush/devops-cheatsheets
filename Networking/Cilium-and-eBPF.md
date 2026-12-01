@@ -1,4 +1,4 @@
-# 🐝 Cilium, Hubble & eBPF Cheatsheet
+# Cilium, Hubble & eBPF Cheatsheet
 
 In 2026, **Cilium** (CNCF Graduated) is the leading Kubernetes CNI, service mesh, and runtime security dataplane — powered by **eBPF** inside the Linux kernel. It eliminates slow `iptables` O(N) chains, replaces `kube-proxy`, provides **sidecar-less mTLS & L7 routing**, exposes real-time network flow observability via **Hubble**, and enforces kernel-level runtime security via **Tetragon**.
 

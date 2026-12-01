@@ -1,4 +1,4 @@
-# 🔥 Prometheus Cheatsheet
+# Prometheus Cheatsheet
 
 <!-- <p align="center"><img src="https://cdn.simpleicons.org/prometheus" height="90"></p> -->
 
@@ -24,7 +24,7 @@
                               App /metrics)
 ```
 
-### 🔹 The 4 Core Metric Types
+### The 4 Core Metric Types
 
 | Type | Description | Example |
 | --- | --- | --- |
@@ -37,7 +37,7 @@
 
 ## **2. Installation & Quickstart**
 
-### 🔹 Docker Quickstart
+### Docker Quickstart
 
 ```bash
 docker run -d \
@@ -47,7 +47,7 @@ docker run -d \
   prom/prometheus:latest
 ```
 
-### 🔹 Kubernetes via Helm (`kube-prometheus-stack`)
+### Kubernetes via Helm (`kube-prometheus-stack`)
 
 The industry standard for deploying Prometheus, Alertmanager, and Grafana on Kubernetes:
 
@@ -102,11 +102,11 @@ scrape_configs:
 
 PromQL (Prometheus Query Language) lets you filter, aggregate, and compute time-series data on the fly.
 
-### 🔹 Instant Vectors vs Range Vectors
+### Instant Vectors vs Range Vectors
 * Instant vector: `http_requests_total` (evaluates at a single point in time)
 * Range vector: `http_requests_total[5m]` (evaluates over a buffer time window)
 
-### 🔹 Requests Per Second (RPS) & Error Rates
+### Requests Per Second (RPS) & Error Rates
 
 ```promql
 # Total request rate per second per service over the last 5 minutes
@@ -120,7 +120,7 @@ sum by (service) (rate(http_requests_total[5m]))
 ) * 100
 ```
 
-### 🔹 Calculate P90, P95, and P99 Latency (Histograms)
+### Calculate P90, P95, and P99 Latency (Histograms)
 
 ```promql
 # 95th Percentile request duration across all endpoints
@@ -130,21 +130,21 @@ histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[
 histogram_quantile(0.99, sum by (le, handler) (rate(http_request_duration_seconds_bucket[5m])))
 ```
 
-### 🔹 CPU Usage Percentage
+### CPU Usage Percentage
 
 ```promql
 # Per-instance CPU utilization percentage
 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
 ```
 
-### 🔹 Available Memory Percentage
+### Available Memory Percentage
 
 ```promql
 # Percentage of available memory remaining
 (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100
 ```
 
-### 🔹 Predict Disk Full (Linear Regression)
+### Predict Disk Full (Linear Regression)
 
 ```promql
 # Predict if disk will fill within the next 4 hours based on the last 1 hour trend
@@ -155,7 +155,7 @@ predict_linear(node_filesystem_free_bytes{mountpoint="/"}[1h], 4 * 3600) < 0
 
 ## **5. Recording & Alerting Rules**
 
-### 🔹 Recording Rules (Precompute Expensive Queries)
+### Recording Rules (Precompute Expensive Queries)
 
 File: `rules/recording_rules.yml`:
 
@@ -167,7 +167,7 @@ groups:
         expr: sum by (job) (rate(http_requests_total[5m]))
 ```
 
-### 🔹 Alerting Rules
+### Alerting Rules
 
 File: `rules/alert_rules.yml`:
 
@@ -290,7 +290,7 @@ spec:
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Official Prometheus Documentation](https://prometheus.io/docs/introduction/overview/)
 * 🔍 [PromQL Cheat Sheet & Guide](https://prometheus.io/docs/prometheus/latest/querying/basics/)

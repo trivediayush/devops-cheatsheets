@@ -1,4 +1,4 @@
-# 🐧 Linux Internals for DevOps
+# Linux Internals for DevOps
 
 **The layer under everything.** Every container, every VM, every CI runner is Linux. This sheet covers the internals that actually matter in production — processes, memory, IO, namespaces, systemd — not textbook OS theory.
 
@@ -411,7 +411,7 @@ cat /proc/<pid>/cgroup      # which cgroup it lives in
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Linux Performance — Brendan Gregg](https://www.brendangregg.com/linuxperf.html)
 * 📦 [USE Method](https://www.brendangregg.com/usemethod.html) — Utilization/Saturation/Errors debugging

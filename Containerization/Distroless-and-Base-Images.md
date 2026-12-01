@@ -1,4 +1,4 @@
-# 🧊 Distroless & Base Images — The Industry Sheet
+# Distroless & Base Images — The Industry Sheet
 
 **Your base image is 90% of your attack surface, image size, and CVE count.** This is the "nobody teaches this in a course" part — how to pick, harden, and ship production images.
 
@@ -44,7 +44,7 @@ ENTRYPOINT ["/server"]
 
 Distroless variants: `static` (truly nothing — for static binaries), `base` (glibc+ca-certs+tz), `cc` (base + libgcc), `java`, `nodejs`, `python3`. Tags: `:nonroot` always exists — use it.
 
-### 🔹 The Gotchas (learned the hard way)
+### The Gotchas (learned the hard way)
 
 | Problem | Fix |
 | --- | --- |
@@ -182,7 +182,7 @@ Size reality check (typical Node app): `node:20` full ≈ 1.0GB → `slim` multi
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Distroless Images (Google)](https://github.com/GoogleContainerTools/distroless)
 * 📦 [Chainguard Images / Wolfi](https://edu.chainguard.dev/chainguard/chainguard-images/)

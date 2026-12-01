@@ -1,4 +1,4 @@
-# ⚙️ Container Internals — How It Actually Works
+# Container Internals — How It Actually Works
 
 **"Docker" isn't magic — it's Linux namespaces + cgroups + a filesystem trick.** Understanding this layer is the difference between debugging a container issue and guessing at it.
 
@@ -164,7 +164,7 @@ Inside a rootless container, "root" is host UID 100000 — even a container esca
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [Containers from Scratch — Liz Rice talk/code](https://github.com/lizrice/containers-from-scratch)
 * 📦 [OCI Specifications](https://github.com/opencontainers)

@@ -1,4 +1,4 @@
-# 🐹 Go Cheatsheet
+# Go Cheatsheet
 
 **Go (Golang)** — compiled, concurrent, single-static-binary language built for infrastructure. Kubernetes, Docker, Terraform, Prometheus, etcd are all written in it. If you work in cloud-native, you read Go whether you write it or not.
 
@@ -320,7 +320,7 @@ json.Unmarshal(body, &pod)
 
 ---
 
-## 📚 **Learning Resources**
+## **Learning Resources**
 
 * 🔗 [A Tour of Go](https://go.dev/tour/)
 * 📦 [Go by Example](https://gobyexample.com/)
