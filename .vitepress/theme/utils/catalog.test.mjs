@@ -22,6 +22,7 @@ test('filters by learning track accurately', () => {
     'Infrastructure as Code',
     'Cloud',
     'Networking & Service Mesh',
+    'Databases',
   ])
 })
 
