@@ -94,6 +94,7 @@ test('records recent visits with deduplication and max length cap', () => {
 })
 
 test('maps unknown folders safely to core track', () => {
+  assert.equal(getTrackForFolder('Databases'), 'cloud-k8s')
   assert.equal(getTrackForFolder('AI-ML'), 'ai-career')
   assert.equal(getTrackForFolder('Unknown-Folder'), 'core')
 })

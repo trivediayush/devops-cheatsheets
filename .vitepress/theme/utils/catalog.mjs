@@ -18,6 +18,7 @@ export const CATEGORY_CATALOG = [
   { title: 'Cloud', track: 'cloud-k8s', keywords: 'aws azure gcp vpc subnet ipv4 eks auto mode gke autopilot aks automatic vpc lattice pod identity iam ec2 s3 cloud' },
   { title: 'Networking & Service Mesh', track: 'cloud-k8s', keywords: 'cilium ebpf hubble tetragon istio linkerd envoy ai gateway kgateway consul mesh proxy dns mtls' },
   { title: 'Web Servers & Hosting', track: 'core', keywords: 'nginx http errors 502 504 reverse proxy hosting vps ssl tls' },
+  { title: 'Databases', track: 'cloud-k8s', keywords: 'db database databases sql nosql postgres postgresql psql pgbouncer pgvector redis valkey cache mysql mariadb innodb mongodb mongosh supabase rls postgrest firebase firestore rtdb dynamodb rds aurora cloud sql spanner neon planetscale cockroachdb cosmosdb' },
   { title: 'Monitoring Tools', track: 'ops-sec', keywords: 'prometheus grafana elk elasticsearch logstash kibana beats datadog cloudwatch pagerduty nagios alerts' },
   { title: 'Observability', track: 'ops-sec', keywords: 'opentelemetry otel tracing metrics logs melt red use lgtm loki logql tempo traceql mimir thanos alloy pyroscope parca beyla tetragon ebpf profiling clickhouse victoriametrics victorialogs logsql hyperdx signoz' },
   { title: 'SRE & Reliability', track: 'ops-sec', keywords: 'sre sli slo sla openslo error budget burn rate sloth mwmb incident management postmortem blameless aiops holmesgpt keep robusta chaos mesh fis resilience disaster recovery dr velero etcd pitr backup capacity planning load testing k6' },

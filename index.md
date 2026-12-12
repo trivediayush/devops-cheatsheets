@@ -4,7 +4,7 @@ layout: home
 hero:
   name: DevOps Cheatsheets
   text: Every tool. Every level. Interview-ready.
-  tagline: 140+ command-and-concept cheatsheets for DevOps, Platform, SRE & AI Infra Engineers — from Linux fundamentals to Backstage, Crossplane, kro/Kratix, vCluster, Talos, Cilium eBPF, HolmesGPT AIOps, Gateway API Inference (llm-d), SGLang, Kueue/DRA, MCP/A2A, and GPU clusters. Press Ctrl+K to search anything.
+  tagline: 150+ command-and-concept cheatsheets for DevOps, Platform, SRE & AI Infra Engineers — from Linux, YAML, PostgreSQL, Redis, Supabase & Firebase to Kubernetes, Backstage, Crossplane, Cilium eBPF, HolmesGPT AIOps, Gateway API Inference (llm-d), and GPU clusters. Press Ctrl+K to search anything.
   image:
     light: /hero-light.svg
     dark: /hero-dark.svg
@@ -98,6 +98,13 @@ features:
     title: Web Servers & Hosting
     details: Nginx, web-server errors and shared/VPS/cloud hosting.
     link: /Hosting/Nginx
+  - icon:
+      src: /icons/database.svg
+      width: 28
+      height: 28
+    title: Databases
+    details: PostgreSQL, Redis & Valkey, MySQL & MariaDB, MongoDB, Supabase, Firebase, DynamoDB and managed cloud databases.
+    link: /Databases/PostgreSQL
   - icon:
       src: /icons/prometheus.svg
       width: 28

@@ -22,6 +22,7 @@ test('filters by learning track accurately', () => {
     'Infrastructure as Code',
     'Cloud',
     'Networking & Service Mesh',
+    'Databases',
   ])
 })
 
@@ -85,4 +86,13 @@ test('matches yaml and yml queries to the Programming category', () => {
     assert.deepEqual(matched, ['Programming'])
   }
 })
+
+test('matches database engines and managed DB platforms to the Databases category', () => {
+  for (const query of ['db', 'postgres', 'postgresql', 'redis', 'mysql', 'mongodb', 'supabase', 'firebase', 'firestore', 'dynamodb', 'neon']) {
+    const results = filterCategories(sampleFeatures, { track: 'all', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.ok(matched.includes('Databases'), `Expected "${query}" to match "Databases", got ${JSON.stringify(matched)}`)
+  }
+})
+
 

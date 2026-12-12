@@ -243,7 +243,7 @@ onBeforeUnmount(() => {
             <span class="tabular-nums">{{ totalCount }}</span>
             <span> tracks</span>
             <span aria-hidden="true"> · </span>
-            <span>140+ cheatsheets</span>
+            <span>150+ cheatsheets</span>
           </p>
         </div>
 
@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
             v-model="query"
             type="search"
             class="home-explorer__input"
-            placeholder="Filter tools (YAML, Backstage, llm-d, Cilium, k8s…)"
+            placeholder="Filter tools (Postgres, Redis, Supabase, YAML, k8s…)"
             autocomplete="off"
             spellcheck="false"
           >

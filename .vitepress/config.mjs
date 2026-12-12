@@ -32,6 +32,7 @@ const CATEGORY_META = {
   'Cloud': { icon: 'aws.svg', label: 'Cloud Services' },
   'Networking': { icon: 'istio.svg', label: 'Networking & Service Mesh' },
   'Hosting': { icon: 'nginx.svg', label: 'Web Servers & Hosting' },
+  'Databases': { icon: 'database.svg', label: 'Databases' },
   'Monitoring': { icon: 'prometheus.svg', label: 'Monitoring Tools' },
   'Observability': { icon: 'opentelemetry.svg', label: 'Observability' },
   'SRE': { icon: 'sre.svg', label: 'SRE & Reliability' },
@@ -56,6 +57,7 @@ const FILE_ORDER = {
   'Cloud': ['AWS.md', 'VPC-Subnets-and-IPv4.md', 'Azure.md', 'GCP.md', 'Kubernetes-on-AWS.md', 'Terraform-on-AWS.md', 'AWS-EKS-Auto-Mode-and-Cloud-Control-Planes.md'],
   'Networking': ['Cilium-and-eBPF.md', 'Istio.md', 'Linkerd.md', 'Envoy.md', 'Envoy-AI-Gateway-and-kgateway.md', 'Consul.md'],
   'Hosting': ['Nginx.md', 'Web-Server-Errors.md', 'Hosting-Platforms.md'],
+  'Databases': ['PostgreSQL.md', 'Redis.md', 'MySQL-and-MariaDB.md', 'MongoDB.md', 'Supabase.md', 'Firebase.md', 'DynamoDB-and-Cloud-Databases.md'],
   'Monitoring': ['Prometheus.md', 'Grafana.md', 'Elastic-Beats.md', 'ELK-Stack.md', 'Elasticsearch.md', 'Logstash.md', 'Kibana.md', 'Datadog.md', 'CloudWatch.md', 'PagerDuty.md', 'Nagios.md'],
   'Observability': ['Observability-Concepts.md', 'OpenTelemetry.md', 'Grafana-LGTM-Stack.md', 'eBPF-Profiling-Beyla-and-Tetragon.md', 'ClickHouse-VictoriaMetrics-and-HyperDX.md'],
   'SRE': ['SLIs-SLOs-and-Error-Budgets.md', 'OpenSLO-Sloth-and-Multi-Window-Burn-Rates.md', 'Incident-Management-and-Postmortems.md', 'AIOps-HolmesGPT-K8sGPT-and-Keep.md', 'Chaos-Engineering-and-Resilience.md', 'Disaster-Recovery-and-Backup.md', 'Capacity-Planning-and-Load-Testing.md'],
@@ -145,6 +147,13 @@ const NAME_OVERRIDES = {
   'Supply-Chain-VEX-GUAC-and-AI-SBOMs': 'OpenVEX, GUAC & AI-BOMs',
   'Envoy-AI-Gateway-and-kgateway': 'Envoy AI Gateway & kgateway',
   'YAML': 'YAML (YML)',
+  'PostgreSQL': 'PostgreSQL',
+  'Redis': 'Redis & Valkey',
+  'MySQL-and-MariaDB': 'MySQL & MariaDB',
+  'MongoDB': 'MongoDB',
+  'Supabase': 'Supabase',
+  'Firebase': 'Firebase (Firestore & RTDB)',
+  'DynamoDB-and-Cloud-Databases': 'DynamoDB & Cloud Databases',
 }
 
 const titleFrom = f => {
