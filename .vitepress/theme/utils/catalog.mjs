@@ -1,9 +1,9 @@
 export const TRACKS = [
-  { id: 'all', label: 'All Topics' },
-  { id: 'core', label: 'Core & CI/CD' },
-  { id: 'cloud-k8s', label: 'Cloud & K8s' },
-  { id: 'ops-sec', label: 'Ops & Security' },
-  { id: 'ai-career', label: 'AI & Career' },
+  { id: 'all', label: 'All Topics', accent: 'spectrum' },
+  { id: 'core', label: 'Core & CI/CD', accent: 'coral' },
+  { id: 'cloud-k8s', label: 'Cloud & K8s', accent: 'azure' },
+  { id: 'ops-sec', label: 'Ops & Security', accent: 'emerald' },
+  { id: 'ai-career', label: 'AI & Career', accent: 'amber' },
 ]
 
 export const CATEGORY_CATALOG = [

@@ -19,6 +19,7 @@ const indicatorStyle = ref({
 
 let resizeObserver = null
 let hasInitializedGrid = false
+let boundSpotlightCards = []
 
 const features = computed(() =>
   Array.isArray(frontmatter.value?.features) ? frontmatter.value.features : []
@@ -30,6 +31,11 @@ const filtered = computed(() =>
     query: query.value,
   })
 )
+
+const activeTrackAccent = computed(() => {
+  const found = TRACKS.find((t) => t.id === activeTrack.value)
+  return found?.accent || 'spectrum'
+})
 
 const visibleCount = computed(() => countVisible(filtered.value))
 const totalCount = computed(() => features.value.length)
@@ -57,6 +63,32 @@ function updateIndicator() {
   }
 }
 
+function onCardPointerMove(e) {
+  const card = e.currentTarget
+  const rect = card.getBoundingClientRect()
+  const x = ((e.clientX - rect.left) / rect.width) * 100
+  const y = ((e.clientY - rect.top) / rect.height) * 100
+  card.style.setProperty('--mx', `${x.toFixed(1)}%`)
+  card.style.setProperty('--my', `${y.toFixed(1)}%`)
+}
+
+function bindCardSpotlights() {
+  if (typeof document === 'undefined' || prefersReducedMotion()) return
+  unbindCardSpotlights()
+  const cards = Array.from(document.querySelectorAll('.VPHome .VPFeatures .VPFeature'))
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', onCardPointerMove, { passive: true })
+  })
+  boundSpotlightCards = cards
+}
+
+function unbindCardSpotlights() {
+  boundSpotlightCards.forEach((card) => {
+    card.removeEventListener('pointermove', onCardPointerMove)
+  })
+  boundSpotlightCards = []
+}
+
 function syncFeatureGrid(animate = false) {
   if (typeof document === 'undefined') return
   const cards = Array.from(document.querySelectorAll('.VPHome .VPFeatures .items > .item'))
@@ -76,13 +108,14 @@ function syncFeatureGrid(animate = false) {
   }
 
   let visibleOrder = 0
-  filtered.value.forEach(({ index, visible }) => {
+  filtered.value.forEach(({ index, visible, track }) => {
     const el = cards[index]
     if (!el) return
+    el.dataset.track = track || 'core'
     el.classList.toggle('is-filtered-out', !visible)
     if (visible) {
       el.removeAttribute('aria-hidden')
-      el.style.setProperty('--card-order', String(Math.min(visibleOrder, 10)))
+      el.style.setProperty('--card-order', String(Math.min(visibleOrder, 12)))
       visibleOrder += 1
     } else {
       el.setAttribute('aria-hidden', 'true')
@@ -105,7 +138,7 @@ function syncFeatureGrid(animate = false) {
               { transform: 'translate3d(0, 0, 0)' },
             ],
             {
-              duration: 320,
+              duration: 360,
               easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             }
           )
@@ -114,12 +147,12 @@ function syncFeatureGrid(animate = false) {
         const order = Number(el.style.getPropertyValue('--card-order') || 0)
         el.animate(
           [
-            { opacity: 0, transform: 'translate3d(0, 10px, 0) scale(0.985)' },
+            { opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.96)' },
             { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
           ],
           {
-            duration: 300,
-            delay: Math.min(order * 24, 180),
+            duration: 340,
+            delay: Math.min(order * 26, 200),
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             fill: 'backwards',
           }
@@ -172,6 +205,7 @@ onMounted(() => {
   nextTick(() => {
     updateIndicator()
     syncFeatureGrid(false)
+    bindCardSpotlights()
     if (typeof ResizeObserver !== 'undefined' && trackListRef.value) {
       resizeObserver = new ResizeObserver(() => updateIndicator())
       resizeObserver.observe(trackListRef.value)
@@ -182,6 +216,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  unbindCardSpotlights()
   if (resizeObserver) resizeObserver.disconnect()
   if (typeof window !== 'undefined') {
     window.removeEventListener('resize', updateIndicator)
@@ -229,7 +264,7 @@ onBeforeUnmount(() => {
             v-model="query"
             type="search"
             class="home-explorer__input"
-            placeholder="Filter tools (Backstage, llm-d, Cilium, k8s, SLO…)"
+            placeholder="Filter tools (YAML, Backstage, llm-d, Cilium, k8s…)"
             autocomplete="off"
             spellcheck="false"
           >
@@ -254,6 +289,7 @@ onBeforeUnmount(() => {
       >
         <span
           class="home-explorer__thumb"
+          :class="`is-${activeTrackAccent}`"
           :style="indicatorStyle"
           aria-hidden="true"
         />
@@ -264,7 +300,7 @@ onBeforeUnmount(() => {
           type="button"
           role="tab"
           class="home-explorer__tab"
-          :class="{ 'is-active': activeTrack === track.id }"
+          :class="[`is-${track.accent}`, { 'is-active': activeTrack === track.id }]"
           :aria-selected="activeTrack === track.id"
           @click="selectTrack(track.id)"
         >

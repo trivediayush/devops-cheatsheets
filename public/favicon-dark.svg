@@ -1,11 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" role="img" aria-label="DevOps Cheatsheets">
-  <rect width="88" height="88" rx="20" fill="#3B69E6"/>
-  <rect x="2" y="2" width="84" height="84" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="2"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M23 30 L38 44 L23 58" stroke="#FFFFFF" stroke-width="6.5"/>
-    <path d="M43 58 H63" stroke="#DBEAFE" stroke-width="6"/>
-    <path d="M51 28 H63 V42" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.92"/>
-    <circle cx="48" cy="28" r="5" fill="#FFFFFF"/>
-    <circle cx="63" cy="44" r="5" fill="#DBEAFE"/>
+  <defs>
+    <clipPath id="favd-clip">
+      <rect width="88" height="88" rx="22"/>
+    </clipPath>
+    <linearGradient id="favd-base" x1="4" y1="84" x2="84" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="48%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="favd-coral" cx="10%" cy="10%" r="62%">
+      <stop offset="0%" stop-color="#FF3B7B" stop-opacity="0.98"/>
+      <stop offset="52%" stop-color="#FB7185" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="favd-amber" cx="38%" cy="6%" r="48%">
+      <stop offset="0%" stop-color="#FFB347" stop-opacity="0.88"/>
+      <stop offset="60%" stop-color="#FB923C" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FB923C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="favd-emerald" cx="92%" cy="88%" r="62%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="favd-sheen" x1="44" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="favd-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.4" flood-color="#090D16" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#favd-clip)">
+    <rect width="88" height="88" fill="url(#favd-base)"/>
+    <rect width="88" height="88" fill="url(#favd-coral)"/>
+    <rect width="88" height="88" fill="url(#favd-amber)"/>
+    <rect width="88" height="88" fill="url(#favd-emerald)"/>
+    <rect width="88" height="44" fill="url(#favd-sheen)"/>
+  </g>
+
+  <rect x="1.75" y="1.75" width="84.5" height="84.5" rx="20.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="2"/>
+
+  <g filter="url(#favd-shadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 29 L37 44 L21 59" stroke="#FFFFFF" stroke-width="8"/>
+    <path d="M43 59 H65" stroke="#FFFFFF" stroke-opacity="0.96" stroke-width="7"/>
+    <path d="M46 29 H57 C62 29 65 32 65 37 V42" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="5.5"/>
+    <circle cx="65" cy="43" r="10.2" stroke="#FFFFFF" stroke-opacity="0.36" stroke-width="2"/>
+    <circle cx="45" cy="29" r="5.6" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="65" cy="43" r="5.6" fill="#6EE7B7" stroke="#FFFFFF" stroke-width="2"/>
   </g>
 </svg>
