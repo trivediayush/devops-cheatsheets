@@ -147,13 +147,6 @@ const NAME_OVERRIDES = {
   'Supply-Chain-VEX-GUAC-and-AI-SBOMs': 'OpenVEX, GUAC & AI-BOMs',
   'Envoy-AI-Gateway-and-kgateway': 'Envoy AI Gateway & kgateway',
   'YAML': 'YAML (YML)',
-  'PostgreSQL': 'PostgreSQL',
-  'Redis': 'Redis & Valkey',
-  'MySQL-and-MariaDB': 'MySQL & MariaDB',
-  'MongoDB': 'MongoDB',
-  'Supabase': 'Supabase',
-  'Firebase': 'Firebase (Firestore & RTDB)',
-  'DynamoDB-and-Cloud-Databases': 'DynamoDB & Cloud Databases',
 }
 
 const titleFrom = f => {

@@ -10,7 +10,6 @@ const FOLDER_TO_TRACK = {
   'Infrastructure-Management': 'cloud-k8s',
   Cloud: 'cloud-k8s',
   Networking: 'cloud-k8s',
-  Databases: 'cloud-k8s',
   Monitoring: 'ops-sec',
   Observability: 'ops-sec',
   SRE: 'ops-sec',

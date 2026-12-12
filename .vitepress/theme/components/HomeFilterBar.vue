@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
             v-model="query"
             type="search"
             class="home-explorer__input"
-            placeholder="Filter tools (Postgres, Redis, Supabase, YAML, k8s…)"
+            placeholder="Filter tools (YAML, Backstage, llm-d, Cilium, k8s…)"
             autocomplete="off"
             spellcheck="false"
           >
