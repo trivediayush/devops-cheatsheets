@@ -1,8 +1,21 @@
 <script setup>
-import { computed } from 'vue'
-import { useData, withBase } from 'vitepress'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useData, useRoute, useRouter, withBase } from 'vitepress'
+import {
+  findCategorySiblings,
+  getAccentForTrack,
+  getTrackForFolder,
+  normalizeSidebarGroups,
+} from '../utils/navigation-atlas.mjs'
 
-const { page } = useData()
+const { page, theme } = useData()
+const route = useRoute()
+const router = useRouter()
+
+const menuOpen = ref(false)
+const dropdownRef = ref(null)
+const readingMinutes = ref(0)
+const sectionCount = ref(0)
 
 const brands = {
   'AI-ML/AI-Fundamentals.md': { name: 'AI & Machine Learning', icon: 'ai' },
@@ -178,46 +191,162 @@ const categoryDefaults = {
 
 const rasters = new Set(['ai', 'genai', 'llm', 'devops', 'devsecops'])
 
+const folder = computed(() => (page.value.relativePath || '').split('/')[0] || '')
+
+const accent = computed(() => getAccentForTrack(getTrackForFolder(folder.value)))
+
 const brand = computed(() => {
   const relativePath = page.value.relativePath || ''
-  const pathParts = relativePath.split('/')
-  return brands[relativePath] || categoryDefaults[pathParts[0]] || null
+  return brands[relativePath] || categoryDefaults[folder.value] || null
 })
 
-const categoryLabel = computed(() => {
-  const relativePath = page.value.relativePath || ''
-  const folder = relativePath.split('/')[0]
-  return categoryDefaults[folder]?.name || ''
+const categoryLabel = computed(() => categoryDefaults[folder.value]?.name || '')
+
+const logoUrl = computed(() =>
+  brand.value?.icon
+    ? withBase(`/icons/${brand.value.icon}.${rasters.has(brand.value.icon) ? 'png' : 'svg'}`)
+    : ''
+)
+
+const normalizedGroups = computed(() => normalizeSidebarGroups(theme.value?.sidebar))
+
+const siblingInfo = computed(() => findCategorySiblings(normalizedGroups.value, route.path))
+
+function measureDoc() {
+  if (typeof document === 'undefined') return
+  const docEl = document.querySelector('.vp-doc')
+  if (!docEl) return
+  const words = (docEl.textContent || '').trim().split(/\s+/).filter(Boolean).length
+  readingMinutes.value = Math.max(1, Math.round(words / 220))
+  sectionCount.value = docEl.querySelectorAll('h2').length
+}
+
+function goHome() {
+  menuOpen.value = false
+  router.go(withBase('/'))
+}
+
+function selectSibling(link) {
+  menuOpen.value = false
+  router.go(withBase(link))
+}
+
+function onDocumentClick(e) {
+  if (!menuOpen.value) return
+  if (dropdownRef.value && !dropdownRef.value.contains(e.target)) {
+    menuOpen.value = false
+  }
+}
+
+function onKeydown(e) {
+  if (e.key === 'Escape' && menuOpen.value) {
+    menuOpen.value = false
+  }
+}
+
+watch(
+  () => route.path,
+  () => {
+    menuOpen.value = false
+    nextTick(measureDoc)
+  }
+)
+
+onMounted(() => {
+  nextTick(measureDoc)
+  document.addEventListener('click', onDocumentClick)
+  window.addEventListener('keydown', onKeydown)
 })
 
-const showCategoryPrefix = computed(() => {
-  return Boolean(categoryLabel.value && brand.value && categoryLabel.value !== brand.value.name)
+onBeforeUnmount(() => {
+  if (typeof document !== 'undefined') {
+    document.removeEventListener('click', onDocumentClick)
+  }
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('keydown', onKeydown)
+  }
 })
-
-const logoUrl = computed(() => brand.value?.icon
-  ? withBase(`/icons/${brand.value.icon}.${rasters.has(brand.value.icon) ? 'png' : 'svg'}`)
-  : '')
-
 </script>
 
 <template>
-  <div v-if="brand" class="topic-brand" :aria-label="`${brand.name} topic`">
-    <img
-      v-if="logoUrl"
-      :key="logoUrl"
-      class="topic-brand__logo"
-      :src="logoUrl"
-      alt=""
-      width="24"
-      height="24"
-      decoding="async"
-    >
-    <div class="topic-brand__meta">
-      <template v-if="showCategoryPrefix">
-        <span class="topic-brand__cat">{{ categoryLabel }}</span>
+  <div v-if="brand" class="topic-brand-bar" :data-accent="accent">
+    <nav class="topic-brand" :aria-label="`${brand.name} breadcrumb`">
+      <img
+        v-if="logoUrl"
+        :key="logoUrl"
+        class="topic-brand__logo"
+        :src="logoUrl"
+        alt=""
+        width="26"
+        height="26"
+        decoding="async"
+      >
+
+      <div class="topic-brand__meta">
+        <a :href="withBase('/')" class="topic-brand__crumb" @click.prevent="goHome">
+          Home
+        </a>
         <span class="topic-brand__sep" aria-hidden="true">/</span>
+
+        <div v-if="siblingInfo && siblingInfo.siblings.length > 1" ref="dropdownRef" class="topic-switcher">
+          <button
+            type="button"
+            class="topic-switcher__btn"
+            :aria-expanded="menuOpen"
+            aria-haspopup="menu"
+            @click.stop="menuOpen = !menuOpen"
+          >
+            <span>{{ siblingInfo.group.label }}</span>
+            <svg
+              class="topic-switcher__chev"
+              :class="{ 'is-open': menuOpen }"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <Transition name="switcher-pop">
+            <div v-if="menuOpen" class="topic-switcher__menu" role="menu">
+              <button
+                v-for="(item, idx) in siblingInfo.siblings"
+                :key="item.link"
+                type="button"
+                role="menuitem"
+                class="topic-switcher__item"
+                :class="{ 'is-active': idx === siblingInfo.activeIndex }"
+                @click="selectSibling(item.link)"
+              >
+                <span class="topic-switcher__idx tabular-nums">{{ String(idx + 1).padStart(2, '0') }}</span>
+                <span class="topic-switcher__text">{{ item.text }}</span>
+              </button>
+            </div>
+          </Transition>
+        </div>
+
+        <span v-else-if="categoryLabel" class="topic-brand__cat">{{ categoryLabel }}</span>
+
+        <template v-if="categoryLabel !== brand.name">
+          <span class="topic-brand__sep" aria-hidden="true">/</span>
+          <span class="topic-brand__name">{{ brand.name }}</span>
+        </template>
+      </div>
+    </nav>
+
+    <div v-if="readingMinutes > 0" class="topic-brand__stats">
+      <span class="tabular-nums">{{ readingMinutes }} min read</span>
+      <template v-if="sectionCount > 0">
+        <span aria-hidden="true">·</span>
+        <span class="tabular-nums">{{ sectionCount }} sections</span>
       </template>
-      <span class="topic-brand__name">{{ brand.name }}</span>
     </div>
   </div>
 </template>

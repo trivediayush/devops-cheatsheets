@@ -2,9 +2,11 @@
 import { nextTick, onMounted, provide } from 'vue'
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import AtlasNavigator from './components/AtlasNavigator.vue'
 import BackToTop from './components/BackToTop.vue'
 import HomeFilterBar from './components/HomeFilterBar.vue'
 import ReadingProgress from './components/ReadingProgress.vue'
+import SidebarQuickFilter from './components/SidebarQuickFilter.vue'
 import TopicBrand from './components/TopicBrand.vue'
 
 const Layout = DefaultTheme.Layout
@@ -15,7 +17,6 @@ const enableTransitions = () =>
   'startViewTransition' in document &&
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Pre-decode both light and dark SVGs so theme toggling never hits an undecoded frame
 onMounted(() => {
   if (typeof window === 'undefined') return
   const assets = ['/hero-light.svg', '/hero-dark.svg', '/favicon.svg', '/favicon-dark.svg']
@@ -50,8 +51,6 @@ provide('toggle-appearance', async (event) => {
 
   try {
     await transition.ready
-    // Always expand the NEW theme over the stationary OLD snapshot (fill: 'both')
-    // to prevent any single-frame blank/flash in either Light->Dark or Dark->Light.
     root.animate(
       {
         clipPath: [
@@ -60,7 +59,7 @@ provide('toggle-appearance', async (event) => {
         ],
       },
       {
-        duration: 400,
+        duration: 440,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         fill: 'both',
         pseudoElement: '::view-transition-new(root)',
@@ -77,6 +76,12 @@ provide('toggle-appearance', async (event) => {
   <Layout>
     <template #layout-top>
       <ReadingProgress />
+    </template>
+    <template #nav-bar-content-after>
+      <AtlasNavigator />
+    </template>
+    <template #sidebar-nav-before>
+      <SidebarQuickFilter />
     </template>
     <template #home-features-before>
       <HomeFilterBar />
