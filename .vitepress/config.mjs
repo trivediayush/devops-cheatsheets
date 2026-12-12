@@ -46,7 +46,7 @@ const CATEGORY_META = {
 // Per-folder file order — beginner → advanced. Files not listed sort after, alphabetically.
 const FILE_ORDER = {
   'Fundamentals': ['Linux-Daily-Commands.md', 'Vim.md', 'Nano.md', 'Linux-Distributions.md', 'Networking-for-DevOps.md', 'Linux-Internals.md', 'Modern-DevOps-Stack.md'],
-  'Programming': ['Bash.md', 'Python.md', 'Go.md'],
+  'Programming': ['Bash.md', 'Python.md', 'Go.md', 'YAML.md'],
   'Version-Control': ['GitHub.md', 'GitLab.md', 'Bitbucket.md', 'Gerrit.md', 'GitOps.md'],
   'CI-CD': ['GitHub-Actions.md', 'GitLab-CI.md', 'Jenkins.md', 'CircleCI.md', 'Harness.md', 'JFrog.md', 'Reusable-Pipelines-README.md', 'Deployment-Strategies.md', 'Dagger-and-Modern-CI.md', 'Nix-Flakes-Devbox-and-Hermetic-CI.md'],
   'Containerization': ['Docker.md', 'Docker-Daily-Ops.md', 'Docker-Architecture.md', 'Container-Internals.md', 'Distroless-and-Base-Images.md', 'Harbor.md', 'Podman.md', 'CRI-O.md', 'SpinKube-wasmCloud-and-WASI.md'],
@@ -144,6 +144,7 @@ const NAME_OVERRIDES = {
   'Terramate-Spacelift-and-IaC-Orchestration': 'Terramate, Spacelift & OpenTofu 1.9+',
   'Supply-Chain-VEX-GUAC-and-AI-SBOMs': 'OpenVEX, GUAC & AI-BOMs',
   'Envoy-AI-Gateway-and-kgateway': 'Envoy AI Gateway & kgateway',
+  'YAML': 'YAML (YML)',
 }
 
 const titleFrom = f => {

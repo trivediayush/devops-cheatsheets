@@ -111,6 +111,7 @@ const brands = {
   'Programming/Bash.md': { name: 'GNU Bash', icon: 'bash' },
   'Programming/Go.md': { name: 'Go', icon: 'go' },
   'Programming/Python.md': { name: 'Python', icon: 'python' },
+  'Programming/YAML.md': { name: 'YAML (YML)', icon: 'yaml' },
   'Security/AquaSec.md': { name: 'Aqua Security', icon: 'aquasec' },
   'Security/HashiCorp-Vault.md': { name: 'HashiCorp Vault', icon: 'vault' },
   'Security/IAM-and-Identity.md': { name: 'Identity & Access Management', icon: 'security' },
