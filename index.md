@@ -33,7 +33,7 @@ features:
       width: 28
       height: 28
     title: Programming
-    details: Bash, Python and Go — the languages DevOps is written in.
+    details: Bash, Python, Go and YAML (YML) — the languages and config format DevOps runs on.
     link: /Programming/Bash
   - icon:
       src: /icons/git.svg

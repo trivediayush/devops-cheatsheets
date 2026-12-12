@@ -78,3 +78,11 @@ test('matches newly added 2026-2027 industry tools across AI, AIOps, Platform, S
   }
 })
 
+test('matches yaml and yml queries to the Programming category', () => {
+  for (const query of ['yaml', 'yml', 'YML', 'yq']) {
+    const results = filterCategories(sampleFeatures, { track: 'core', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.deepEqual(matched, ['Programming'])
+  }
+})
+

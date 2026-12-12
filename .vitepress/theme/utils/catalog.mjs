@@ -8,7 +8,7 @@ export const TRACKS = [
 
 export const CATEGORY_CATALOG = [
   { title: 'Fundamentals', track: 'core', keywords: 'linux vim nano shell bash networking distro kernel stack' },
-  { title: 'Programming', track: 'core', keywords: 'bash python go golang scripting automation cli' },
+  { title: 'Programming', track: 'core', keywords: 'bash python go golang yaml yml yq yamllint scripting automation cli' },
   { title: 'Version Control & GitOps', track: 'core', keywords: 'git github gitlab bitbucket gerrit gitops' },
   { title: 'CI/CD Automation', track: 'core', keywords: 'jenkins github actions gitlab ci circleci harness jfrog dagger devbox nix flakes attic nix2container hermetic buildkit pipelines canary blue green' },
   { title: 'Containers & Images', track: 'cloud-k8s', keywords: 'docker podman cri-o harbor distroless oci containerd dockerfile compose spinkube wasmcloud wasi webassembly wasm' },
