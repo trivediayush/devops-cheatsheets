@@ -48,7 +48,7 @@ const CATEGORY_META = {
 const FILE_ORDER = {
   'Fundamentals': ['Linux-Daily-Commands.md', 'Vim.md', 'Nano.md', 'Linux-Distributions.md', 'Networking-for-DevOps.md', 'Linux-Internals.md', 'Modern-DevOps-Stack.md'],
   'Programming': ['Bash.md', 'Python.md', 'Go.md', 'YAML.md'],
-  'Version-Control': ['Git.md', 'GitHub.md', 'GitLab.md', 'Bitbucket.md', 'Gerrit.md', 'GitOps.md'],
+  'Version-Control': ['GitHub.md', 'GitLab.md', 'Bitbucket.md', 'Gerrit.md', 'GitOps.md'],
   'CI-CD': ['GitHub-Actions.md', 'GitLab-CI.md', 'Jenkins.md', 'CircleCI.md', 'Harness.md', 'JFrog.md', 'Reusable-Pipelines-README.md', 'Deployment-Strategies.md', 'Dagger-and-Modern-CI.md', 'Nix-Flakes-Devbox-and-Hermetic-CI.md'],
   'Containerization': ['Docker.md', 'Docker-Daily-Ops.md', 'Docker-Architecture.md', 'Container-Internals.md', 'Distroless-and-Base-Images.md', 'Harbor.md', 'Podman.md', 'CRI-O.md', 'SpinKube-wasmCloud-and-WASI.md'],
   'Kubernetes': ['Kubernetes.md', 'Kubernetes-Daily-Commands.md', 'Kubernetes-Distributions.md', 'K3s.md', 'Kubernetes-Internals.md', 'Kubernetes-Production-Ops.md', 'Helm.md', 'Kustomize.md', 'Gateway-API.md', 'Karpenter-and-Autoscaling.md', 'Kubernetes-Policy-and-Security.md', 'OpenShift.md', 'Talos-Linux-and-Immutable-K8s.md', 'CloudNativePG-Postgres-on-K8s.md'],

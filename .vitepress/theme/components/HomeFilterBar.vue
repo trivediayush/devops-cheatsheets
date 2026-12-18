@@ -19,9 +19,7 @@ const indicatorStyle = ref({
 
 let resizeObserver = null
 let hasInitializedGrid = false
-let gridRoot = null
-let spotlightRaf = 0
-let pendingPointer = null
+let boundSpotlightCards = []
 
 const features = computed(() =>
   Array.isArray(frontmatter.value?.features) ? frontmatter.value.features : []
@@ -65,47 +63,30 @@ function updateIndicator() {
   }
 }
 
-function flushSpotlight() {
-  spotlightRaf = 0
-  if (!pendingPointer) return
-  const { card, clientX, clientY } = pendingPointer
-  pendingPointer = null
+function onCardPointerMove(e) {
+  const card = e.currentTarget
   const rect = card.getBoundingClientRect()
-  if (!rect.width || !rect.height) return
-  const x = ((clientX - rect.left) / rect.width) * 100
-  const y = ((clientY - rect.top) / rect.height) * 100
+  const x = ((e.clientX - rect.left) / rect.width) * 100
+  const y = ((e.clientY - rect.top) / rect.height) * 100
   card.style.setProperty('--mx', `${x.toFixed(1)}%`)
   card.style.setProperty('--my', `${y.toFixed(1)}%`)
-}
-
-function onGridPointerMove(e) {
-  const card = e.target?.closest?.('.VPFeature')
-  if (!card) return
-  pendingPointer = { card, clientX: e.clientX, clientY: e.clientY }
-  if (!spotlightRaf && typeof window !== 'undefined') {
-    spotlightRaf = window.requestAnimationFrame(flushSpotlight)
-  }
 }
 
 function bindCardSpotlights() {
   if (typeof document === 'undefined' || prefersReducedMotion()) return
   unbindCardSpotlights()
-  gridRoot = document.querySelector('.VPHome .VPFeatures .items')
-  if (gridRoot) {
-    gridRoot.addEventListener('pointermove', onGridPointerMove, { passive: true })
-  }
+  const cards = Array.from(document.querySelectorAll('.VPHome .VPFeatures .VPFeature'))
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', onCardPointerMove, { passive: true })
+  })
+  boundSpotlightCards = cards
 }
 
 function unbindCardSpotlights() {
-  if (gridRoot) {
-    gridRoot.removeEventListener('pointermove', onGridPointerMove)
-    gridRoot = null
-  }
-  if (spotlightRaf && typeof window !== 'undefined') {
-    window.cancelAnimationFrame(spotlightRaf)
-    spotlightRaf = 0
-  }
-  pendingPointer = null
+  boundSpotlightCards.forEach((card) => {
+    card.removeEventListener('pointermove', onCardPointerMove)
+  })
+  boundSpotlightCards = []
 }
 
 function syncFeatureGrid(animate = false) {
@@ -142,20 +123,12 @@ function syncFeatureGrid(animate = false) {
   })
 
   if (shouldAnimate) {
-    const lastRects = new Map()
-    cards.forEach((el) => {
-      if (!el.classList.contains('is-filtered-out') && wasVisible.has(el)) {
-        lastRects.set(el, el.getBoundingClientRect())
-      }
-    })
-
     cards.forEach((el) => {
       if (el.classList.contains('is-filtered-out')) return
 
       if (wasVisible.has(el)) {
         const first = prevRects.get(el)
-        const last = lastRects.get(el)
-        if (!first || !last) return
+        const last = el.getBoundingClientRect()
         const dx = first.left - last.left
         const dy = first.top - last.top
         if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
@@ -187,6 +160,7 @@ function syncFeatureGrid(animate = false) {
       }
     })
   }
+
   hasInitializedGrid = true
 }
 
