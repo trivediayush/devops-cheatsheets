@@ -6,6 +6,7 @@ const route = useRoute()
 const filterText = ref('')
 const allExpanded = ref(false)
 const matchCount = ref(null)
+const domainCount = ref(21)
 
 function applySidebarFilter() {
   if (typeof document === 'undefined') return
@@ -14,6 +15,7 @@ function applySidebarFilter() {
 
   const q = filterText.value.trim().toLowerCase()
   const groups = Array.from(sidebar.querySelectorAll('.group'))
+  if (groups.length) domainCount.value = groups.length
 
   if (!q) {
     matchCount.value = null
@@ -126,12 +128,11 @@ onBeforeUnmount(() => {
         ×
       </button>
     </div>
-
     <div class="sidebar-quick__row">
       <span v-if="matchCount !== null" class="sidebar-quick__status tabular-nums" role="status">
         {{ matchCount }} {{ matchCount === 1 ? 'match' : 'matches' }}
       </span>
-      <span v-else class="sidebar-quick__status">20 domains</span>
+      <span v-else class="sidebar-quick__status tabular-nums">{{ domainCount }} domains</span>
       <button
         type="button"
         class="sidebar-quick__toggle"
