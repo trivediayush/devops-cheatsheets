@@ -87,3 +87,15 @@ test('matches yaml and yml queries to the Programming category', () => {
   }
 })
 
+test('matches git and Git command queries to Version Control & GitOps', () => {
+  const gitResults = filterCategories(sampleFeatures, { track: 'core', query: 'git' })
+  const gitMatched = gitResults.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+  assert.ok(gitMatched.includes('Version Control & GitOps'))
+
+  for (const query of ['rebase', 'worktree', 'bisect', 'reflog']) {
+    const results = filterCategories(sampleFeatures, { track: 'core', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.deepEqual(matched, ['Version Control & GitOps'])
+  }
+})
+

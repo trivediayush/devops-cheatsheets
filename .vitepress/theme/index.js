@@ -9,6 +9,7 @@ import {
   completeRouteLoading,
   startRouteLoading,
 } from './navigation.js'
+
 import '@fontsource-variable/outfit'
 import '@fontsource-variable/figtree'
 import '@fontsource-variable/jetbrains-mono'
@@ -74,6 +75,7 @@ export default {
           document.documentElement.classList.remove('route-entered')
           void document.documentElement.offsetWidth
           document.documentElement.classList.add('route-entered')
+          prefetchAdjacentDocLinks()
         })
         if (typeof prevAfter === 'function') {
           return prevAfter(to)

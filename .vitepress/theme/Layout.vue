@@ -1,13 +1,16 @@
 <script setup>
-import { nextTick, onMounted, provide } from 'vue'
+import { defineAsyncComponent, nextTick, onMounted, provide } from 'vue'
 import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import AtlasNavigator from './components/AtlasNavigator.vue'
 import BackToTop from './components/BackToTop.vue'
 import MillisecondPreloader from './components/MillisecondPreloader.vue'
 import ReadingProgress from './components/ReadingProgress.vue'
-import SidebarQuickFilter from './components/SidebarQuickFilter.vue'
-import TopicBrand from './components/TopicBrand.vue'
+
+const HeroDoodle = defineAsyncComponent(() => import('./components/HeroDoodle.vue'))
+const HomeFilterBar = defineAsyncComponent(() => import('./components/HomeFilterBar.vue'))
+const SidebarQuickFilter = defineAsyncComponent(() => import('./components/SidebarQuickFilter.vue'))
+const TopicBrand = defineAsyncComponent(() => import('./components/TopicBrand.vue'))
 
 const Layout = DefaultTheme.Layout
 const { isDark } = useData()
@@ -19,12 +22,14 @@ const enableTransitions = () =>
 
 onMounted(() => {
   if (typeof window === 'undefined') return
-  const assets = ['/hero-light.svg', '/hero-dark.svg', '/favicon.svg', '/favicon-dark.svg']
-  assets.forEach((src) => {
-    const img = new window.Image()
-    img.decoding = 'sync'
-    img.src = src
-    img.decode?.().catch(() => {})
+  const idle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 180))
+  idle(() => {
+    const assets = ['/favicon.svg', '/favicon-dark.svg']
+    assets.forEach((src) => {
+      const img = new window.Image()
+      img.decoding = 'async'
+      img.src = src
+    })
   })
 })
 
@@ -80,6 +85,9 @@ provide('toggle-appearance', async (event) => {
     </template>
     <template #nav-bar-content-after>
       <AtlasNavigator />
+    </template>
+    <template #home-hero-image>
+      <HeroDoodle />
     </template>
     <template #sidebar-nav-before>
       <SidebarQuickFilter />
