@@ -246,6 +246,7 @@ Shift-left security: scanning, secrets, policy-as-code, and pipeline gates:
 ### **Version Control & GitOps**
 
 Efficiently manage repositories and collaboration:  
+📂 [Git](./Version-Control/Git.md)  
 📂 [GitLab](./Version-Control/GitLab.md)  
 📂 [GitHub](./Version-Control/GitHub.md)  
 📂 [Bitbucket](./Version-Control/Bitbucket.md)  

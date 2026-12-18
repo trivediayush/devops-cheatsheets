@@ -1,8 +1,8 @@
+import { defineAsyncComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { inject as injectVercelAnalytics } from '@vercel/analytics'
 import { initBotId } from 'botid/client/core'
 import Layout from './Layout.vue'
-import SubnetCalculator from './components/SubnetCalculator.vue'
 import {
   armRouteRecovery,
   clearSuccessfulRecovery,
@@ -13,6 +13,30 @@ import '@fontsource-variable/outfit'
 import '@fontsource-variable/figtree'
 import '@fontsource-variable/jetbrains-mono'
 import './custom.css'
+
+const SubnetCalculator = defineAsyncComponent(() => import('./components/SubnetCalculator.vue'))
+
+const prefetchedRoutes = new Set()
+
+function prefetchAdjacentDocLinks() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return
+  const conn = navigator.connection
+  if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') return
+
+  const idle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 240))
+  idle(() => {
+    const links = document.querySelectorAll('.VPDocFooter .pager-link[href]')
+    links.forEach((anchor) => {
+      const href = anchor.getAttribute('href')
+      if (!href || href.startsWith('http') || prefetchedRoutes.has(href)) return
+      prefetchedRoutes.add(href)
+      const link = document.createElement('link')
+      link.rel = 'prefetch'
+      link.href = href
+      document.head.appendChild(link)
+    })
+  })
+}
 
 export default {
   extends: DefaultTheme,

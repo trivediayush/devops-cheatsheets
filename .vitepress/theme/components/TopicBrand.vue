@@ -144,6 +144,7 @@ const brands = {
   'SRE/Disaster-Recovery-and-Backup.md': { name: 'Disaster Recovery', icon: 'velero' },
   'SRE/Incident-Management-and-Postmortems.md': { name: 'Incident Management', icon: 'pagerduty' },
   'SRE/SLIs-SLOs-and-Error-Budgets.md': { name: 'SLIs, SLOs & Error Budgets', icon: 'sre' },
+  'Version-Control/Git.md': { name: 'Git', icon: 'git' },
   'Version-Control/Bitbucket.md': { name: 'Bitbucket', icon: 'bitbucket' },
   'Version-Control/Gerrit.md': { name: 'Gerrit', icon: 'gerrit' },
   'Version-Control/GitHub.md': { name: 'GitHub', icon: 'github' },

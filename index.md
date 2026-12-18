@@ -40,8 +40,8 @@ features:
       width: 28
       height: 28
     title: Version Control & GitOps
-    details: GitHub, GitLab, Bitbucket, Gerrit and GitOps workflows.
-    link: /Version-Control/GitHub
+    details: Git, GitHub, GitLab, Bitbucket, Gerrit and GitOps workflows.
+    link: /Version-Control/Git
   - icon:
       src: /icons/github-actions.svg
       width: 28

@@ -4,7 +4,7 @@ import { useData } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import AtlasNavigator from './components/AtlasNavigator.vue'
 import BackToTop from './components/BackToTop.vue'
-import HomeFilterBar from './components/HomeFilterBar.vue'
+import MillisecondPreloader from './components/MillisecondPreloader.vue'
 import ReadingProgress from './components/ReadingProgress.vue'
 import SidebarQuickFilter from './components/SidebarQuickFilter.vue'
 import TopicBrand from './components/TopicBrand.vue'
@@ -75,6 +75,7 @@ provide('toggle-appearance', async (event) => {
 <template>
   <Layout>
     <template #layout-top>
+      <MillisecondPreloader />
       <ReadingProgress />
     </template>
     <template #nav-bar-content-after>

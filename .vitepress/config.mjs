@@ -113,6 +113,7 @@ const NAME_OVERRIDES = {
   'Vim': 'Vim',
   'Nano': 'Nano',
   'Jira': 'Jira',
+  'Git': 'Git',
   'GitOps': 'GitOps',
   'Using-LLMs-for-DevOps': 'Using LLMs for DevOps',
   'Deployment-Strategies': 'Deployment Strategies',
@@ -298,7 +299,11 @@ function canonicalPath(relativePath = '') {
 
 export default defineConfig({
   vite: {
-    build: { chunkSizeWarningLimit: 900 },
+    build: {
+      chunkSizeWarningLimit: 900,
+      cssCodeSplit: true,
+      minify: 'esbuild',
+    },
     server: {
       host: '0.0.0.0',
       port: 3000,
