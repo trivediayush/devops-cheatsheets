@@ -22,6 +22,7 @@ test('filters by learning track accurately', () => {
     'Infrastructure as Code',
     'Cloud',
     'Networking & Service Mesh',
+    'Databases',
   ])
 })
 
@@ -75,6 +76,26 @@ test('matches newly added 2026-2027 industry tools across AI, AIOps, Platform, S
     const results = filterCategories(sampleFeatures, { track: 'all', query })
     const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
     assert.ok(matched.includes(expectedTitle), `Expected "${query}" to match "${expectedTitle}", got ${JSON.stringify(matched)}`)
+  }
+})
+
+test('matches yaml and yml queries to the Programming category', () => {
+  for (const query of ['yaml', 'yml', 'YML', 'yq']) {
+    const results = filterCategories(sampleFeatures, { track: 'core', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.deepEqual(matched, ['Programming'])
+  }
+})
+
+test('matches git and Git command queries to Version Control & GitOps', () => {
+  const gitResults = filterCategories(sampleFeatures, { track: 'core', query: 'git' })
+  const gitMatched = gitResults.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+  assert.ok(gitMatched.includes('Version Control & GitOps'))
+
+  for (const query of ['rebase', 'worktree', 'bisect', 'reflog']) {
+    const results = filterCategories(sampleFeatures, { track: 'core', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.deepEqual(matched, ['Version Control & GitOps'])
   }
 })
 

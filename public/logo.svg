@@ -1,17 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="580" height="112" viewBox="0 0 580 112" role="img" aria-labelledby="title desc">
   <title id="title">DevOps Cheatsheets</title>
-  <desc id="desc">A cobalt terminal and pipeline node emblem alongside the DevOps Cheatsheets wordmark.</desc>
+  <desc id="desc">A vibrant spectrum DevOps terminal and pipeline emblem alongside the DevOps Cheatsheets wordmark.</desc>
+  <defs>
+    <clipPath id="logo-clip">
+      <rect width="88" height="88" rx="22"/>
+    </clipPath>
+    <linearGradient id="logo-base" x1="4" y1="84" x2="84" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="48%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <radialGradient id="logo-coral" cx="10%" cy="10%" r="62%">
+      <stop offset="0%" stop-color="#FF2A6D" stop-opacity="0.98"/>
+      <stop offset="52%" stop-color="#F43F5E" stop-opacity="0.56"/>
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="logo-amber" cx="38%" cy="6%" r="48%">
+      <stop offset="0%" stop-color="#FF9E2C" stop-opacity="0.86"/>
+      <stop offset="60%" stop-color="#FB923C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FB923C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="logo-emerald" cx="92%" cy="88%" r="62%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logo-sheen" x1="44" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="logo-word" x1="114" y1="22" x2="290" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="48%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <filter id="logo-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.4" flood-color="#090D16" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
   <g transform="translate(4 12)">
-    <rect width="88" height="88" rx="20" fill="#2558D9"/>
-    <rect x="2" y="2" width="84" height="84" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M23 30 L38 44 L23 58" stroke="#FFFFFF" stroke-width="6.5"/>
-      <path d="M43 58 H63" stroke="#BFDBFE" stroke-width="6"/>
-      <path d="M51 28 H63 V42" stroke="#FFFFFF" stroke-width="4.5" stroke-opacity="0.92"/>
-      <circle cx="48" cy="28" r="5" fill="#FFFFFF"/>
-      <circle cx="63" cy="44" r="5" fill="#BFDBFE"/>
+    <g clip-path="url(#logo-clip)">
+      <rect width="88" height="88" fill="url(#logo-base)"/>
+      <rect width="88" height="88" fill="url(#logo-coral)"/>
+      <rect width="88" height="88" fill="url(#logo-amber)"/>
+      <rect width="88" height="88" fill="url(#logo-emerald)"/>
+      <rect width="88" height="44" fill="url(#logo-sheen)"/>
+    </g>
+    <rect x="1.75" y="1.75" width="84.5" height="84.5" rx="20.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2"/>
+    <g filter="url(#logo-shadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 29 L37 44 L21 59" stroke="#FFFFFF" stroke-width="8"/>
+      <path d="M43 59 H65" stroke="#FFFFFF" stroke-opacity="0.95" stroke-width="7"/>
+      <path d="M46 29 H57 C62 29 65 32 65 37 V42" stroke="#FFFFFF" stroke-opacity="0.94" stroke-width="5.5"/>
+      <circle cx="65" cy="43" r="10.2" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2"/>
+      <circle cx="45" cy="29" r="5.6" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="65" cy="43" r="5.6" fill="#6EE7B7" stroke="#FFFFFF" stroke-width="2"/>
     </g>
   </g>
-  <text x="114" y="56" font-family="Figtree, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="750" letter-spacing="-1" fill="#18181B">DevOps</text>
-  <text x="114" y="86" font-family="Figtree, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="550" letter-spacing="-0.2" fill="#6C6C78">Cheatsheets</text>
+
+  <text x="114" y="56" font-family="Outfit, Figtree, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="36" font-weight="800" letter-spacing="-1.1" fill="url(#logo-word)">DevOps</text>
+  <text x="114" y="87" font-family="Figtree, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.2" fill="#434D66">Cheatsheets</text>
 </svg>

@@ -19,6 +19,9 @@ const indicatorStyle = ref({
 
 let resizeObserver = null
 let hasInitializedGrid = false
+let gridRoot = null
+let spotlightRaf = 0
+let pendingPointer = null
 
 const features = computed(() =>
   Array.isArray(frontmatter.value?.features) ? frontmatter.value.features : []
@@ -30,6 +33,11 @@ const filtered = computed(() =>
     query: query.value,
   })
 )
+
+const activeTrackAccent = computed(() => {
+  const found = TRACKS.find((t) => t.id === activeTrack.value)
+  return found?.accent || 'spectrum'
+})
 
 const visibleCount = computed(() => countVisible(filtered.value))
 const totalCount = computed(() => features.value.length)
@@ -57,6 +65,49 @@ function updateIndicator() {
   }
 }
 
+function flushSpotlight() {
+  spotlightRaf = 0
+  if (!pendingPointer) return
+  const { card, clientX, clientY } = pendingPointer
+  pendingPointer = null
+  const rect = card.getBoundingClientRect()
+  if (!rect.width || !rect.height) return
+  const x = ((clientX - rect.left) / rect.width) * 100
+  const y = ((clientY - rect.top) / rect.height) * 100
+  card.style.setProperty('--mx', `${x.toFixed(1)}%`)
+  card.style.setProperty('--my', `${y.toFixed(1)}%`)
+}
+
+function onGridPointerMove(e) {
+  const card = e.target?.closest?.('.VPFeature')
+  if (!card) return
+  pendingPointer = { card, clientX: e.clientX, clientY: e.clientY }
+  if (!spotlightRaf && typeof window !== 'undefined') {
+    spotlightRaf = window.requestAnimationFrame(flushSpotlight)
+  }
+}
+
+function bindCardSpotlights() {
+  if (typeof document === 'undefined' || prefersReducedMotion()) return
+  unbindCardSpotlights()
+  gridRoot = document.querySelector('.VPHome .VPFeatures .items')
+  if (gridRoot) {
+    gridRoot.addEventListener('pointermove', onGridPointerMove, { passive: true })
+  }
+}
+
+function unbindCardSpotlights() {
+  if (gridRoot) {
+    gridRoot.removeEventListener('pointermove', onGridPointerMove)
+    gridRoot = null
+  }
+  if (spotlightRaf && typeof window !== 'undefined') {
+    window.cancelAnimationFrame(spotlightRaf)
+    spotlightRaf = 0
+  }
+  pendingPointer = null
+}
+
 function syncFeatureGrid(animate = false) {
   if (typeof document === 'undefined') return
   const cards = Array.from(document.querySelectorAll('.VPHome .VPFeatures .items > .item'))
@@ -76,13 +127,14 @@ function syncFeatureGrid(animate = false) {
   }
 
   let visibleOrder = 0
-  filtered.value.forEach(({ index, visible }) => {
+  filtered.value.forEach(({ index, visible, track }) => {
     const el = cards[index]
     if (!el) return
+    el.dataset.track = track || 'core'
     el.classList.toggle('is-filtered-out', !visible)
     if (visible) {
       el.removeAttribute('aria-hidden')
-      el.style.setProperty('--card-order', String(Math.min(visibleOrder, 10)))
+      el.style.setProperty('--card-order', String(Math.min(visibleOrder, 12)))
       visibleOrder += 1
     } else {
       el.setAttribute('aria-hidden', 'true')
@@ -90,12 +142,20 @@ function syncFeatureGrid(animate = false) {
   })
 
   if (shouldAnimate) {
+    const lastRects = new Map()
+    cards.forEach((el) => {
+      if (!el.classList.contains('is-filtered-out') && wasVisible.has(el)) {
+        lastRects.set(el, el.getBoundingClientRect())
+      }
+    })
+
     cards.forEach((el) => {
       if (el.classList.contains('is-filtered-out')) return
 
       if (wasVisible.has(el)) {
         const first = prevRects.get(el)
-        const last = el.getBoundingClientRect()
+        const last = lastRects.get(el)
+        if (!first || !last) return
         const dx = first.left - last.left
         const dy = first.top - last.top
         if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
@@ -105,7 +165,7 @@ function syncFeatureGrid(animate = false) {
               { transform: 'translate3d(0, 0, 0)' },
             ],
             {
-              duration: 320,
+              duration: 360,
               easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             }
           )
@@ -114,12 +174,12 @@ function syncFeatureGrid(animate = false) {
         const order = Number(el.style.getPropertyValue('--card-order') || 0)
         el.animate(
           [
-            { opacity: 0, transform: 'translate3d(0, 10px, 0) scale(0.985)' },
+            { opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.96)' },
             { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
           ],
           {
-            duration: 300,
-            delay: Math.min(order * 24, 180),
+            duration: 340,
+            delay: Math.min(order * 26, 200),
             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             fill: 'backwards',
           }
@@ -127,7 +187,6 @@ function syncFeatureGrid(animate = false) {
       }
     })
   }
-
   hasInitializedGrid = true
 }
 
@@ -172,6 +231,7 @@ onMounted(() => {
   nextTick(() => {
     updateIndicator()
     syncFeatureGrid(false)
+    bindCardSpotlights()
     if (typeof ResizeObserver !== 'undefined' && trackListRef.value) {
       resizeObserver = new ResizeObserver(() => updateIndicator())
       resizeObserver.observe(trackListRef.value)
@@ -182,6 +242,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  unbindCardSpotlights()
   if (resizeObserver) resizeObserver.disconnect()
   if (typeof window !== 'undefined') {
     window.removeEventListener('resize', updateIndicator)
@@ -208,7 +269,7 @@ onBeforeUnmount(() => {
             <span class="tabular-nums">{{ totalCount }}</span>
             <span> tracks</span>
             <span aria-hidden="true"> · </span>
-            <span>140+ cheatsheets</span>
+            <span>150+ cheatsheets</span>
           </p>
         </div>
 
@@ -229,7 +290,7 @@ onBeforeUnmount(() => {
             v-model="query"
             type="search"
             class="home-explorer__input"
-            placeholder="Filter tools (Backstage, llm-d, Cilium, k8s, SLO…)"
+            placeholder="Filter tools (YAML, Backstage, llm-d, Cilium, k8s…)"
             autocomplete="off"
             spellcheck="false"
           >
@@ -254,6 +315,7 @@ onBeforeUnmount(() => {
       >
         <span
           class="home-explorer__thumb"
+          :class="`is-${activeTrackAccent}`"
           :style="indicatorStyle"
           aria-hidden="true"
         />
@@ -264,7 +326,7 @@ onBeforeUnmount(() => {
           type="button"
           role="tab"
           class="home-explorer__tab"
-          :class="{ 'is-active': activeTrack === track.id }"
+          :class="[`is-${track.accent}`, { 'is-active': activeTrack === track.id }]"
           :aria-selected="activeTrack === track.id"
           @click="selectTrack(track.id)"
         >

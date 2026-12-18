@@ -150,7 +150,8 @@ Welcome to the **DevOps Tools Cheatsheet Collection** – your go-to resource fo
 ├── Programming/
 │   ├── Python-for-DevOps.md
 │   ├── Go-for-DevOps.md
-│   └── Shell-and-Bash.md
+│   ├── Shell-and-Bash.md
+│   └── YAML.md
 │
 ├── Cloud/
 │   ├── AWS.md
@@ -245,6 +246,7 @@ Shift-left security: scanning, secrets, policy-as-code, and pipeline gates:
 ### **Version Control & GitOps**
 
 Efficiently manage repositories and collaboration:  
+📂 [Git](./Version-Control/Git.md)  
 📂 [GitLab](./Version-Control/GitLab.md)  
 📂 [GitHub](./Version-Control/GitHub.md)  
 📂 [Bitbucket](./Version-Control/Bitbucket.md)  
@@ -304,6 +306,7 @@ The languages DevOps is written in — scripting to shipping binaries:
 💻 [Python](./Programming/Python.md)  
 💻 [Go](./Programming/Go.md)  
 💻 [Bash](./Programming/Bash.md)  
+💻 [YAML (YML)](./Programming/YAML.md)  
 
 ### **Cloud Services**
 

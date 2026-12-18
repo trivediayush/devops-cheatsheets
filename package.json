@@ -23,9 +23,9 @@
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/outfit": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
-    "botid": "^1.5.13"
+    "botid": "^1.5.15"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"

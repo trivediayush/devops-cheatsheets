@@ -1,15 +1,15 @@
 export const TRACKS = [
-  { id: 'all', label: 'All Topics' },
-  { id: 'core', label: 'Core & CI/CD' },
-  { id: 'cloud-k8s', label: 'Cloud & K8s' },
-  { id: 'ops-sec', label: 'Ops & Security' },
-  { id: 'ai-career', label: 'AI & Career' },
+  { id: 'all', label: 'All Topics', accent: 'spectrum' },
+  { id: 'core', label: 'Core & CI/CD', accent: 'coral' },
+  { id: 'cloud-k8s', label: 'Cloud & K8s', accent: 'azure' },
+  { id: 'ops-sec', label: 'Ops & Security', accent: 'emerald' },
+  { id: 'ai-career', label: 'AI & Career', accent: 'amber' },
 ]
 
 export const CATEGORY_CATALOG = [
   { title: 'Fundamentals', track: 'core', keywords: 'linux vim nano shell bash networking distro kernel stack' },
-  { title: 'Programming', track: 'core', keywords: 'bash python go golang scripting automation cli' },
-  { title: 'Version Control & GitOps', track: 'core', keywords: 'git github gitlab bitbucket gerrit gitops' },
+  { title: 'Programming', track: 'core', keywords: 'bash python go golang yaml yml yq yamllint scripting automation cli' },
+  { title: 'Version Control & GitOps', track: 'core', keywords: 'git version control rebase merge cherry-pick bisect worktree reflog switch restore stash commit signing github gitlab bitbucket gerrit gitops' },
   { title: 'CI/CD Automation', track: 'core', keywords: 'jenkins github actions gitlab ci circleci harness jfrog dagger devbox nix flakes attic nix2container hermetic buildkit pipelines canary blue green' },
   { title: 'Containers & Images', track: 'cloud-k8s', keywords: 'docker podman cri-o harbor distroless oci containerd dockerfile compose spinkube wasmcloud wasi webassembly wasm' },
   { title: 'Kubernetes', track: 'cloud-k8s', keywords: 'k8s kubectl helm kustomize k3s openshift gateway api karpenter keda autoscaling kyverno opa gatekeeper cel falco pods deployments talos linux immutable cloudnativepg cnpg postgres' },
@@ -18,6 +18,7 @@ export const CATEGORY_CATALOG = [
   { title: 'Cloud', track: 'cloud-k8s', keywords: 'aws azure gcp vpc subnet ipv4 eks auto mode gke autopilot aks automatic vpc lattice pod identity iam ec2 s3 cloud' },
   { title: 'Networking & Service Mesh', track: 'cloud-k8s', keywords: 'cilium ebpf hubble tetragon istio linkerd envoy ai gateway kgateway consul mesh proxy dns mtls' },
   { title: 'Web Servers & Hosting', track: 'core', keywords: 'nginx http errors 502 504 reverse proxy hosting vps ssl tls' },
+  { title: 'Databases', track: 'cloud-k8s', keywords: 'db database databases sql nosql postgres postgresql psql pgbouncer pgvector redis valkey cache mysql mariadb innodb mongodb mongosh supabase rls postgrest firebase firestore rtdb dynamodb rds aurora cloud sql spanner neon planetscale cockroachdb cosmosdb' },
   { title: 'Monitoring Tools', track: 'ops-sec', keywords: 'prometheus grafana elk elasticsearch logstash kibana beats datadog cloudwatch pagerduty nagios alerts' },
   { title: 'Observability', track: 'ops-sec', keywords: 'opentelemetry otel tracing metrics logs melt red use lgtm loki logql tempo traceql mimir thanos alloy pyroscope parca beyla tetragon ebpf profiling clickhouse victoriametrics victorialogs logsql hyperdx signoz' },
   { title: 'SRE & Reliability', track: 'ops-sec', keywords: 'sre sli slo sla openslo error budget burn rate sloth mwmb incident management postmortem blameless aiops holmesgpt keep robusta chaos mesh fis resilience disaster recovery dr velero etcd pitr backup capacity planning load testing k6' },

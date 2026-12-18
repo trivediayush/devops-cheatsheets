@@ -32,6 +32,7 @@ const CATEGORY_META = {
   'Cloud': { icon: 'aws.svg', label: 'Cloud Services' },
   'Networking': { icon: 'istio.svg', label: 'Networking & Service Mesh' },
   'Hosting': { icon: 'nginx.svg', label: 'Web Servers & Hosting' },
+  'Databases': { icon: 'database.svg', label: 'Databases' },
   'Monitoring': { icon: 'prometheus.svg', label: 'Monitoring Tools' },
   'Observability': { icon: 'opentelemetry.svg', label: 'Observability' },
   'SRE': { icon: 'sre.svg', label: 'SRE & Reliability' },
@@ -46,8 +47,8 @@ const CATEGORY_META = {
 // Per-folder file order — beginner → advanced. Files not listed sort after, alphabetically.
 const FILE_ORDER = {
   'Fundamentals': ['Linux-Daily-Commands.md', 'Vim.md', 'Nano.md', 'Linux-Distributions.md', 'Networking-for-DevOps.md', 'Linux-Internals.md', 'Modern-DevOps-Stack.md'],
-  'Programming': ['Bash.md', 'Python.md', 'Go.md'],
-  'Version-Control': ['GitHub.md', 'GitLab.md', 'Bitbucket.md', 'Gerrit.md', 'GitOps.md'],
+  'Programming': ['Bash.md', 'Python.md', 'Go.md', 'YAML.md'],
+  'Version-Control': ['Git.md', 'GitHub.md', 'GitLab.md', 'Bitbucket.md', 'Gerrit.md', 'GitOps.md'],
   'CI-CD': ['GitHub-Actions.md', 'GitLab-CI.md', 'Jenkins.md', 'CircleCI.md', 'Harness.md', 'JFrog.md', 'Reusable-Pipelines-README.md', 'Deployment-Strategies.md', 'Dagger-and-Modern-CI.md', 'Nix-Flakes-Devbox-and-Hermetic-CI.md'],
   'Containerization': ['Docker.md', 'Docker-Daily-Ops.md', 'Docker-Architecture.md', 'Container-Internals.md', 'Distroless-and-Base-Images.md', 'Harbor.md', 'Podman.md', 'CRI-O.md', 'SpinKube-wasmCloud-and-WASI.md'],
   'Kubernetes': ['Kubernetes.md', 'Kubernetes-Daily-Commands.md', 'Kubernetes-Distributions.md', 'K3s.md', 'Kubernetes-Internals.md', 'Kubernetes-Production-Ops.md', 'Helm.md', 'Kustomize.md', 'Gateway-API.md', 'Karpenter-and-Autoscaling.md', 'Kubernetes-Policy-and-Security.md', 'OpenShift.md', 'Talos-Linux-and-Immutable-K8s.md', 'CloudNativePG-Postgres-on-K8s.md'],
@@ -56,6 +57,7 @@ const FILE_ORDER = {
   'Cloud': ['AWS.md', 'VPC-Subnets-and-IPv4.md', 'Azure.md', 'GCP.md', 'Kubernetes-on-AWS.md', 'Terraform-on-AWS.md', 'AWS-EKS-Auto-Mode-and-Cloud-Control-Planes.md'],
   'Networking': ['Cilium-and-eBPF.md', 'Istio.md', 'Linkerd.md', 'Envoy.md', 'Envoy-AI-Gateway-and-kgateway.md', 'Consul.md'],
   'Hosting': ['Nginx.md', 'Web-Server-Errors.md', 'Hosting-Platforms.md'],
+  'Databases': ['PostgreSQL.md', 'Redis.md', 'MySQL-and-MariaDB.md', 'MongoDB.md', 'Supabase.md', 'Firebase.md', 'DynamoDB-and-Cloud-Databases.md'],
   'Monitoring': ['Prometheus.md', 'Grafana.md', 'Elastic-Beats.md', 'ELK-Stack.md', 'Elasticsearch.md', 'Logstash.md', 'Kibana.md', 'Datadog.md', 'CloudWatch.md', 'PagerDuty.md', 'Nagios.md'],
   'Observability': ['Observability-Concepts.md', 'OpenTelemetry.md', 'Grafana-LGTM-Stack.md', 'eBPF-Profiling-Beyla-and-Tetragon.md', 'ClickHouse-VictoriaMetrics-and-HyperDX.md'],
   'SRE': ['SLIs-SLOs-and-Error-Budgets.md', 'OpenSLO-Sloth-and-Multi-Window-Burn-Rates.md', 'Incident-Management-and-Postmortems.md', 'AIOps-HolmesGPT-K8sGPT-and-Keep.md', 'Chaos-Engineering-and-Resilience.md', 'Disaster-Recovery-and-Backup.md', 'Capacity-Planning-and-Load-Testing.md'],
@@ -111,6 +113,7 @@ const NAME_OVERRIDES = {
   'Vim': 'Vim',
   'Nano': 'Nano',
   'Jira': 'Jira',
+  'Git': 'Git',
   'GitOps': 'GitOps',
   'Using-LLMs-for-DevOps': 'Using LLMs for DevOps',
   'Deployment-Strategies': 'Deployment Strategies',
@@ -144,6 +147,7 @@ const NAME_OVERRIDES = {
   'Terramate-Spacelift-and-IaC-Orchestration': 'Terramate, Spacelift & OpenTofu 1.9+',
   'Supply-Chain-VEX-GUAC-and-AI-SBOMs': 'OpenVEX, GUAC & AI-BOMs',
   'Envoy-AI-Gateway-and-kgateway': 'Envoy AI Gateway & kgateway',
+  'YAML': 'YAML (YML)',
 }
 
 const titleFrom = f => {
@@ -295,7 +299,11 @@ function canonicalPath(relativePath = '') {
 
 export default defineConfig({
   vite: {
-    build: { chunkSizeWarningLimit: 900 },
+    build: {
+      chunkSizeWarningLimit: 900,
+      cssCodeSplit: true,
+      minify: 'esbuild',
+    },
     server: {
       host: '0.0.0.0',
       port: 3000,

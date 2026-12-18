@@ -1,116 +1,155 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 392" fill="none" role="img" aria-label="Modern platform engineering, Kubernetes, and AI infrastructure architecture overview">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 392" fill="none" role="img" aria-label="Vibrant DevOps, Kubernetes, Cloud, and AI infrastructure architecture overview">
   <defs>
+    <linearGradient id="spectrum-top-light" x1="0" y1="0" x2="540" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="34%" stop-color="#F97316"/>
+      <stop offset="68%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="k8s-focus-light" x1="276" y1="96" x2="390" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="rail-grad-light" x1="86" y1="124" x2="454" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="38%" stop-color="#F97316"/>
+      <stop offset="70%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
     <pattern id="arch-grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E4E8F0" stroke-width="0.75"/>
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5ECF6" stroke-width="0.8"/>
     </pattern>
     <style>
       .flow-rail {
-        stroke-dasharray: 6 6;
-        animation: rail-flow 1.8s linear infinite;
+        stroke-dasharray: 8 7;
+        animation: rail-flow 1.4s linear infinite;
+      }
+      .packet-a {
+        animation: packet-glide 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      .packet-b {
+        animation: packet-glide 3.2s cubic-bezier(0.4, 0, 0.2, 1) 1.6s infinite;
+      }
+      .node-float {
+        animation: gentle-bob 4.4s ease-in-out infinite;
       }
       @keyframes rail-flow {
-        from { stroke-dashoffset: 24; }
+        from { stroke-dashoffset: 30; }
         to { stroke-dashoffset: 0; }
       }
+      @keyframes packet-glide {
+        0% { transform: translateX(0px); opacity: 0; }
+        12% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { transform: translateX(352px); opacity: 0; }
+      }
+      @keyframes gentle-bob {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-2.5px); }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .flow-rail { animation: none; }
+        .flow-rail, .packet-a, .packet-b, .node-float { animation: none; }
       }
     </style>
   </defs>
 
-  <!-- Outer machined frame -->
-  <rect x="1" y="1" width="538" height="390" rx="12" fill="#FFFFFF" stroke="#D5DCE6" stroke-width="1.25"/>
-  <rect x="2" y="2" width="536" height="388" rx="11" fill="url(#arch-grid-light)" opacity="0.7"/>
+  <!-- Outer Studio Frame -->
+  <rect x="1" y="1" width="538" height="390" rx="16" fill="#FFFFFF" stroke="#D8E1EE" stroke-width="1.25"/>
+  <rect x="2" y="2" width="536" height="388" rx="15" fill="url(#arch-grid-light)" opacity="0.65"/>
 
-  <!-- Precision architectural corner registration ticks -->
-  <path d="M12 18 V12 H18 M528 18 V12 H522 M12 374 V380 H18 M528 374 V380 H522" stroke="#9BA6BA" stroke-width="1.1" stroke-linecap="square"/>
+  <!-- Vibrant Top Spectrum Trim -->
+  <path d="M16 1H524C532.284 1 539 7.716 539 16V17H1V16C1 7.716 7.716 1 16 1Z" fill="url(#spectrum-top-light)"/>
 
-  <!-- Top instrument bar -->
-  <path d="M1 13C1 6.373 6.373 1 13 1H527C533.627 1 539 6.373 539 13V42H1V13Z" fill="#F2F4F8"/>
-  <line x1="1" y1="42" x2="539" y2="42" stroke="#D5DCE6" stroke-width="1"/>
+  <!-- Top Studio Bar -->
+  <path d="M1 16H539V44H1V16Z" fill="#F8FAFD"/>
+  <line x1="1" y1="44" x2="539" y2="44" stroke="#E2E8F2" stroke-width="1"/>
 
-  <rect x="20" y="16" width="10" height="10" rx="2.5" fill="#1D4ED8"/>
-  <rect x="35" y="16" width="10" height="10" rx="2.5" fill="#CBD3E1"/>
-  <rect x="50" y="16" width="10" height="10" rx="2.5" fill="#DCE1EA"/>
+  <circle cx="24" cy="30" r="4.5" fill="#F43F5E"/>
+  <circle cx="39" cy="30" r="4.5" fill="#F59E0B"/>
+  <circle cx="54" cy="30" r="4.5" fill="#10B981"/>
 
-  <text x="270" y="25" text-anchor="middle" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="600" fill="#475166" letter-spacing="0.02em">platform-control-plane · production</text>
-  <text x="518" y="25" text-anchor="end" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="500" fill="#6B768C">v2026</text>
+  <text x="270" y="34" text-anchor="middle" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="600" fill="#434D66" letter-spacing="0.02em">devops · production-stack</text>
+  <text x="518" y="34" text-anchor="end" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#0284C7">2026</text>
 
-  <!-- Panel 1: Execution Pipeline Topology -->
-  <rect x="22" y="58" width="496" height="110" rx="9" fill="#FFFFFF" stroke="#D5DCE6" stroke-width="1.1"/>
-  <text x="38" y="80" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#0F141E">Control plane topology</text>
-  <text x="502" y="80" text-anchor="end" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#1D4ED8">GitOps → Inference</text>
+  <!-- Panel 1: Vibrant Delivery & Inference Topology -->
+  <rect x="22" y="60" width="496" height="112" rx="12" fill="#FFFFFF" stroke="#DCE5F2" stroke-width="1.15"/>
+  <text x="38" y="82" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1020">Control plane flow</text>
+  <text x="502" y="82" text-anchor="end" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" fill="#E11D48">GitOps → Cluster → eBPF</text>
 
-  <!-- Animated precision data rail -->
-  <line x1="86" y1="124" x2="454" y2="124" stroke="#DCE1EA" stroke-width="2"/>
-  <line x1="86" y1="124" x2="360" y2="124" stroke="#1D4ED8" stroke-width="2" class="flow-rail"/>
+  <!-- Animated Chromatic Flow Rail -->
+  <line x1="86" y1="126" x2="454" y2="126" stroke="#E5ECF6" stroke-width="3" stroke-linecap="round"/>
+  <line x1="86" y1="126" x2="454" y2="126" stroke="url(#rail-grad-light)" stroke-width="2.5" stroke-linecap="round" class="flow-rail"/>
+  <circle cx="90" cy="126" r="4" fill="#F43F5E" class="packet-a"/>
+  <circle cx="90" cy="126" r="4" fill="#0EA5E9" class="packet-b"/>
 
-  <!-- Node 1: GitOps -->
-  <rect x="38" y="100" width="96" height="48" rx="7" fill="#F7F8FA" stroke="#D5DCE6" stroke-width="1.1"/>
-  <rect x="49" y="118" width="6" height="12" rx="1.5" fill="#1D4ED8"/>
-  <text x="63" y="120" font-family="Outfit Variable, Outfit, ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#0F141E">GitOps</text>
-  <text x="63" y="135" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6B768C">Argo · Flux</text>
+  <!-- Node 1: GitOps (Coral) -->
+  <rect x="36" y="102" width="98" height="48" rx="9" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.2"/>
+  <rect x="47" y="119" width="6" height="14" rx="3" fill="#F43F5E"/>
+  <text x="61" y="122" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0B1020">GitOps</text>
+  <text x="61" y="137" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" fill="#9F1239">Argo · Flux</text>
 
-  <!-- Node 2: Build & Supply Chain -->
-  <rect x="154" y="100" width="102" height="48" rx="7" fill="#F7F8FA" stroke="#D5DCE6" stroke-width="1.1"/>
-  <rect x="165" y="118" width="6" height="12" rx="1.5" fill="#1D4ED8"/>
-  <text x="179" y="120" font-family="Outfit Variable, Outfit, ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#0F141E">Supply</text>
-  <text x="179" y="135" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6B768C">Nix · SLSA</text>
+  <!-- Node 2: Supply (Tangerine) -->
+  <rect x="152" y="102" width="104" height="48" rx="9" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.2"/>
+  <rect x="163" y="119" width="6" height="14" rx="3" fill="#F97316"/>
+  <text x="177" y="122" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0B1020">Supply</text>
+  <text x="177" y="137" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" fill="#9A3412">Nix · SLSA</text>
 
-  <!-- Node 3: K8s & AI Cluster (Primary Focus) -->
-  <rect x="276" y="98" width="114" height="52" rx="8" fill="#0F141E"/>
-  <rect x="288" y="113" width="7" height="7" rx="1.5" fill="#FFFFFF"/>
-  <rect x="288" y="125" width="7" height="7" rx="1.5" fill="#60A5FA"/>
-  <text x="303" y="120" font-family="Outfit Variable, Outfit, ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">K8s &amp; GPU</text>
-  <text x="303" y="135.5" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#CBD5E1">llm-d · DRA</text>
-
-  <!-- Node 4: Observe -->
-  <rect x="410" y="100" width="92" height="48" rx="7" fill="#F7F8FA" stroke="#D5DCE6" stroke-width="1.1"/>
-  <rect x="421" y="118" width="6" height="12" rx="1.5" fill="#B45309"/>
-  <text x="435" y="120" font-family="Outfit Variable, Outfit, ui-sans-serif, sans-serif" font-size="12" font-weight="700" fill="#0F141E">eBPF</text>
-  <text x="435" y="135" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, monospace" font-size="9.5" fill="#6B768C">OTel · SLO</text>
-
-  <!-- Panel 2: Command Deck (Left) -->
-  <rect x="22" y="184" width="304" height="186" rx="9" fill="#F2F4F8" stroke="#D5DCE6" stroke-width="1.1"/>
-  <text x="38" y="207" font-family="Outfit Variable, Outfit, ui-sans-serif, sans-serif" font-size="12" font-weight="600" fill="#0F141E">Command reference</text>
-  <text x="310" y="207" text-anchor="end" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#6B768C">bash</text>
-  <line x1="23" y1="219" x2="325" y2="219" stroke="#DCE1EA" stroke-width="1"/>
-
-  <g font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8">
-    <text x="38" y="244" fill="#1D4ED8" font-weight="700">$</text>
-    <text x="52" y="244" fill="#0F141E">kubectl get inferencepool -A</text>
-
-    <text x="38" y="271" fill="#1D4ED8" font-weight="700">$</text>
-    <text x="52" y="271" fill="#0F141E">cilium hubble observe --verdict</text>
-
-    <text x="38" y="298" fill="#1D4ED8" font-weight="700">$</text>
-    <text x="52" y="298" fill="#0F141E">tofu plan -var-file=prod.tfvars</text>
-
-    <text x="38" y="325" fill="#1D4ED8" font-weight="700">$</text>
-    <text x="52" y="325" fill="#0F141E">cosign verify --key cosign.pub</text>
-
-    <line x1="38" y1="342" x2="310" y2="342" stroke="#DCE1EA" stroke-width="1"/>
-    <text x="38" y="359" fill="#525D73" font-size="10" font-weight="500">20 tracks · 140+ cheatsheets · Ctrl+K</text>
+  <!-- Node 3: K8s & GPU (Vibrant Azure Gradient Focus) -->
+  <g class="node-float">
+    <rect x="274" y="99" width="116" height="54" rx="10" fill="url(#k8s-focus-light)"/>
+    <rect x="286" y="114" width="7" height="7" rx="2" fill="#FFFFFF"/>
+    <rect x="286" y="126" width="7" height="7" rx="2" fill="#BAE6FD"/>
+    <text x="301" y="122" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">K8s &amp; GPU</text>
+    <text x="301" y="137.5" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" fill="#E0F2FE">llm-d · DRA</text>
   </g>
 
-  <!-- Right Column: Domain Index Tiles -->
-  <rect x="340" y="184" width="178" height="54" rx="8" fill="#FFFFFF" stroke="#D5DCE6" stroke-width="1.1"/>
-  <rect x="352" y="198" width="26" height="26" rx="6" fill="#EFF4FF" stroke="#CFDDFF" stroke-width="1"/>
-  <path d="M360 207 L366 211 L360 215" stroke="#1D4ED8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="367" y1="215" x2="372" y2="215" stroke="#1D4ED8" stroke-width="1.9" stroke-linecap="round"/>
-  <text x="388" y="208" font-family="Outfit Variable, Outfit, ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#0F141E">Platform &amp; IDP</text>
-  <text x="388" y="224" font-family="Figtree Variable, Figtree, ui-sans-serif, sans-serif" font-size="10.2" fill="#525D73">kro, Kratix, Crossplane</text>
+  <!-- Node 4: eBPF (Emerald) -->
+  <rect x="408" y="102" width="94" height="48" rx="9" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+  <rect x="419" y="119" width="6" height="14" rx="3" fill="#10B981"/>
+  <text x="433" y="122" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0B1020">eBPF</text>
+  <text x="433" y="137" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="9.5" fill="#065F46">OTel · SLO</text>
 
-  <rect x="340" y="250" width="178" height="54" rx="8" fill="#FFFFFF" stroke="#D5DCE6" stroke-width="1.1"/>
-  <rect x="352" y="264" width="26" height="26" rx="6" fill="#EFF4FF" stroke="#CFDDFF" stroke-width="1"/>
-  <rect x="359" y="271" width="12" height="12" rx="2" stroke="#1D4ED8" stroke-width="1.7"/>
-  <line x1="365" y1="271" x2="365" y2="283" stroke="#1D4ED8" stroke-width="1.5"/>
-  <text x="388" y="274" font-family="Outfit Variable, Outfit, ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#0F141E">AI &amp; GPU Infra</text>
-  <text x="388" y="290" font-family="Figtree Variable, Figtree, ui-sans-serif, sans-serif" font-size="10.2" fill="#525D73">SGLang, Kueue, MCP</text>
+  <!-- Panel 2: Command Deck (Left) -->
+  <rect x="22" y="188" width="304" height="182" rx="12" fill="#0B1020" stroke="#1E293B" stroke-width="1.15"/>
+  <text x="38" y="210" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">Quick command deck</text>
+  <text x="310" y="210" text-anchor="end" font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#38BDF8">bash · yaml</text>
+  <line x1="23" y1="222" x2="325" y2="222" stroke="#1E293B" stroke-width="1"/>
 
-  <rect x="340" y="316" width="178" height="54" rx="8" fill="#FFFFFF" stroke="#D5DCE6" stroke-width="1.1"/>
-  <rect x="352" y="330" width="26" height="26" rx="6" fill="#FEF5E7" stroke="#F4D9B0" stroke-width="1"/>
-  <path d="M365 336 L371 339 V344 C371 347.5 368.5 349.8 365 351 C361.5 349.8 359 347.5 359 344 V339 L365 336 Z" stroke="#B45309" stroke-width="1.7" stroke-linejoin="round"/>
-  <text x="388" y="340" font-family="Outfit Variable, Outfit, ui-sans-serif, sans-serif" font-size="12.5" font-weight="700" fill="#0F141E">Zero-Trust SRE</text>
-  <text x="388" y="356" font-family="Figtree Variable, Figtree, ui-sans-serif, sans-serif" font-size="10.2" fill="#525D73">SPIFFE, OpenVEX, SLO</text>
+  <g font-family="JetBrains Mono Variable, JetBrains Mono, ui-monospace, SFMono-Regular, monospace" font-size="10.8">
+    <text x="38" y="246" fill="#FB7185" font-weight="700">$</text>
+    <text x="52" y="246" fill="#F1F5F9">kubectl get inferencepool -A</text>
+
+    <text x="38" y="272" fill="#38BDF8" font-weight="700">$</text>
+    <text x="52" y="272" fill="#F1F5F9">cilium hubble observe --verdict</text>
+
+    <text x="38" y="298" fill="#34D399" font-weight="700">$</text>
+    <text x="52" y="298" fill="#F1F5F9">yq '.spec.replicas = 5' app.yml</text>
+
+    <text x="38" y="324" fill="#FB923C" font-weight="700">$</text>
+    <text x="52" y="324" fill="#F1F5F9">cosign verify --key cosign.pub</text>
+
+    <line x1="38" y1="340" x2="310" y2="340" stroke="#1E293B" stroke-width="1"/>
+    <text x="38" y="357" fill="#94A3B8" font-size="10" font-weight="500">20 domains · 140+ guides · Press G</text>
+  </g>
+
+  <!-- Right Column: Vibrant Track Tiles -->
+  <rect x="340" y="188" width="178" height="53" rx="11" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.2"/>
+  <rect x="352" y="201" width="27" height="27" rx="7" fill="#E0F2FE"/>
+  <path d="M360.5 210.5 L366.5 214.5 L360.5 218.5" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="367.5" y1="218.5" x2="372.5" y2="218.5" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+  <text x="388" y="212" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1020">Platform &amp; IDP</text>
+  <text x="388" y="227" font-family="Figtree Variable, Figtree, ui-sans-serif, sans-serif" font-size="10.2" fill="#434D66">kro, Kratix, Crossplane</text>
+
+  <rect x="340" y="252" width="178" height="53" rx="11" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.2"/>
+  <rect x="352" y="265" width="27" height="27" rx="7" fill="#FFEDD5"/>
+  <rect x="359.5" y="272.5" width="12" height="12" rx="2.5" stroke="#EA580C" stroke-width="1.8"/>
+  <line x1="365.5" y1="272.5" x2="365.5" y2="284.5" stroke="#EA580C" stroke-width="1.6"/>
+  <text x="388" y="276" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1020">AI &amp; GPU Infra</text>
+  <text x="388" y="291" font-family="Figtree Variable, Figtree, ui-sans-serif, sans-serif" font-size="10.2" fill="#434D66">SGLang, Kueue, MCP</text>
+
+  <rect x="340" y="317" width="178" height="53" rx="11" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+  <rect x="352" y="330" width="27" height="27" rx="7" fill="#D1FAE5"/>
+  <path d="M365.5 336.5 L371.5 339.5 V344.5 C371.5 348 369 350.3 365.5 351.5 C362 350.3 359.5 348 359.5 344.5 V339.5 L365.5 336.5 Z" stroke="#059669" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="388" y="341" font-family="Outfit Variable, Outfit, ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0B1020">Zero-Trust SRE</text>
+  <text x="388" y="356" font-family="Figtree Variable, Figtree, ui-sans-serif, sans-serif" font-size="10.2" fill="#434D66">SPIFFE, OpenVEX, SLO</text>
 </svg>
