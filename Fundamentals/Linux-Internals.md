@@ -411,6 +411,855 @@ cat /proc/<pid>/cgroup      # which cgroup it lives in
 
 ---
 
+## **15. DevOps Engineer's Linux Investigation Roadmap (12 Core Areas)**
+
+| # | Investigation Area | Focus |
+| --- | --- | --- |
+| 01 | **Process management** | PID, PPID, threads, signals, process tree |
+| 02 | **Namespaces** | PID, network, mount, UTS, IPC, user *(see `Container-Internals.md` §10.1)* |
+| 03 | **Cgroups** | CPU, RAM, swap, I/O, process limits *(see `Container-Internals.md` §9–§10.2)* |
+| 04 | **Filesystem and mounts** | Disks, partitions, mount points, Docker storage |
+| 05 | **Networking** | Interfaces, routes, ports, sockets, DNS *(see `Networking-for-DevOps.md` §9)* |
+| 06 | **Docker internals** | Images, containers, layers, volumes, networks *(see `Docker-Architecture.md` §15)* |
+| 07 | **Systemd and services** | Service lifecycle, logs, dependencies |
+| 08 | **Logs and troubleshooting** | Journal, application logs, kernel logs |
+| 09 | **CPU and memory performance** | Load, RSS, cache, pressure, bottlenecks |
+| 10 | **Security and permissions** | Users, groups, capabilities, ownership |
+| 11 | **Storage and I/O** | Block devices, inode usage, disk latency |
+| 12 | **Kubernetes internals** | Pods, nodes, kubelet, container runtime *(see `Kubernetes-Internals.md` §11)* |
+
+**Six core foundations to master:**
+
+* **Linux fundamentals:** Processes, `/proc`, `/sys`, permissions, filesystem.
+* **Linux resource management:** Namespaces, cgroups v2, CPU, memory, and I/O.
+* **Docker internals:** Container lifecycle, storage drivers, networking, volumes.
+* **Linux networking:** TCP/IP, DNS, routing, sockets, firewall, and network namespaces.
+* **Production troubleshooting:** Logs, monitoring, resource bottlenecks, and root-cause analysis.
+* **Kubernetes internals:** Pods, kubelet, container runtime, CNI, CSI, and cgroups.
+
+---
+
+## **16. Process Management Investigation — One Step at a Time**
+
+**When to use:** Application not starting, high CPU, zombie processes, process crashes, or unexpected parent processes.
+
+```text
+Application / Service
+     │
+     ▼
+ps aux
+     │
+     ▼
+Find PID
+     │
+     ▼
+ps -p PID -f
+     │
+     ▼
+pstree -ap PID
+     │
+     ▼
+/proc/PID/
+     │
+     ▼
+status / cmdline / exe / fd
+     │
+     ▼
+Inspect process behavior
+```
+
+**Step 1. List all processes**
+
+```bash
+ps aux
+```
+
+**Step 2. Find a particular application**
+
+```bash
+ps aux | grep nginx
+```
+
+**Step 3. Inspect a specific process**
+
+```bash
+ps -p 3697 -f
+```
+
+**Step 4. Find parent and child processes**
+
+```bash
+pstree -ap 3697
+```
+
+**Step 5. See process details**
+
+```bash
+cat /proc/3697/status
+```
+
+**Step 6. See the actual command line**
+
+```bash
+cat /proc/3697/cmdline | tr '\0' ' '
+```
+
+**Step 7. See the executable path**
+
+```bash
+sudo readlink -f /proc/3697/exe
+```
+
+**Step 8. See open file descriptors**
+
+```bash
+sudo ls -l /proc/3697/fd/
+```
+
+**Step 9. See process resource limits**
+
+```bash
+cat /proc/3697/limits
+```
+
+**Step 10. See process threads**
+
+```bash
+ps -T -p 3697
+```
+
+**Important `/proc/PID/` paths:**
+
+| Path | Information |
+| --- | --- |
+| `/proc/PID/status` | Process status and memory |
+| `/proc/PID/cmdline` | Command arguments |
+| `/proc/PID/exe` | Executable file |
+| `/proc/PID/cwd` | Working directory |
+| `/proc/PID/fd/` | Open file descriptors |
+| `/proc/PID/maps` | Memory mappings |
+| `/proc/PID/limits` | Resource limits |
+| `/proc/PID/task/` | Threads |
+
+**Combined Process Management Commands:**
+
+```bash
+ps aux
+ps aux | grep nginx
+ps -p 3697 -f
+pstree -ap 3697
+cat /proc/3697/status
+cat /proc/3697/cmdline | tr '\0' ' '
+sudo readlink -f /proc/3697/exe
+sudo ls -l /proc/3697/fd/
+cat /proc/3697/limits
+ps -T -p 3697
+```
+
+---
+
+## **17. Filesystem, Mounts & Storage I/O Investigation**
+
+### 17.1 Filesystem and Mount Investigation
+
+**When to use:** Disk full, container filesystem issues, volume mounting problems, missing files, or permission problems.
+
+```text
+Server / Container
+     │
+     ▼
+lsblk
+     │
+     ▼
+Identify disk and partition
+     │
+     ▼
+df -h
+     │
+     ▼
+Find mounted filesystem
+     │
+     ▼
+findmnt
+     │
+     ▼
+Inspect mount
+  ├── /proc/mounts
+  └── /proc/PID/mountinfo
+        │
+        ▼
+Container mount investigation
+```
+
+**Step 1. List disks and partitions**
+
+```bash
+lsblk -f
+```
+
+**Step 2. Check filesystem usage**
+
+```bash
+df -h
+```
+
+**Step 3. Check inode usage**
+
+```bash
+df -i
+```
+
+**Step 4. Show mount points**
+
+```bash
+findmnt
+```
+
+**Step 5. Inspect filesystem mounts**
+
+```bash
+cat /proc/mounts
+```
+
+**Step 6. Inspect a specific process's mounts**
+
+```bash
+cat /proc/3219/mountinfo
+```
+
+**Step 7. Find large directories**
+
+```bash
+sudo du -xhd1 /var
+```
+
+**Step 8. Check Docker directory size**
+
+```bash
+sudo du -sh /var/lib/docker
+```
+
+**Step 9. Check largest log files**
+
+```bash
+sudo find /var/log -type f -size +100M -ls
+```
+
+**Critical Docker paths:**
+
+| Path | Purpose |
+| --- | --- |
+| `/var/lib/docker/` | Docker data directory on a conventional installation |
+| `/var/lib/docker/overlay2/` | Overlay filesystem layers |
+| `/var/lib/docker/containers/` | Container metadata and logs |
+| `/var/lib/docker/volumes/` | Docker-managed volumes |
+| `/etc/docker/daemon.json` | Docker daemon configuration |
+
+Check Docker's actual data root:
+
+```bash
+docker info --format '{{.DockerRootDir}}'
+```
+
+**Combined Filesystem & Mount Commands:**
+
+```bash
+lsblk -f
+df -h
+df -i
+findmnt
+cat /proc/mounts
+cat /proc/3219/mountinfo
+sudo du -xhd1 /var
+sudo du -sh /var/lib/docker
+sudo find /var/log -type f -size +100M -ls
+docker info --format '{{.DockerRootDir}}'
+```
+
+---
+
+### 17.2 Storage and Disk I/O Investigation
+
+**When to use:** Database slow, disk utilization high, storage latency, or slow write operations.
+
+```text
+Disk performance issue
+     │
+     ▼
+lsblk
+     │
+     ▼
+Identify block device
+     │
+     ▼
+iostat
+     │
+     ▼
+Check I/O utilization and latency
+     │
+     ▼
+iotop
+     │
+     ▼
+Identify processes doing I/O
+     │
+     ▼
+Inspect /proc/PID/io
+     │
+     ▼
+Find source of I/O
+```
+
+**Step 1. List block devices**
+
+```bash
+lsblk
+```
+
+**Step 2. Check disk statistics**
+
+```bash
+iostat -xz 1 5
+```
+
+**Step 3. Check per-process I/O**
+
+```bash
+sudo iotop
+```
+
+**Step 4. Read process I/O counters**
+
+```bash
+cat /proc/3219/io
+```
+
+**Step 5. Check filesystem capacity**
+
+```bash
+df -h
+```
+
+**Step 6. Check inode usage**
+
+```bash
+df -i
+```
+
+**Step 7. Check disk usage by directory**
+
+```bash
+sudo du -xhd1 /var
+```
+
+**Step 8. Check open files for a process**
+
+```bash
+sudo lsof -p 3219
+```
+
+> [!TIP]
+> * `df` tells you **filesystem capacity**.
+> * `du` tells you **directory usage**.
+> * `iostat` tells you **device-level performance**.
+> * `/proc/PID/io` provides **process I/O counters**.
+
+**Combined Storage & Disk I/O Commands:**
+
+```bash
+lsblk
+iostat -xz 1 5
+sudo iotop
+cat /proc/3219/io
+df -h
+df -i
+sudo du -xhd1 /var
+sudo lsof -p 3219
+```
+
+---
+
+## **18. Systemd, Logs, Kernel & Performance Investigation**
+
+### 18.1 Systemd and Service Investigation
+
+**When to use:** Docker daemon stopped, application service failing, service restarting repeatedly, or boot issues.
+
+```text
+Linux boot
+     │
+     ▼
+systemd PID 1
+     │
+     ▼
+Service unit
+     │
+     ▼
+Service process
+     │
+     ▼
+Service status
+     │
+     ▼
+Logs
+     │
+     ▼
+Troubleshoot failure
+```
+
+**Step 1. Check Docker service status**
+
+```bash
+sudo systemctl status docker
+```
+
+**Step 2. Start Docker**
+
+```bash
+sudo systemctl start docker
+```
+
+**Step 3. Restart Docker**
+
+```bash
+sudo systemctl restart docker
+```
+
+**Step 4. Enable Docker at boot**
+
+```bash
+sudo systemctl enable docker
+```
+
+**Step 5. List running services**
+
+```bash
+systemctl list-units --type=service
+```
+
+**Step 6. View service dependencies**
+
+```bash
+systemctl list-dependencies docker
+```
+
+**Step 7. View Docker logs**
+
+```bash
+sudo journalctl -u docker
+```
+
+**Step 8. View last 100 log lines**
+
+```bash
+sudo journalctl -u docker -n 100
+```
+
+**Step 9. Follow live logs**
+
+```bash
+sudo journalctl -u docker -f
+```
+
+**Step 10. View logs since boot**
+
+```bash
+sudo journalctl -b
+```
+
+**Combined Systemd Commands:**
+
+```bash
+sudo systemctl status docker
+sudo systemctl start docker
+sudo systemctl restart docker
+sudo systemctl enable docker
+systemctl list-units --type=service
+systemctl list-dependencies docker
+sudo journalctl -u docker
+sudo journalctl -u docker -n 100
+sudo journalctl -u docker -f
+sudo journalctl -b
+```
+
+---
+
+### 18.2 Logs and Kernel Investigation
+
+**When to use:** OOM kills, kernel errors, unexpected reboots, or application failures.
+
+**Step 1. View system logs with explanations**
+
+```bash
+sudo journalctl -xe
+```
+
+**Step 2. View kernel messages with timestamps**
+
+```bash
+sudo dmesg -T
+```
+
+**Step 3. Search for out-of-memory events**
+
+```bash
+sudo journalctl -k | grep -i oom
+```
+
+**Step 4. Search for killed processes**
+
+```bash
+sudo journalctl -k | grep -i 'killed process'
+```
+
+**Step 5. Check Docker container logs**
+
+```bash
+docker logs zomato-redis
+```
+
+**Step 6. Check Docker container log configuration**
+
+```bash
+docker inspect -f '{{json .HostConfig.LogConfig}}' zomato-redis
+```
+
+**Step 7. Check system boot history**
+
+```bash
+last reboot
+```
+
+> [!WARNING]
+> A container can be killed by the kernel **OOM killer** even when its application logs do not explain the reason. Always check kernel logs (`journalctl -k` / `dmesg -T`).
+
+**Combined Logs & Kernel Commands:**
+
+```bash
+sudo journalctl -xe
+sudo dmesg -T
+sudo journalctl -k | grep -i oom
+sudo journalctl -k | grep -i 'killed process'
+docker logs zomato-redis
+docker inspect -f '{{json .HostConfig.LogConfig}}' zomato-redis
+last reboot
+```
+
+---
+
+### 18.3 CPU and Memory Performance Investigation
+
+**When to use:** Server slow, CPU high, memory exhausted, or application latency.
+
+```text
+Performance issue
+     │
+     ▼
+top / htop
+     │
+     ▼
+Identify CPU or RAM bottleneck
+  ├── free -h   ──► Inspect memory
+  ├── vmstat    ──► Inspect system activity
+  └── pidstat   ──► Inspect process activity
+        │
+        ▼
+Identify bottleneck
+```
+
+**Step 1. Overall live performance**
+
+```bash
+top
+```
+
+**Step 2. Memory usage**
+
+```bash
+free -h
+```
+
+**Step 3. CPU and memory statistics**
+
+```bash
+vmstat 1 5
+```
+
+**Step 4. CPU architecture and core information**
+
+```bash
+lscpu
+```
+
+**Step 5. Detailed system memory counters**
+
+```bash
+cat /proc/meminfo
+```
+
+**Step 6. Load average**
+
+```bash
+uptime
+```
+
+**Step 7. Per-process CPU and memory activity**
+
+```bash
+pidstat 1 5
+```
+
+**Step 8. Top processes by memory**
+
+```bash
+ps aux --sort=-%mem | head
+```
+
+**Step 9. Top processes by CPU**
+
+```bash
+ps aux --sort=-%cpu | head
+```
+
+**Step 10. Detailed process memory summary**
+
+```bash
+cat /proc/3219/smaps_rollup
+```
+
+**Important `/proc/` performance paths:**
+
+| Path | Information |
+| --- | --- |
+| `/proc/meminfo` | System memory |
+| `/proc/loadavg` | Load average |
+| `/proc/stat` | CPU statistics |
+| `/proc/uptime` | System uptime |
+| `/proc/PID/smaps_rollup` | Process memory summary |
+| `/proc/pressure/` | System resource pressure |
+
+**Combined Performance Commands:**
+
+```bash
+top
+free -h
+vmstat 1 5
+lscpu
+cat /proc/meminfo
+uptime
+pidstat 1 5
+ps aux --sort=-%mem | head
+ps aux --sort=-%cpu | head
+cat /proc/3219/smaps_rollup
+```
+
+---
+
+## **19. Linux Users, Permissions & Security Investigation**
+
+**When to use:** Permission denied, Docker access problems, application unable to read files, or service running under the wrong user.
+
+```text
+Application process
+     │
+     ▼
+Identify UID and GID
+     │
+     ▼
+Check groups
+     │
+     ▼
+Check file ownership
+     │
+     ▼
+Check permissions
+     │
+     ▼
+Check ACL
+     │
+     ▼
+Check Linux capabilities
+     │
+     ▼
+Find permission issue
+```
+
+**Step 1. Check current user**
+
+```bash
+whoami
+```
+
+**Step 2. Check user ID and group ID**
+
+```bash
+id
+```
+
+**Step 3. List users**
+
+```bash
+cat /etc/passwd
+```
+
+**Step 4. List groups**
+
+```bash
+cat /etc/group
+```
+
+**Step 5. Check file permissions**
+
+```bash
+ls -l /path/to/file
+```
+
+**Step 6. Check permissions along the full directory path**
+
+```bash
+namei -l /path/to/file
+```
+
+**Step 7. Check ACL permissions**
+
+```bash
+getfacl /path/to/file
+```
+
+**Step 8. Check process UID/GID**
+
+```bash
+cat /proc/3219/status
+```
+
+**Step 9. Check process Linux capabilities**
+
+```bash
+grep Cap /proc/3219/status
+```
+
+**Step 10. Check current user's sudo permissions**
+
+```bash
+sudo -l
+```
+
+**Important files:**
+
+* `/etc/passwd` — user account information.
+* `/etc/shadow` — protected password hashes.
+* `/etc/group` — group definitions.
+* `/etc/sudoers` — sudo configuration.
+* `/proc/PID/status` — process UID, GID, and capability information.
+
+**Combined Users & Permissions Commands:**
+
+```bash
+whoami
+id
+cat /etc/passwd
+cat /etc/group
+ls -l /path/to/file
+namei -l /path/to/file
+getfacl /path/to/file
+cat /proc/3219/status
+grep Cap /proc/3219/status
+sudo -l
+```
+
+---
+
+## **20. Master Linux Directory Map & Production Troubleshooting Matrix**
+
+### 20.1 Most Important Linux Directories to Memorize
+
+| Directory | What You Investigate |
+| --- | --- |
+| `/proc/` | Running processes and kernel information |
+| `/sys/` | Kernel devices, drivers, and resource controls |
+| `/sys/fs/cgroup/` | CPU, memory, I/O, and process limits |
+| `/sys/class/net/` | Network interfaces |
+| `/dev/` | Device files |
+| `/etc/` | System configuration |
+| `/var/log/` | Application and system logs |
+| `/var/lib/docker/` | Docker persistent internal data |
+| `/run/` | Runtime state, sockets, and PID files |
+| `/tmp/` | Temporary files |
+| `/home/` | User directories |
+| `/boot/` | Kernel and bootloader files |
+| `/mnt/` | Temporary mount points |
+| `/opt/` | Optional application installations |
+
+---
+
+### 20.2 Production Troubleshooting — Which Path to Follow?
+
+| Problem | Start Here | Then Investigate |
+| --- | --- | --- |
+| Container memory high | `docker stats` | cgroups → `memory.stat` |
+| Container CPU high | `docker stats` | cgroups → `cpu.stat` |
+| Container won't start | `docker ps -a` | `docker logs` → `inspect` |
+| Application not responding | `ss -tulpn` | PID → logs → network |
+| Port already occupied | `ss -lntp` | PID → process details |
+| Disk full | `df -h` | `du` → `find` |
+| Too many processes | `ps aux` | `pids.current` → `pids.max` |
+| Container networking failure | `docker network inspect` | namespaces → routes |
+| Container killed unexpectedly | `docker inspect` | `memory.events` → kernel logs |
+| Docker daemon stopped | `systemctl status docker` | `journalctl` |
+| Database slow | `top` | `iostat` → process I/O |
+| Permission denied | `ls -l` | UID/GID → ACL → capabilities |
+
+---
+
+### 20.3 Final Combined Quick-Reference Commands
+
+```bash
+# Process inspection
+ps aux
+ps -ef
+pstree -ap PID
+cat /proc/PID/status
+ls -l /proc/PID/fd/
+
+# Docker inspection
+docker ps -a
+docker inspect CONTAINER
+docker stats
+docker logs CONTAINER
+docker system df -v
+
+# Cgroup resource inspection
+cat /proc/PID/cgroup
+cat memory.current
+cat memory.max
+cat memory.stat
+cat cpu.stat
+cat io.stat
+
+# Networking inspection
+ip addr
+ip route
+ss -tulpn
+nsenter -t PID -n ip addr
+curl -v URL
+
+# Storage & mounts inspection
+lsblk -f
+df -h
+df -i
+du -sh PATH
+findmnt
+
+# Systemd, kernel logs & performance
+systemctl status SERVICE
+journalctl -u SERVICE -n 100
+dmesg -T
+free -h
+vmstat 1 5
+```
+
+---
+
 ## **Learning Resources**
 
 * 🔗 [Linux Performance — Brendan Gregg](https://www.brendangregg.com/linuxperf.html)

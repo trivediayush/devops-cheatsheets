@@ -1,0 +1,1398 @@
+add all this in there respective section by formating it properly = 1. Understand the complete architecture
+Docker container memory architecture
+Docker container
+
+zomato-redis / nginx-server
+
+Docker inspect
+
+Container host PID
+
+Redis: 3219
+
+Nginx: 3697
+
+Linux process information
+
+/proc/PID/
+
+cgroup, status, mountinfo, ns
+
+Read cgroup
+
+/proc/PID/cgroup
+
+0::/system.slice/docker-CONTAINER_ID.scope
+
+Resolve cgroup path
+
+/sys/fs/cgroup/system.slice/docker-CONTAINER_ID.scope/
+
+Read memory information
+
+Container memory files
+
+memory.current
+
+memory.max
+
+memory.stat
+
+memory.peak
+
+This is the complete process-to-memory path you followed.
+
+2. Path A: Redis — process-based approach
+Let's reconstruct exactly what you did.
+
+Your existing Redis container
+Step 1. Find the container's host PID
+
+
+bash
+docker inspect -f '{{.State.Pid}}' zomato-redis
+Your output:
+
+
+text
+3219
+Meaning: Redis's main process runs as PID 3219 on the Ubuntu host.
+
+Step 2. Verify the process
+
+
+bash
+ps -p 3219 -f
+Output:
+
+
+text
+UID    PID   PPID   CMD
+999    3219  3196   redis-server *:6379
+Step 3. Inspect namespaces
+
+
+bash
+sudo lsns -p 3219
+This displays the Linux namespaces associated with Redis.
+
+Important: namespaces isolate resources such as networking, processes, mounts and hostnames. They are not the mechanism that reports container memory usage.
+
+Step 4. Enter the process directory
+
+
+bash
+cd /proc/3219
+Step 5. Read its cgroup membership
+
+
+bash
+cat /proc/3219/cgroup
+Your output:
+
+
+text
+0::/system.slice/docker-4a7163a28815363cc5c5aea1c4fc1bb7e9fa21faf4f79a56ea7a0a70bdd712f1.scope
+This is the important discovery.
+
+It tells you that Redis belongs to this cgroup:
+
+
+text
+/system.slice/docker-4a7163a28815363cc5c5aea1c4fc1bb7e9fa21faf4f79a56ea7a0a70bdd712f1.scope
+Step 6. Go to the cgroup filesystem
+
+
+bash
+cd /sys/fs/cgroup
+Step 7. Enter system.slice
+
+
+bash
+cd system.slice
+Step 8. Enter Redis's Docker cgroup
+
+
+bash
+cd docker-4a7163a28815363cc5c5aea1c4fc1bb7e9fa21faf4f79a56ea7a0a70bdd712f1.scope
+Step 9. Read memory information
+
+
+bash
+cat memory.current
+Your result:
+
+
+text
+9183232
+Approximately 8.76 MiB.
+
+
+bash
+cat memory.max
+Your result:
+
+
+text
+max
+This means Redis has no explicit memory limit configured through this cgroup.
+
+
+bash
+cat memory.stat
+This provides a breakdown of memory usage.
+
+
+bash
+cat memory.peak
+This provides peak memory usage, where supported.
+
+3. Path B: Nginx — process-based approach
+You repeated the same investigation for Nginx.
+
+The important thing is that Nginx has a different PID and a different cgroup.
+
+Your Nginx container
+Step 1. Find the PID
+
+
+bash
+docker inspect -f '{{.State.Pid}}' nginx-server
+Your output:
+
+
+text
+3697
+Step 2. Verify the process
+
+
+bash
+ps -p 3697 -f
+Step 3. Inspect namespaces
+
+
+bash
+sudo lsns -p 3697
+Step 4. Enter its proc directory
+
+
+bash
+cd /proc/3697
+Step 5. Read cgroup membership
+
+
+bash
+cat cgroup
+Your output:
+
+
+text
+0::/system.slice/docker-596ecd8a21731834938b28660e78af6b36290dd57bf8a38220175f1f41813f62.scope
+Notice that this is a different container ID.
+
+Step 6. Go to cgroup filesystem
+
+
+bash
+cd /sys/fs/cgroup
+Step 7. Enter system.slice
+
+
+bash
+cd system.slice
+Step 8. Enter Nginx's cgroup
+
+
+bash
+cd docker-596ecd8a21731834938b28660e78af6b36290dd57bf8a38220175f1f41813f62.scope
+Step 9. Check memory limit
+
+
+bash
+cat memory.max
+Your output:
+
+
+text
+536870912
+Convert to MiB:
+
+536870912
+1024
+×
+1024
+=
+512
+ MiB
+1024×1024
+536870912
+​
+ =512 MiB
+512 MiB limit
+This matches the --memory=512m limit if that was the limit used when creating the container.
+
+4. Path C: Direct Docker approach (without manually finding PID)
+This is the alternative you should learn next.
+
+You don't need to manually navigate /proc first.
+
+Direct Docker path
+
+Docker container name
+docker inspect
+
+Container ID
+/sys/fs/cgroup/system.slice/docker-ID.scope/
+
+memory.current, memory.max, memory.stat
+
+For example, for Redis:
+
+
+bash
+docker inspect -f '{{.Id}}' zomato-redis
+Then:
+
+
+bash
+cd /sys/fs/cgroup/system.slice/
+Use the full container ID to enter its cgroup directory:
+
+
+bash
+cd docker-4a7163a28815363cc5c5aea1c4fc1bb7e9fa21faf4f79a56ea7a0a70bdd712f1.scope
+Then:
+
+
+bash
+cat memory.current
+cat memory.max
+cat memory.stat
+Note: This direct path assumes the systemd cgroup layout you observed. Other Linux hosts can use a different cgroup layout.
+
+5. Understand every important memory file
+File
+
+Meaning
+
+memory.current
+
+Current cgroup memory usage in bytes
+
+memory.max
+
+Maximum permitted memory
+
+memory.peak
+
+Peak memory usage
+
+memory.stat
+
+Detailed memory breakdown
+
+memory.events
+
+Memory limit and OOM events
+
+memory.swap.current
+
+Current swap usage
+
+memory.swap.max
+
+Maximum swap allowance
+
+memory.pressure
+
+Memory pressure information
+
+One important distinction:
+
+ps aux shows process-level RSS and VSZ.
+
+memory.current shows cgroup memory usage.
+
+docker stats displays Docker's container-level resource statistics.
+
+These numbers are not necessarily identical.
+
+6. What happens when you use Docker --memory?
+For example:
+
+
+bash
+docker run -d \
+  --name nginx-test \
+  --memory=512m \
+  nginx:latest
+Docker configures the container's cgroup memory limit.
+
+The kernel exposes that configuration through:
+
+
+bash
+cat memory.max
+Expected output:
+
+
+text
+536870912
+Without an explicit memory limit, you may see:
+
+
+text
+max
+That does not mean the container can consume unlimited physical RAM. Host memory availability and other system constraints still apply.
+
+7. Final master flowchart: Redis vs Nginx vs any container
+This is the main reference to save.
+
+
+mermaid
+
+flowchart TD
+    A["Docker container name"] --> B["docker inspect"]
+    B --> C["Container ID"]
+    B --> D["Host PID"]
+    
+    D --> E["ps -p PID -f"]
+    E --> F["sudo lsns -p PID"]
+    F --> G["/proc/PID/"]
+    G --> H["cat cgroup"]
+    
+    H --> I["Read cgroup membership path"]
+    C --> J["Identify Docker ID scope"]
+    I --> K["Resolve cgroup directory"]
+    J --> K
+    
+    K --> L["/sys/fs/cgroup/"]
+    L --> M["system.slice/"]
+    M --> N["docker-CONTAINER_ID.scope/"]
+    
+    N --> O["memory.current"]
+    N --> P["memory.max"]
+    N --> Q["memory.stat"]
+    N --> R["memory.peak"]
+    N --> S["memory.events"]
+    
+    style A fill:#2563eb,color:#fff
+    style N fill:#15803d,color:#fff
+    style O fill:#15803d,color:#fff
+    style P fill:#15803d,color:#fff
+8. Quick reference commands for any future container
+Replace CONTAINER_NAME with Redis, Nginx or any other container name.
+
+
+bash
+# 1. Find container ID
+docker inspect -f '{{.Id}}' CONTAINER_NAME
+
+# 2. Find host PID
+docker inspect -f '{{.State.Pid}}' CONTAINER_NAME
+
+# 3. Verify process
+ps -p PID -f
+
+# 4. Check namespaces
+sudo lsns -p PID
+
+# 5. Read cgroup membership
+cat /proc/PID/cgroup
+
+# 6. Check Docker cgroup directories
+sudo ls /sys/fs/cgroup/system.slice/
+
+# 7. Enter the matching docker-ID.scope directory
+
+# 8. Read memory details
+cat memory.current
+cat memory.max
+cat memory.stat
+cat memory.peak
+cat memory.events
+For future-proofing, use the cgroup path reported by /proc/PID/cgroup and account for the host's cgroup mount and layout rather than assuming every Docker installation uses system.slice.
+
+9. Test your understanding
+Before moving forward, remember these three things:
+
+/proc/PID tells you about a process.
+
+/proc/PID/cgroup tells you which cgroup the process belongs to.
+
+/sys/fs/cgroup contains the actual cgroup resource-control and accounting files.
+
+One important correction from your investigation: lsns is useful for understanding isolation, but it does not tell you the container's memory size. For that, follow the cgroup path.
+
+Next, we can do the same investigation one command at a time using your existing Redis container, and then combine the commands into a single reusable script.
+
+
+and this DevOps engineer's Linux investigation roadmap
+12 important investigation areas
+01
+Process management
+
+PID, PPID, threads, signals, process tree
+
+02
+Namespaces
+
+PID, network, mount, UTS, IPC, user
+
+03
+Cgroups
+
+CPU, RAM, swap, I/O, process limits
+
+04
+Filesystem and mounts
+
+Disks, partitions, mount points, Docker storage
+
+05
+Networking
+
+Interfaces, routes, ports, sockets, DNS
+
+06
+Docker internals
+
+Images, containers, layers, volumes, networks
+
+07
+Systemd and services
+
+Service lifecycle, logs, dependencies
+
+08
+Logs and troubleshooting
+
+Journal, application logs, kernel logs
+
+09
+CPU and memory performance
+
+Load, RSS, cache, pressure, bottlenecks
+
+10
+Security and permissions
+
+Users, groups, capabilities, ownership
+
+11
+Storage and I/O
+
+Block devices, inode usage, disk latency
+
+12
+Kubernetes internals
+
+Pods, nodes, kubelet, container runtime
+
+Let's go through them with actual command flows.
+
+1. Process management — Linux process to application
+When to use: Application not starting, high CPU, zombie processes, process crashes, unexpected parent processes.
+
+
+mermaid
+
+flowchart TD
+ A["Application / Service"] --> B["ps aux"]
+ B --> C["Find PID"]
+ C --> D["ps -p PID -f"]
+ D --> E["pstree -ap PID"]
+ E --> F["/proc/PID/"]
+ F --> G["status / cmdline / exe / fd"]
+ G --> H["Inspect process behavior"]
+Run these one by one:
+
+
+bash
+# 1. List processes
+ps aux
+
+# 2. Find a particular application
+ps aux | grep nginx
+
+# 3. Inspect process
+ps -p 3697 -f
+
+# 4. Find parent and child processes
+pstree -ap 3697
+
+# 5. See process details
+cat /proc/3697/status
+
+# 6. See actual command
+cat /proc/3697/cmdline | tr '\0' ' '
+
+# 7. See executable
+sudo readlink -f /proc/3697/exe
+
+# 8. See open file descriptors
+sudo ls -l /proc/3697/fd/
+
+# 9. See process resource limits
+cat /proc/3697/limits
+
+# 10. See process threads
+ps -T -p 3697
+Important /proc paths:
+
+Path
+
+Information
+
+/proc/PID/status
+
+Process status and memory
+
+/proc/PID/cmdline
+
+Command arguments
+
+/proc/PID/exe
+
+Executable file
+
+/proc/PID/cwd
+
+Working directory
+
+/proc/PID/fd/
+
+Open file descriptors
+
+/proc/PID/maps
+
+Memory mappings
+
+/proc/PID/limits
+
+Resource limits
+
+/proc/PID/task/
+
+Threads
+
+2. Namespace investigation
+When to use: Container isolation, networking issues, different hostnames, process visibility problems.
+
+
+mermaid
+
+flowchart TD
+ A["Container PID"] --> B["sudo lsns -p PID"]
+ B --> C["Identify namespace types"]
+ C --> D["/proc/PID/ns/"]
+ D --> E["Compare with host namespaces"]
+ E --> F["nsenter -t PID -n"]
+ F --> G["Inspect container network"]
+Commands:
+
+
+bash
+# 1. List namespaces
+sudo lsns
+
+# 2. Find namespaces for a process
+sudo lsns -p 3219
+
+# 3. Inspect namespace links
+sudo ls -l /proc/3219/ns/
+
+# 4. Compare host and container network namespaces
+readlink /proc/1/ns/net
+readlink /proc/3219/ns/net
+
+# 5. Run a network command inside container's network namespace
+sudo nsenter -t 3219 -n ip addr
+
+# 6. Inspect routes in that namespace
+sudo nsenter -t 3219 -n ip route
+Remember:
+
+lsns = list namespaces.
+
+/proc/PID/ns/ = namespace references.
+
+nsenter = execute a command inside a selected namespace.
+
+3. Cgroups — CPU, RAM and I/O
+You already explored memory accounting. Now expand that knowledge to CPU, disk I/O and process limits.
+
+
+mermaid
+
+flowchart TD
+ A["Container PID"] --> B["/proc/PID/cgroup"]
+ B --> C["Resolve cgroup directory"]
+ C --> D["/sys/fs/cgroup/"]
+ D --> E["CPU"]
+ D --> F["Memory"]
+ D --> G["I/O"]
+ D --> H["Processes"]
+ E --> I["cpu.max / cpu.stat"]
+ F --> J["memory.current / memory.max"]
+ G --> K["io.stat / io.max"]
+ H --> L["pids.current / pids.max"]
+Commands:
+
+
+bash
+# CPU configuration
+cat cpu.max
+cat cpu.stat
+cat cpu.weight
+
+# Memory
+cat memory.current
+cat memory.max
+cat memory.stat
+cat memory.events
+
+# Disk I/O
+cat io.stat
+cat io.max
+
+# Process count
+cat pids.current
+cat pids.max
+
+# Swap
+cat memory.swap.current
+cat memory.swap.max
+
+# Pressure
+cat cpu.pressure
+cat memory.pressure
+cat io.pressure
+Important difference:
+
+cpu.max controls CPU bandwidth.
+
+memory.max controls memory usage.
+
+io.max controls block-device I/O limits.
+
+pids.max controls the maximum number of processes and threads in the cgroup.
+
+4. Filesystem and mount investigation
+When to use: Disk full, container filesystem issues, volume mounting problems, missing files, permission problems.
+
+
+mermaid
+
+flowchart TD
+ A["Server / Container"] --> B["lsblk"]
+ B --> C["Identify disk and partition"]
+ C --> D["df -h"]
+ D --> E["Find mounted filesystem"]
+ E --> F["findmnt"]
+ F --> G["Inspect mount"]
+ G --> H["/proc/mounts"]
+ G --> I["/proc/PID/mountinfo"]
+ I --> J["Container mount investigation"]
+Commands:
+
+
+bash
+# 1. List disks and partitions
+lsblk -f
+
+# 2. Check filesystem usage
+df -h
+
+# 3. Check inode usage
+df -i
+
+# 4. Show mount points
+findmnt
+
+# 5. Inspect filesystem mounts
+cat /proc/mounts
+
+# 6. Inspect a specific process's mounts
+cat /proc/3219/mountinfo
+
+# 7. Find large directories
+sudo du -xhd1 /var
+
+# 8. Check directory sizes
+sudo du -sh /var/lib/docker
+
+# 9. Check largest files
+sudo find /var/log -type f -size +100M -ls
+Critical Docker paths:
+
+Path
+
+Purpose
+
+/var/lib/docker/
+
+Docker data directory on a conventional installation
+
+/var/lib/docker/overlay2/
+
+Overlay filesystem layers
+
+/var/lib/docker/containers/
+
+Container metadata and logs
+
+/var/lib/docker/volumes/
+
+Docker-managed volumes
+
+/etc/docker/daemon.json
+
+Docker daemon configuration
+
+Note: Docker's actual data root can be different. Check it with:
+
+
+bash
+docker info --format '{{.DockerRootDir}}'
+5. Networking investigation
+When to use: Application inaccessible, port not listening, connection refused, DNS failure, container communication issues.
+
+
+mermaid
+
+flowchart TD
+ A["Client request"] --> B["DNS resolution"]
+ B --> C["IP address"]
+ C --> D["Routing table"]
+ D --> E["Network interface"]
+ E --> F["Firewall"]
+ F --> G["Listening port"]
+ G --> H["Application process"]
+ H --> I["Response"]
+Commands:
+
+
+bash
+# 1. Network interfaces
+ip addr
+
+# 2. Routing table
+ip route
+
+# 3. Listening ports
+sudo ss -tulpn
+
+# 4. Check a particular port
+sudo ss -lntp | grep ':6379'
+
+# 5. DNS resolution
+getent hosts google.com
+
+# 6. DNS troubleshooting
+resolvectl status
+
+# 7. Check connectivity
+ping -c 4 8.8.8.8
+
+# 8. Test application port
+nc -vz localhost 6379
+
+# 9. HTTP request
+curl -v http://localhost:8080
+
+# 10. Connection statistics
+ss -s
+For Docker:
+
+
+bash
+# List Docker networks
+docker network ls
+
+# Inspect network
+docker network inspect bridge
+
+# Inspect container network configuration
+docker inspect -f '{{json .NetworkSettings.Networks}}' zomato-redis
+
+# Check port mappings
+docker port zomato-redis
+6. Docker internals
+When to use: Container not starting, image issues, volume problems, storage growth, container networking.
+
+
+mermaid
+
+flowchart TD
+ A["Docker CLI"] --> B["Docker daemon"]
+ B --> C["containerd"]
+ C --> D["container runtime"]
+ D --> E["Linux process"]
+ E --> F["Namespaces"]
+ E --> G["Cgroups"]
+ E --> H["Overlay filesystem"]
+ H --> I["Image layers"]
+ H --> J["Writable container layer"]
+ J --> K["Volumes / bind mounts"]
+Commands:
+
+
+bash
+# List running containers
+docker ps
+
+# List all containers
+docker ps -a
+
+# Inspect container
+docker inspect zomato-redis
+
+# Inspect image
+docker image inspect redis:7-alpine
+
+# List images
+docker images
+
+# Container logs
+docker logs zomato-redis
+
+# Follow live logs
+docker logs -f zomato-redis
+
+# Container resource usage
+docker stats
+
+# Inspect volumes
+docker volume ls
+
+# Inspect a particular volume
+docker volume inspect VOLUME_NAME
+
+# Inspect container mounts
+docker inspect -f '{{json .Mounts}}' zomato-redis
+
+# Docker storage information
+docker system df -v
+
+# Docker daemon information
+docker info
+7. Systemd and service investigation
+When to use: Docker daemon stopped, application service failing, service restarting repeatedly, boot issues.
+
+
+mermaid
+
+flowchart TD
+ A["Linux boot"] --> B["systemd PID 1"]
+ B --> C["Service unit"]
+ C --> D["Service process"]
+ D --> E["Service status"]
+ E --> F["Logs"]
+ F --> G["Troubleshoot failure"]
+Commands:
+
+
+bash
+# Check Docker service
+sudo systemctl status docker
+
+# Start Docker
+sudo systemctl start docker
+
+# Restart Docker
+sudo systemctl restart docker
+
+# Enable Docker at boot
+sudo systemctl enable docker
+
+# List running services
+systemctl list-units --type=service
+
+# View service dependencies
+systemctl list-dependencies docker
+
+# View Docker logs
+sudo journalctl -u docker
+
+# Last 100 log lines
+sudo journalctl -u docker -n 100
+
+# Follow live logs
+sudo journalctl -u docker -f
+
+# Logs since boot
+sudo journalctl -b
+8. Logs and kernel investigation
+When to use: OOM kills, kernel errors, unexpected reboots, application failures.
+
+
+bash
+# System logs
+sudo journalctl -xe
+
+# Kernel messages
+sudo dmesg -T
+
+# Search for out-of-memory events
+sudo journalctl -k | grep -i oom
+
+# Search for killed processes
+sudo journalctl -k | grep -i 'killed process'
+
+# Check Docker container logs
+docker logs zomato-redis
+
+# Check Docker container log configuration
+docker inspect -f '{{json .HostConfig.LogConfig}}' zomato-redis
+
+# Check system boot history
+last reboot
+One particularly important thing to understand is that a container can be killed by the kernel OOM killer even when its application logs do not explain the reason.
+
+9. CPU and memory performance investigation
+When to use: Server slow, CPU high, memory exhausted, application latency.
+
+
+mermaid
+
+flowchart TD
+ A["Performance issue"] --> B["top / htop"]
+ B --> C["Identify CPU or RAM bottleneck"]
+ C --> D["free -h"]
+ C --> E["vmstat"]
+ C --> F["pidstat"]
+ D --> G["Inspect memory"]
+ E --> H["Inspect system activity"]
+ F --> I["Inspect process activity"]
+ G --> J["Identify bottleneck"]
+ H --> J
+ I --> J
+Commands:
+
+
+bash
+# 1. Overall performance
+top
+
+# 2. Memory usage
+free -h
+
+# 3. CPU and memory statistics
+vmstat 1 5
+
+# 4. CPU information
+lscpu
+
+# 5. Memory information
+cat /proc/meminfo
+
+# 6. Load average
+uptime
+
+# 7. Process CPU and memory usage
+pidstat 1 5
+
+# 8. Per-process memory
+ps aux --sort=-%mem | head
+
+# 9. Per-process CPU
+ps aux --sort=-%cpu | head
+
+# 10. Detailed process memory
+cat /proc/3219/smaps_rollup
+Important paths:
+
+Path
+
+Information
+
+/proc/meminfo
+
+System memory
+
+/proc/loadavg
+
+Load average
+
+/proc/stat
+
+CPU statistics
+
+/proc/uptime
+
+System uptime
+
+/proc/PID/smaps_rollup
+
+Process memory summary
+
+/proc/pressure/
+
+System resource pressure
+
+10. Linux users, permissions and security
+When to use: Permission denied, Docker access problems, application unable to read files, service running under the wrong user.
+
+
+mermaid
+
+flowchart TD
+ A["Application process"] --> B["Identify UID and GID"]
+ B --> C["Check groups"]
+ C --> D["Check file ownership"]
+ D --> E["Check permissions"]
+ E --> F["Check ACL"]
+ F --> G["Check Linux capabilities"]
+ G --> H["Find permission issue"]
+Commands:
+
+
+bash
+# Current user
+whoami
+
+# User ID and group ID
+id
+
+# List users
+cat /etc/passwd
+
+# List groups
+cat /etc/group
+
+# Check file permissions
+ls -l /path/to/file
+
+# Check directory permissions
+namei -l /path/to/file
+
+# Check ACL permissions
+getfacl /path/to/file
+
+# Check process UID/GID
+cat /proc/3219/status
+
+# Check process capabilities
+grep Cap /proc/3219/status
+
+# Check current user's sudo permissions
+sudo -l
+Important files:
+
+/etc/passwd — user account information.
+
+/etc/shadow — protected password hashes.
+
+/etc/group — group definitions.
+
+/etc/sudoers — sudo configuration.
+
+/proc/PID/status — process UID, GID and capability information.
+
+11. Storage and disk I/O investigation
+When to use: Database slow, disk utilization high, storage latency, write operations slow.
+
+
+mermaid
+
+flowchart TD
+ A["Disk performance issue"] --> B["lsblk"]
+ B --> C["Identify block device"]
+ C --> D["iostat"]
+ D --> E["Check I/O utilization and latency"]
+ E --> F["iotop"]
+ F --> G["Identify processes doing I/O"]
+ G --> H["Inspect /proc/PID/io"]
+ H --> I["Find source of I/O"]
+Commands:
+
+
+bash
+# Block devices
+lsblk
+
+# Disk statistics
+iostat -xz 1 5
+
+# Per-process I/O
+sudo iotop
+
+# Process I/O counters
+cat /proc/3219/io
+
+# Filesystem capacity
+df -h
+
+# Inode usage
+df -i
+
+# Disk usage by directory
+sudo du -xhd1 /var
+
+# Open files
+sudo lsof -p 3219
+Remember:
+
+df tells you filesystem capacity.
+
+du tells you directory usage.
+
+iostat tells you device-level performance.
+
+/proc/PID/io provides process I/O counters.
+
+12. Kubernetes investigation
+Once you are comfortable with Docker, Kubernetes becomes much easier because it builds on many of the same Linux concepts.
+
+When to use: Pod crash, CrashLoopBackOff, scheduling problems, service connectivity, resource limits.
+
+
+mermaid
+
+flowchart TD
+ A["Kubernetes cluster"] --> B["Node"]
+ B --> C["kubelet"]
+ C --> D["Container runtime"]
+ D --> E["Pod"]
+ E --> F["Container"]
+ F --> G["Linux PID"]
+ G --> H["Namespaces"]
+ G --> I["Cgroups"]
+ I --> J["CPU / RAM limits"]
+ E --> K["Pod logs and events"]
+Commands:
+
+
+bash
+# Cluster information
+kubectl cluster-info
+
+# List nodes
+kubectl get nodes -o wide
+
+# List pods
+kubectl get pods -A -o wide
+
+# Inspect pod
+kubectl describe pod POD_NAME -n NAMESPACE
+
+# Pod logs
+kubectl logs POD_NAME -n NAMESPACE
+
+# Follow logs
+kubectl logs -f POD_NAME -n NAMESPACE
+
+# Previous crashed container logs
+kubectl logs POD_NAME -n NAMESPACE --previous
+
+# Check resource usage
+kubectl top nodes
+kubectl top pods -A
+
+# Inspect services
+kubectl get services -A
+
+# Inspect events
+kubectl get events -A --sort-by=.metadata.creationTimestamp
+
+# Check resource configuration
+kubectl get pod POD_NAME -n NAMESPACE -o yaml
+13. The most important Linux directories to memorize
+This is your master directory map. These paths come up repeatedly in DevOps, Docker, Kubernetes and production troubleshooting.
+
+Directory
+
+What you investigate
+
+/proc/
+
+Running processes and kernel information
+
+/sys/
+
+Kernel devices, drivers and resource controls
+
+/sys/fs/cgroup/
+
+CPU, memory, I/O and process limits
+
+/sys/class/net/
+
+Network interfaces
+
+/dev/
+
+Device files
+
+/etc/
+
+System configuration
+
+/var/log/
+
+Application and system logs
+
+/var/lib/docker/
+
+Docker persistent internal data
+
+/run/
+
+Runtime state, sockets and PID files
+
+/tmp/
+
+Temporary files
+
+/home/
+
+User directories
+
+/boot/
+
+Kernel and bootloader files
+
+/mnt/
+
+Temporary mount points
+
+/opt/
+
+Optional application installations
+
+14. Production troubleshooting: which path should you follow?
+This is arguably the most useful table in the entire handbook.
+
+Problem
+
+Start here
+
+Then investigate
+
+Container memory high
+
+docker stats
+
+cgroups → memory.stat
+
+Container CPU high
+
+docker stats
+
+cgroups → cpu.stat
+
+Container won't start
+
+docker ps -a
+
+docker logs → inspect
+
+Application not responding
+
+ss -tulpn
+
+PID → logs → network
+
+Port already occupied
+
+ss -lntp
+
+PID → process details
+
+Disk full
+
+df -h
+
+du → find
+
+Too many processes
+
+ps aux
+
+pids.current → pids.max
+
+Container networking failure
+
+docker network inspect
+
+namespaces → routes
+
+Container killed unexpectedly
+
+docker inspect
+
+memory.events → kernel logs
+
+Docker daemon stopped
+
+systemctl status docker
+
+journalctl
+
+Database slow
+
+top
+
+iostat → process I/O
+
+Permission denied
+
+ls -l
+
+UID/GID → ACL → capabilities
+
+
+ps aux
+ps -ef
+pstree -ap PID
+cat /proc/PID/status
+ls -l /proc/PID/fd/docker ps -a
+docker inspect CONTAINER
+ docker stats
+docker logs CONTAINER
+docker system df -vcat /proc/PID/cgroup
+cat memory.current
+cat memory.max
+cat memory.stat
+cat cpu.stat
+cat io.statip addr
+ip route
+ss -tulpn
+nsenter -t PID -n ip addr
+curl -v URLlsblk -f
+df -h
+df -i
+du -sh PATH
+findmntsystemctl status SERVICE
+journalctl -u SERVICE -n 100
+dmesg -T
+free -h
+vmstat 1 5
+Linux fundamentals
+
+Processes, /proc, /sys, permissions, filesystem.
+
+Linux resource management
+
+Namespaces, cgroups v2, CPU, memory and I/O.
+
+Docker internals
+
+Container lifecycle, storage drivers, networking, volumes.
+
+Linux networking
+
+TCP/IP, DNS, routing, sockets, firewall and network namespaces.
+
+Production troubleshooting
+
+Logs, monitoring, resource bottlenecks and root-cause analysis.
+
+Kubernetes internals
+
+Pods, kubelet, container runtime, CNI, CSI and cgroups.
+
+do proper formating from top to bottom one step at  a time one command, then in last add the final combined commands. 
+this is the repo 
+

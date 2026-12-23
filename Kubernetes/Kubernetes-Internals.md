@@ -382,6 +382,127 @@ journalctl -u kubelet -f           # node-level pod errors live here
 
 ---
 
+## **11. Kubernetes Investigation — One Step at a Time**
+
+Kubernetes builds directly on Linux PIDs, namespaces, and cgroups. Understanding those fundamentals makes pod and node debugging straightforward.
+
+**When to use:** Pod crash, `CrashLoopBackOff`, scheduling problems, service connectivity issues, or resource limits.
+
+```text
+Kubernetes cluster
+     │
+     ▼
+Node
+     │
+     ▼
+kubelet
+     │
+     ▼
+Container runtime
+     │
+     ▼
+Pod
+  ├── Pod logs and events
+  └── Container
+        │
+        ▼
+      Linux PID
+        ├── Namespaces
+        └── Cgroups
+              └── CPU / RAM limits
+```
+
+**Step 1. Check cluster information**
+
+```bash
+kubectl cluster-info
+```
+
+**Step 2. List nodes with extra details**
+
+```bash
+kubectl get nodes -o wide
+```
+
+**Step 3. List all pods across namespaces**
+
+```bash
+kubectl get pods -A -o wide
+```
+
+**Step 4. Inspect a pod (including events)**
+
+```bash
+kubectl describe pod POD_NAME -n NAMESPACE
+```
+
+**Step 5. View pod logs**
+
+```bash
+kubectl logs POD_NAME -n NAMESPACE
+```
+
+**Step 6. Follow live pod logs**
+
+```bash
+kubectl logs -f POD_NAME -n NAMESPACE
+```
+
+**Step 7. View previous crashed container logs**
+
+```bash
+kubectl logs POD_NAME -n NAMESPACE --previous
+```
+
+**Step 8. Check node resource usage**
+
+```bash
+kubectl top nodes
+```
+
+**Step 9. Check pod resource usage across namespaces**
+
+```bash
+kubectl top pods -A
+```
+
+**Step 10. Inspect all services**
+
+```bash
+kubectl get services -A
+```
+
+**Step 11. Inspect cluster events sorted by creation time**
+
+```bash
+kubectl get events -A --sort-by=.metadata.creationTimestamp
+```
+
+**Step 12. Check pod resource configuration in YAML**
+
+```bash
+kubectl get pod POD_NAME -n NAMESPACE -o yaml
+```
+
+**Combined Kubernetes Investigation Commands:**
+
+```bash
+kubectl cluster-info
+kubectl get nodes -o wide
+kubectl get pods -A -o wide
+kubectl describe pod POD_NAME -n NAMESPACE
+kubectl logs POD_NAME -n NAMESPACE
+kubectl logs -f POD_NAME -n NAMESPACE
+kubectl logs POD_NAME -n NAMESPACE --previous
+kubectl top nodes
+kubectl top pods -A
+kubectl get services -A
+kubectl get events -A --sort-by=.metadata.creationTimestamp
+kubectl get pod POD_NAME -n NAMESPACE -o yaml
+```
+
+---
+
 ## **Learning Resources**
 
 * 🔗 [Kubernetes Architecture Docs](https://kubernetes.io/docs/concepts/architecture/)
