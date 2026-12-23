@@ -164,6 +164,698 @@ Inside a rootless container, "root" is host UID 100000 — even a container esca
 
 ---
 
+## **9. Container Memory Investigation — Process to Cgroup Walkthrough**
+
+A step-by-step lab tracing a running Docker container from its name to its host PID, `/proc/PID/cgroup`, and actual kernel memory accounting files under `/sys/fs/cgroup/`.
+
+### 9.1 Complete Architecture
+
+```text
+Docker container (zomato-redis / nginx-server)
+     │
+     ▼ docker inspect
+Container host PID  (Redis: 3219  |  Nginx: 3697)
+     │
+     ▼ Linux process information
+/proc/PID/   (cgroup, status, mountinfo, ns)
+     │
+     ▼ read cgroup membership
+/proc/PID/cgroup
+  → 0::/system.slice/docker-CONTAINER_ID.scope
+     │
+     ▼ resolve cgroup path
+/sys/fs/cgroup/system.slice/docker-CONTAINER_ID.scope/
+     │
+     ▼ read container memory files
+  ├── memory.current
+  ├── memory.max
+  ├── memory.stat
+  └── memory.peak
+```
+
+This is the complete process-to-memory path from a Docker container to the Linux kernel's cgroup accounting files.
+
+---
+
+### 9.2 Path A: Redis — Process-Based Approach (`zomato-redis`)
+
+**Step 1. Find the container's host PID**
+
+```bash
+docker inspect -f '{{.State.Pid}}' zomato-redis
+```
+
+Output:
+
+```text
+3219
+```
+
+Meaning: Redis's main process runs as PID `3219` on the Ubuntu host.
+
+**Step 2. Verify the process**
+
+```bash
+ps -p 3219 -f
+```
+
+Output:
+
+```text
+UID    PID   PPID   CMD
+999    3219  3196   redis-server *:6379
+```
+
+**Step 3. Inspect namespaces**
+
+```bash
+sudo lsns -p 3219
+```
+
+> [!IMPORTANT]
+> Namespaces isolate resources such as networking, processes, mounts, and hostnames. They are **not** the mechanism that reports container memory usage.
+
+**Step 4. Enter the process directory**
+
+```bash
+cd /proc/3219
+```
+
+**Step 5. Read its cgroup membership**
+
+```bash
+cat /proc/3219/cgroup
+```
+
+Output:
+
+```text
+0::/system.slice/docker-4a7163a28815363cc5c5aea1c4fc1bb7e9fa21faf4f79a56ea7a0a70bdd712f1.scope
+```
+
+This tells you Redis belongs to this cgroup:
+
+```text
+/system.slice/docker-4a7163a28815363cc5c5aea1c4fc1bb7e9fa21faf4f79a56ea7a0a70bdd712f1.scope
+```
+
+**Step 6. Go to the cgroup filesystem**
+
+```bash
+cd /sys/fs/cgroup
+```
+
+**Step 7. Enter `system.slice`**
+
+```bash
+cd system.slice
+```
+
+**Step 8. Enter Redis's Docker cgroup**
+
+```bash
+cd docker-4a7163a28815363cc5c5aea1c4fc1bb7e9fa21faf4f79a56ea7a0a70bdd712f1.scope
+```
+
+**Step 9. Read memory information**
+
+Current memory usage:
+
+```bash
+cat memory.current
+```
+
+Output:
+
+```text
+9183232
+```
+
+Approximately **8.76 MiB**.
+
+Configured memory limit:
+
+```bash
+cat memory.max
+```
+
+Output:
+
+```text
+max
+```
+
+This means Redis has no explicit memory limit configured through this cgroup.
+
+Detailed memory breakdown:
+
+```bash
+cat memory.stat
+```
+
+Peak memory usage (where supported):
+
+```bash
+cat memory.peak
+```
+
+---
+
+### 9.3 Path B: Nginx — Process-Based Approach (`nginx-server`)
+
+Same investigation for Nginx — notice it has a different host PID and a different cgroup scope.
+
+**Step 1. Find the container's host PID**
+
+```bash
+docker inspect -f '{{.State.Pid}}' nginx-server
+```
+
+Output:
+
+```text
+3697
+```
+
+**Step 2. Verify the process**
+
+```bash
+ps -p 3697 -f
+```
+
+**Step 3. Inspect namespaces**
+
+```bash
+sudo lsns -p 3697
+```
+
+**Step 4. Enter its `/proc` directory**
+
+```bash
+cd /proc/3697
+```
+
+**Step 5. Read cgroup membership**
+
+```bash
+cat cgroup
+```
+
+Output:
+
+```text
+0::/system.slice/docker-596ecd8a21731834938b28660e78af6b36290dd57bf8a38220175f1f41813f62.scope
+```
+
+Notice that this is a different container ID from Redis.
+
+**Step 6. Go to the cgroup filesystem**
+
+```bash
+cd /sys/fs/cgroup
+```
+
+**Step 7. Enter `system.slice`**
+
+```bash
+cd system.slice
+```
+
+**Step 8. Enter Nginx's Docker cgroup**
+
+```bash
+cd docker-596ecd8a21731834938b28660e78af6b36290dd57bf8a38220175f1f41813f62.scope
+```
+
+**Step 9. Check memory limit**
+
+```bash
+cat memory.max
+```
+
+Output:
+
+```text
+536870912
+```
+
+Convert bytes to MiB:
+
+```text
+536870912 / (1024 × 1024) = 512 MiB
+```
+
+This matches a `--memory=512m` limit configured when creating the container.
+
+---
+
+### 9.4 Path C: Direct Docker Approach (Without Manually Finding PID)
+
+You do not need to navigate `/proc` first if you already know the container ID:
+
+```text
+Docker container name
+     │
+     ▼ docker inspect
+Container ID
+     │
+     ▼ direct cgroup path
+/sys/fs/cgroup/system.slice/docker-ID.scope/
+     │
+     ▼ read files
+memory.current, memory.max, memory.stat
+```
+
+**Step 1. Get the full container ID**
+
+```bash
+docker inspect -f '{{.Id}}' zomato-redis
+```
+
+**Step 2. Go to the systemd slice directory**
+
+```bash
+cd /sys/fs/cgroup/system.slice/
+```
+
+**Step 3. Enter the container's cgroup directory**
+
+```bash
+cd docker-4a7163a28815363cc5c5aea1c4fc1bb7e9fa21faf4f79a56ea7a0a70bdd712f1.scope
+```
+
+**Step 4. Read current memory usage**
+
+```bash
+cat memory.current
+```
+
+**Step 5. Read configured memory limit**
+
+```bash
+cat memory.max
+```
+
+**Step 6. Read memory breakdown**
+
+```bash
+cat memory.stat
+```
+
+> [!NOTE]
+> This direct path assumes the `systemd` cgroup layout (`system.slice/docker-ID.scope`). Other Linux hosts can use a different cgroup mount or layout — always verify with `/proc/PID/cgroup`.
+
+---
+
+### 9.5 Every Important Cgroup v2 Memory File
+
+| File | Meaning |
+| --- | --- |
+| `memory.current` | Current cgroup memory usage in bytes |
+| `memory.max` | Maximum permitted memory |
+| `memory.peak` | Peak memory usage (where supported) |
+| `memory.stat` | Detailed memory breakdown |
+| `memory.events` | Memory limit and OOM events |
+| `memory.swap.current` | Current swap usage |
+| `memory.swap.max` | Maximum swap allowance |
+| `memory.pressure` | Memory pressure information (PSI) |
+
+**Important distinction:**
+
+* `ps aux` shows process-level **RSS** and **VSZ**.
+* `memory.current` shows **cgroup memory usage**.
+* `docker stats` displays Docker's **container-level resource statistics**.
+
+These numbers are not necessarily identical.
+
+---
+
+### 9.6 What Happens When You Use Docker `--memory`?
+
+```bash
+docker run -d \
+  --name nginx-test \
+  --memory=512m \
+  nginx:latest
+```
+
+Docker configures the container's cgroup memory limit, and the kernel exposes that configuration through:
+
+```bash
+cat memory.max
+```
+
+Expected output:
+
+```text
+536870912
+```
+
+Without an explicit memory limit, you may see:
+
+```text
+max
+```
+
+> [!NOTE]
+> Seeing `max` does **not** mean the container can consume unlimited physical RAM. Host memory availability and other system constraints still apply.
+
+---
+
+### 9.7 Master Flowchart: Redis vs Nginx vs Any Container
+
+```text
+                Docker container name
+                         │
+                         ▼
+                   docker inspect
+                  /              \
+                 ▼                ▼
+          Container ID         Host PID
+               │                  │
+               │                  ▼
+               │             ps -p PID -f
+               │                  │
+               │                  ▼
+               │            sudo lsns -p PID
+               │                  │
+               │                  ▼
+               │              /proc/PID/
+               │                  │
+               │                  ▼
+               │              cat cgroup
+               │                  │
+               ▼                  ▼
+     Identify Docker ID   Read cgroup membership
+           scope                  path
+               \                  /
+                ▼                ▼
+             Resolve cgroup directory
+                         │
+                         ▼
+                  /sys/fs/cgroup/
+                         │
+                         ▼
+                   system.slice/
+                         │
+                         ▼
+            docker-CONTAINER_ID.scope/
+             ├── memory.current
+             ├── memory.max
+             ├── memory.stat
+             ├── memory.peak
+             └── memory.events
+```
+
+---
+
+### 9.8 Key Takeaways — Test Your Understanding
+
+* `/proc/PID` tells you about a **process**.
+* `/proc/PID/cgroup` tells you **which cgroup** the process belongs to.
+* `/sys/fs/cgroup` contains the actual **cgroup resource-control and accounting files**.
+* `lsns` is useful for understanding **isolation**, but it does **not** tell you the container's memory size — follow the cgroup path for memory accounting.
+
+---
+
+### 9.9 Combined Quick-Reference Commands (Any Container)
+
+Replace `CONTAINER_NAME` and `PID` with your container's actual values. For future-proofing, use the cgroup path reported by `/proc/PID/cgroup` rather than assuming every host uses `system.slice`.
+
+```bash
+# 1. Find container ID
+docker inspect -f '{{.Id}}' CONTAINER_NAME
+
+# 2. Find host PID
+docker inspect -f '{{.State.Pid}}' CONTAINER_NAME
+
+# 3. Verify process
+ps -p PID -f
+
+# 4. Check namespaces
+sudo lsns -p PID
+
+# 5. Read cgroup membership
+cat /proc/PID/cgroup
+
+# 6. Check Docker cgroup directories
+sudo ls /sys/fs/cgroup/system.slice/
+
+# 7. Enter the matching docker-ID.scope directory
+# cd /sys/fs/cgroup/system.slice/docker-CONTAINER_ID.scope
+
+# 8. Read memory details
+cat memory.current
+cat memory.max
+cat memory.stat
+cat memory.peak
+cat memory.events
+```
+
+---
+
+## **10. Namespace & Cgroup Investigation Roadmap**
+
+### 10.1 Namespace Investigation
+
+**When to use:** Container isolation, networking issues, different hostnames, or process visibility problems.
+
+```text
+Container PID
+     │
+     ▼
+sudo lsns -p PID
+     │
+     ▼
+Identify namespace types
+     │
+     ▼
+/proc/PID/ns/
+     │
+     ▼
+Compare with host namespaces
+     │
+     ▼
+nsenter -t PID -n
+     │
+     ▼
+Inspect container network
+```
+
+**Step 1. List all namespaces**
+
+```bash
+sudo lsns
+```
+
+**Step 2. Find namespaces for a process**
+
+```bash
+sudo lsns -p 3219
+```
+
+**Step 3. Inspect namespace links**
+
+```bash
+sudo ls -l /proc/3219/ns/
+```
+
+**Step 4. Compare host and container network namespaces**
+
+```bash
+readlink /proc/1/ns/net
+```
+
+```bash
+readlink /proc/3219/ns/net
+```
+
+**Step 5. Run a network command inside the container's network namespace**
+
+```bash
+sudo nsenter -t 3219 -n ip addr
+```
+
+**Step 6. Inspect routes in that namespace**
+
+```bash
+sudo nsenter -t 3219 -n ip route
+```
+
+> [!TIP]
+> Remember the trio:
+> * `lsns` = list namespaces.
+> * `/proc/PID/ns/` = namespace references.
+> * `nsenter` = execute a command inside a selected namespace.
+
+**Combined Namespace Commands:**
+
+```bash
+sudo lsns
+sudo lsns -p 3219
+sudo ls -l /proc/3219/ns/
+readlink /proc/1/ns/net
+readlink /proc/3219/ns/net
+sudo nsenter -t 3219 -n ip addr
+sudo nsenter -t 3219 -n ip route
+```
+
+---
+
+### 10.2 Cgroups Investigation — CPU, RAM, I/O & PIDs
+
+Expand from memory accounting to CPU bandwidth, block-device I/O, swap, process limits, and pressure stall information (PSI).
+
+```text
+Container PID
+     │
+     ▼
+/proc/PID/cgroup
+     │
+     ▼
+Resolve cgroup directory
+     │
+     ▼
+/sys/fs/cgroup/
+  ├── CPU       ──► cpu.max / cpu.stat
+  ├── Memory    ──► memory.current / memory.max
+  ├── I/O       ──► io.stat / io.max
+  └── Processes ──► pids.current / pids.max
+```
+
+**Step 1. Check CPU bandwidth limit**
+
+```bash
+cat cpu.max
+```
+
+**Step 2. Check CPU usage and throttling stats**
+
+```bash
+cat cpu.stat
+```
+
+**Step 3. Check CPU weight**
+
+```bash
+cat cpu.weight
+```
+
+**Step 4. Check current memory usage**
+
+```bash
+cat memory.current
+```
+
+**Step 5. Check memory limit**
+
+```bash
+cat memory.max
+```
+
+**Step 6. Check detailed memory breakdown**
+
+```bash
+cat memory.stat
+```
+
+**Step 7. Check memory limit and OOM events**
+
+```bash
+cat memory.events
+```
+
+**Step 8. Check disk I/O stats**
+
+```bash
+cat io.stat
+```
+
+**Step 9. Check disk I/O limits**
+
+```bash
+cat io.max
+```
+
+**Step 10. Check current process/thread count**
+
+```bash
+cat pids.current
+```
+
+**Step 11. Check max process/thread limit**
+
+```bash
+cat pids.max
+```
+
+**Step 12. Check current swap usage**
+
+```bash
+cat memory.swap.current
+```
+
+**Step 13. Check max swap allowance**
+
+```bash
+cat memory.swap.max
+```
+
+**Step 14. Check CPU, memory, and I/O pressure**
+
+```bash
+cat cpu.pressure
+```
+
+```bash
+cat memory.pressure
+```
+
+```bash
+cat io.pressure
+```
+
+**Key differences:**
+
+* `cpu.max` controls **CPU bandwidth**.
+* `memory.max` controls **memory usage**.
+* `io.max` controls **block-device I/O limits**.
+* `pids.max` controls the **maximum number of processes and threads** in the cgroup.
+
+**Combined Cgroup Commands:**
+
+```bash
+# CPU configuration
+cat cpu.max
+cat cpu.stat
+cat cpu.weight
+
+# Memory
+cat memory.current
+cat memory.max
+cat memory.stat
+cat memory.events
+
+# Disk I/O
+cat io.stat
+cat io.max
+
+# Process count
+cat pids.current
+cat pids.max
+
+# Swap
+cat memory.swap.current
+cat memory.swap.max
+
+# Pressure
+cat cpu.pressure
+cat memory.pressure
+cat io.pressure
+```
+
+---
+
 ## **Learning Resources**
 
 * 🔗 [Containers from Scratch — Liz Rice talk/code](https://github.com/lizrice/containers-from-scratch)

@@ -389,6 +389,148 @@ ENTRYPOINT ["/bin/sh","-c","exec /app/server"]   # the fix
 
 ---
 
+## **15. Docker Internals Investigation — One Step at a Time**
+
+**When to use:** Container not starting, image issues, volume problems, storage growth, or container networking issues.
+
+```text
+Docker CLI
+     │
+     ▼
+Docker daemon
+     │
+     ▼
+containerd
+     │
+     ▼
+container runtime
+     │
+     ▼
+Linux process
+  ├── Namespaces
+  ├── Cgroups
+  └── Overlay filesystem
+        ├── Image layers
+        └── Writable container layer
+              └── Volumes / bind mounts
+```
+
+**Step 1. List running containers**
+
+```bash
+docker ps
+```
+
+**Step 2. List all containers (including stopped)**
+
+```bash
+docker ps -a
+```
+
+**Step 3. Inspect a container**
+
+```bash
+docker inspect zomato-redis
+```
+
+**Step 4. Inspect an image**
+
+```bash
+docker image inspect redis:7-alpine
+```
+
+**Step 5. List local images**
+
+```bash
+docker images
+```
+
+**Step 6. View container logs**
+
+```bash
+docker logs zomato-redis
+```
+
+**Step 7. Follow live logs**
+
+```bash
+docker logs -f zomato-redis
+```
+
+**Step 8. Check live container resource usage**
+
+```bash
+docker stats
+```
+
+**Step 9. List volumes**
+
+```bash
+docker volume ls
+```
+
+**Step 10. Inspect a particular volume**
+
+```bash
+docker volume inspect VOLUME_NAME
+```
+
+**Step 11. Inspect container mounts**
+
+```bash
+docker inspect -f '{{json .Mounts}}' zomato-redis
+```
+
+**Step 12. Check Docker storage usage**
+
+```bash
+docker system df -v
+```
+
+**Step 13. Check Docker daemon information**
+
+```bash
+docker info
+```
+
+**Critical Docker Host Paths:**
+
+| Path | Purpose |
+| --- | --- |
+| `/var/lib/docker/` | Docker data directory on a conventional installation |
+| `/var/lib/docker/overlay2/` | Overlay filesystem layers |
+| `/var/lib/docker/containers/` | Container metadata and logs |
+| `/var/lib/docker/volumes/` | Docker-managed volumes |
+| `/etc/docker/daemon.json` | Docker daemon configuration |
+
+> [!NOTE]
+> Docker's actual data root can differ from `/var/lib/docker/`. Check it with:
+>
+> ```bash
+> docker info --format '{{.DockerRootDir}}'
+> ```
+
+**Combined Docker Internals Commands:**
+
+```bash
+docker ps
+docker ps -a
+docker inspect zomato-redis
+docker image inspect redis:7-alpine
+docker images
+docker logs zomato-redis
+docker logs -f zomato-redis
+docker stats
+docker volume ls
+docker volume inspect VOLUME_NAME
+docker inspect -f '{{json .Mounts}}' zomato-redis
+docker system df -v
+docker info
+docker info --format '{{.DockerRootDir}}'
+```
+
+---
+
 ## **Learning Resources**
 
 * 🔗 [Docker Engine Architecture](https://docs.docker.com/engine/docker-overview/)

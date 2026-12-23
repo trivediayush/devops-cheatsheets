@@ -143,6 +143,148 @@ Fix: clamp MSS (`iptables -t mangle -A POSTROUTING -p tcp --tcp-flags SYN,RST SY
 
 ---
 
+## **9. Linux & Docker Networking Investigation — One Step at a Time**
+
+**When to use:** Application inaccessible, port not listening, connection refused, DNS failure, or container communication issues.
+
+```text
+Client request
+     │
+     ▼
+DNS resolution
+     │
+     ▼
+IP address
+     │
+     ▼
+Routing table
+     │
+     ▼
+Network interface
+     │
+     ▼
+Firewall
+     │
+     ▼
+Listening port
+     │
+     ▼
+Application process
+     │
+     ▼
+Response
+```
+
+**Step 1. Inspect network interfaces**
+
+```bash
+ip addr
+```
+
+**Step 2. Inspect the routing table**
+
+```bash
+ip route
+```
+
+**Step 3. List all listening ports and owning processes**
+
+```bash
+sudo ss -tulpn
+```
+
+**Step 4. Check a particular port**
+
+```bash
+sudo ss -lntp | grep ':6379'
+```
+
+**Step 5. Test DNS resolution**
+
+```bash
+getent hosts google.com
+```
+
+**Step 6. Troubleshoot DNS resolver configuration**
+
+```bash
+resolvectl status
+```
+
+**Step 7. Check network connectivity**
+
+```bash
+ping -c 4 8.8.8.8
+```
+
+**Step 8. Test an application port**
+
+```bash
+nc -vz localhost 6379
+```
+
+**Step 9. Test an HTTP endpoint verbosely**
+
+```bash
+curl -v http://localhost:8080
+```
+
+**Step 10. View socket connection statistics**
+
+```bash
+ss -s
+```
+
+### Docker Networking Investigation
+
+**Step 1. List Docker networks**
+
+```bash
+docker network ls
+```
+
+**Step 2. Inspect a Docker network**
+
+```bash
+docker network inspect bridge
+```
+
+**Step 3. Inspect a container's network configuration**
+
+```bash
+docker inspect -f '{{json .NetworkSettings.Networks}}' zomato-redis
+```
+
+**Step 4. Check container port mappings**
+
+```bash
+docker port zomato-redis
+```
+
+**Combined Networking Commands:**
+
+```bash
+# Host networking
+ip addr
+ip route
+sudo ss -tulpn
+sudo ss -lntp | grep ':6379'
+getent hosts google.com
+resolvectl status
+ping -c 4 8.8.8.8
+nc -vz localhost 6379
+curl -v http://localhost:8080
+ss -s
+
+# Docker networking
+docker network ls
+docker network inspect bridge
+docker inspect -f '{{json .NetworkSettings.Networks}}' zomato-redis
+docker port zomato-redis
+```
+
+---
+
 ## **Learning Resources**
 
 * 🔗 [Julia Evans' Networking Zines (wizardzines)](https://wizardzines.com/)
