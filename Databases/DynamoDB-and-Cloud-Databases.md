@@ -180,6 +180,23 @@ neonctl branches delete pr-482-billing-schema
 - **Publicly accessible cloud DBs**: Never enable public IP + `0.0.0.0/0` on RDS or Cloud SQL. Keep databases in private subnets and connect via VPC peering, PrivateLink, Cloud SQL Auth Proxy, or Tailscale/SSM bastion.
 - **Skipping restore drills**: Automated snapshots and PITR only protect you if you regularly test restoring to a fresh clone and verify RTO/RPO.
 
+
+## **Hidden, Rare & DynamoDB CLI Power Commands**
+
+```bash
+# Query with PartiQL, inspect capacity burn & verify PITR backups
+aws dynamodb execute-statement --statement "SELECT pk, status FROM orders WHERE pk='USER#42'" \
+# run SQL-like PartiQL and inspect exact RCU cost
+  --return-consumed-capacity TOTAL
+aws dynamodb describe-table --table-name orders \
+# instant schema, billing mode & GSI health check
+  --query 'Table.{Status:TableStatus,Items:ItemCount,Bytes:TableSizeBytes,Billing:BillingModeSummary.BillingMode,GSIs:GlobalSecondaryIndexes[].IndexName}'
+# confirm Point-in-Time Recovery (PITR) window before migrations
+aws dynamodb describe-continuous-backups --table-name orders
+# verify TTL expiration is actually enabled so tables don't grow forever
+aws dynamodb describe-time-to-live --table-name sessions
+```
+
 ---
 
 ## Learning Resources

@@ -198,3 +198,22 @@ pyroscope.ebpf "k8s_pods" {
 export LOKI_ADDR=https://loki.acme.internal
 logcli query '{namespace="checkout",app="checkout-api"} |= "panic"' --since=30m --limit=50
 ```
+
+
+## **7. Hidden, Rare & LGTM+P CLI Power Commands**
+
+```bash
+# Loki (logcli), Alloy & Mimir (mimirtool)
+# inspect available Loki label names (cardinality sanity check)
+logcli labels
+# run LogQL queries straight from terminal without Grafana UI
+logcli query '{app="api"} |= "timeout" | json' --since=30m --limit=50 --forward
+# syntax-validate & auto-format Grafana Alloy river configs in CI
+alloy validate config.alloy && alloy fmt -w config.alloy
+# lint Mimir/Cortex alert & recording rules before uploading
+mimirtool rules check rules.yaml
+# preview exact rule changes before pushing to multi-tenant Mimir
+mimirtool rules diff --address="$MIMIR_URL" --id="$TENANT" rules.yaml
+# discover unused metrics in dashboards to cut ingestion bills!
+mimirtool analyze grafana --address="$GRAFANA_URL" --key="$TOKEN"
+```

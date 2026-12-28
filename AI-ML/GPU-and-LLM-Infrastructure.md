@@ -192,3 +192,25 @@ vllm bench serve \
 3. **Model Routing at the AI Gateway** — Route simple classification/summarization to small fast models (8B/Haiku/Flash) and reserve 70B+/frontier reasoning models for complex queries (saves 60–80% token spend).
 4. **Auto-remediate unhealthy GPU nodes** using **Kubernetes Node Problem Detector (NPD)** watching for `Xid` GPU errors so broken hardware never silently blackholes inference pods.
 5. **Reclaim idle GPU notebooks** — Enforce Kubeflow/Jupyter idle culling (`> 2h` idle) and schedule batch training/fine-tuning on **Spot GPU Karpenter NodePools** with frequent checkpointing to S3/GCS.
+
+
+## **7. Hidden, Rare & GPU / NVLink Forensics Commands**
+
+```bash
+# live per-GPU power, util, clock, VRAM, ECC & PCIe/NVLink telemetry
+nvidia-smi dmon -s pucvmet -d 2
+# print GPU interconnect matrix (NV12/SYS/PIX — spot slow cross-NUMA!)
+nvidia-smi topo -m
+# verify NVLink lane speed & spot degraded links halving throughput
+nvidia-smi nvlink --status
+# detect thermal throttling, power caps & uncorrectable ECC errors
+nvidia-smi -q -d ECC,PERFORMANCE,POWER,CLOCK
+# inspect Multi-Instance GPU (MIG) slices & available profiles
+nvidia-smi mig -lgi && nvidia-smi mig -lgip
+# clean scriptable CSV health snapshot across every GPU
+nvidia-smi --query-gpu=index,name,utilization.gpu,memory.used,memory.total,temperature.gpu,power.draw --format=csv
+# run full NVIDIA DCGM hardware stress/memory diagnostic before draining back in
+dcgmi diag -r 3
+# fast check for Xid, PCIe replay, thermal & ECC health flags
+dcgmi health -c
+```

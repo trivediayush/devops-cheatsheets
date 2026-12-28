@@ -666,6 +666,39 @@ terraform output -raw database_url
 5. **Enforce Modular Architecture**: Split large monolithic configs into small, decoupled modules (e.g. `networking`, `database`, `compute`).
 6. **Integrate Security Scanners in CI/CD**: Run static analysis tools like `checkov`, `tfsec`, or `trivy` before `terraform apply`.
 
+
+## **Hidden, Rare & Power-User Terraform Commands**
+
+High-leverage commands for state surgery, drift inspection, dependency graphing, and cross-platform provider locking.
+
+```bash
+# State surgery & disaster recovery
+# migrate provider source address across the entire state file safely
+terraform state replace-provider hashicorp/aws registry.opentofu.org/hashicorp/aws
+terraform state pull > backup-$(date +%F).tfstate # always snapshot remote state locally before ANY state surgery
+# clear orphaned lock after a killed CI job (verify no run is active!)
+terraform force-unlock -force <lock-id>
+# detect out-of-band console drift WITHOUT changing any resources
+terraform plan -refresh-only
+# modern replacement for deprecated terraform taint
+terraform plan -replace="aws_instance.api"
+
+# Inspection, lockfile hygiene & debugging
+# extract exact create/update/destroy summary in CI pipelines
+terraform show -json tfplan | jq '.resource_changes[] | select(.change.actions != ["no-op"]) | {addr: .address, actions: .change.actions}'
+# populate multi-arch hashes in .terraform.lock.hcl so CI & laptops match
+terraform providers lock -platform=linux_amd64 -platform=linux_arm64 -platform=darwin_arm64
+# render resource dependency DAG to catch unexpected destroy cascades
+terraform graph | dot -Tsvg > graph.svg
+# test HCL functions & expressions interactively without applying
+terraform console <<< 'cidrsubnet("10.0.0.0/16", 8, 5)'
+# capture full HTTP provider API payloads without flooding terminal output
+TF_LOG=TRACE TF_LOG_PATH=tf-debug.log terraform plan
+```
+
+> [!WARNING]
+> Never hand-edit `.tfstate` JSON directly unless `terraform state mv/rm/replace-provider` cannot solve it — and always keep a versioned backup before running `terraform state push`.
+
 ---
 
 ## **Learning Resources**

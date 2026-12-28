@@ -175,3 +175,17 @@ histogram_quantile(0.95, sum(rate(sglang:inter_token_latency_seconds_bucket[5m])
 2. **Use `--schedule-policy lpm` for multi-turn agents**: Switching from `fcfs` to `lpm` (Longest Prefix Match) dramatically increases RadixAttention hits, but pair with `--schedule-conservativeness 0.3` to avoid starving long-running requests.
 3. **Never mount `/dev/shm` at default 64MB**: NCCL all-reduce deadlocks or crashes silently with small `/dev/shm`. Always mount an `emptyDir: { medium: Memory, sizeLimit: 32Gi }` at `/dev/shm`.
 4. **Benchmark with realistic distributions**: Run `python3 -m sglang.bench_serving --backend sglang --dataset-name random --random-input 4096 --random-output 512 --request-rate 8` before promoting any image tag.
+
+
+## **6. Hidden, Rare & Inference Benchmarking Commands**
+
+```bash
+# measure live TTFT, TPOT, inter-token latency & throughput
+python3 -m sglang.bench_serving --backend sglang --num-prompts 200 --request-rate 8
+# inspect active model path, context length & quantization
+curl -s http://127.0.0.1:30000/get_model_info | jq .
+# clear RadixAttention KV cache cleanly between benchmark runs
+curl -s -X POST http://127.0.0.1:30000/flush_cache
+# read live KV-cache saturation & batch occupancy metrics
+curl -s http://127.0.0.1:30000/metrics | grep -E 'sglang:(num_running_reqs|num_queue_reqs|gen_throughput|token_usage)'
+```

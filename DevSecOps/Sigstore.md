@@ -141,6 +141,23 @@ cosign verify --certificate-identity-regexp=".*@myorg.com" \
 * **Attestations live as OCI artifacts** on the registry — your registry must support OCI referrers (most modern ones do).
 * **"cosign verify fails in cluster"** — the admission policy's identity must match the CI OIDC issuer exactly; a GitHub-org vs repo subject mismatch is the usual bug.
 
+
+## **7. Hidden, Rare & Cosign / Rekor Forensics Commands**
+
+```bash
+# visualize image + all attached signatures, SBOMs & attestations!
+cosign tree ghcr.io/org/app:1.0
+# print exact OCI tag where cosign stores the signature artifact
+cosign triangulate ghcr.io/org/app:1.0
+# decode in-toto/SLSA provenance attestation attached to an image
+cosign download attestation ghcr.io/org/app:1.0 | jq -r '.payload | @base64d | fromjson'
+cosign verify --certificate-identity-regexp='^https://github.com/myorg/' \
+# verify keyless signature came strictly from your GitHub org workflows
+  --certificate-oidc-issuer='https://token.actions.githubusercontent.com' ghcr.io/org/app:1.0
+# confirm artifact entry exists in the public Rekor transparency log
+rekor-cli search --sha sha256:<digest>
+```
+
 ---
 
 ## **Learning Resources**

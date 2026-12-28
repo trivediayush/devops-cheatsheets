@@ -263,6 +263,22 @@ cookie_secure = true
 3. **Use Recording Rules in Prometheus**: Precompute expensive aggregations in Prometheus so Grafana panels query instant pre-calculated series.
 4. **Log Inspection**: Check `/var/log/grafana/grafana.log` for data source connection timeouts and authentication errors.
 
+
+## **10. Hidden, Rare & Grafana Admin & API Commands**
+
+```bash
+# emergency local admin password recovery on disk
+grafana cli admin reset-admin-password 'NewStrongPass!'
+# list installed plugins and versions for drift audits
+grafana cli plugins ls
+# inventory all dashboard UIDs and titles via HTTP API
+curl -s -H "Authorization: Bearer $GRAFANA_TOKEN" "$GRAFANA_URL/api/search?type=dash-db" | jq -r '.[].uid + " " + .title'
+# export clean dashboard JSON for GitOps provisioning
+curl -s -H "Authorization: Bearer $GRAFANA_TOKEN" "$GRAFANA_URL/api/dashboards/uid/<uid>" | jq '.dashboard' > backup.json
+# quick DB & version health probe
+curl -s -H "Authorization: Bearer $GRAFANA_TOKEN" "$GRAFANA_URL/api/health"
+```
+
 ---
 
 ## **Learning Resources**

@@ -46,18 +46,18 @@ const CATEGORY_META = {
 
 // Per-folder file order — beginner → advanced. Files not listed sort after, alphabetically.
 const FILE_ORDER = {
-  'Fundamentals': ['Linux-Daily-Commands.md', 'Vim.md', 'Nano.md', 'Linux-Distributions.md', 'Networking-for-DevOps.md', 'Linux-Internals.md', 'Modern-DevOps-Stack.md'],
-  'Programming': ['Bash.md', 'Python.md', 'Go.md', 'YAML.md'],
+  'Fundamentals': ['Linux-Daily-Commands.md', 'Systemd-and-Journalctl.md', 'OpenSSL-TLS-and-PKI.md', 'Vim.md', 'Nano.md', 'Linux-Distributions.md', 'Networking-for-DevOps.md', 'Linux-Internals.md', 'Modern-DevOps-Stack.md'],
+  'Programming': ['Bash.md', 'Python.md', 'FastAPI.md', 'Boto3.md', 'DevOps-Python-Libraries.md', 'Go.md', 'YAML.md'],
   'Version-Control': ['Git.md', 'GitHub.md', 'GitLab.md', 'Bitbucket.md', 'Gerrit.md', 'GitOps.md'],
   'CI-CD': ['GitHub-Actions.md', 'GitLab-CI.md', 'Jenkins.md', 'CircleCI.md', 'Harness.md', 'JFrog.md', 'Reusable-Pipelines-README.md', 'Deployment-Strategies.md', 'Dagger-and-Modern-CI.md', 'Nix-Flakes-Devbox-and-Hermetic-CI.md'],
   'Containerization': ['Docker.md', 'Docker-Daily-Ops.md', 'Docker-Architecture.md', 'Container-Internals.md', 'Distroless-and-Base-Images.md', 'Harbor.md', 'Podman.md', 'CRI-O.md', 'SpinKube-wasmCloud-and-WASI.md'],
   'Kubernetes': ['Kubernetes.md', 'Kubernetes-Daily-Commands.md', 'Kubernetes-Distributions.md', 'K3s.md', 'Kubernetes-Internals.md', 'Kubernetes-Production-Ops.md', 'Helm.md', 'Kustomize.md', 'Gateway-API.md', 'Karpenter-and-Autoscaling.md', 'Kubernetes-Policy-and-Security.md', 'OpenShift.md', 'Talos-Linux-and-Immutable-K8s.md', 'CloudNativePG-Postgres-on-K8s.md'],
   'Platform-Engineering': ['Platform-Engineering-and-IDP.md', 'Backstage.md', 'Crossplane.md', 'ArgoCD-and-Flux.md', 'External-Secrets-and-Cert-Manager.md', 'kro-and-Kratix.md', 'vCluster-and-Ephemeral-Environments.md'],
-  'Infrastructure-Management': ['Terraform.md', 'OpenTofu-and-Pulumi.md', 'Terramate-Spacelift-and-IaC-Orchestration.md', 'Ansible.md', 'Chef.md', 'Puppet.md'],
+  'Infrastructure-Management': ['Terraform.md', 'OpenTofu-and-Pulumi.md', 'Terramate-Spacelift-and-IaC-Orchestration.md', 'Packer.md', 'Ansible.md', 'Chef.md', 'Puppet.md'],
   'Cloud': ['AWS.md', 'VPC-Subnets-and-IPv4.md', 'Azure.md', 'GCP.md', 'Kubernetes-on-AWS.md', 'Terraform-on-AWS.md', 'AWS-EKS-Auto-Mode-and-Cloud-Control-Planes.md'],
   'Networking': ['Cilium-and-eBPF.md', 'Istio.md', 'Linkerd.md', 'Envoy.md', 'Envoy-AI-Gateway-and-kgateway.md', 'Consul.md'],
   'Hosting': ['Nginx.md', 'Web-Server-Errors.md', 'Hosting-Platforms.md'],
-  'Databases': ['PostgreSQL.md', 'Redis.md', 'MySQL-and-MariaDB.md', 'MongoDB.md', 'Supabase.md', 'Firebase.md', 'DynamoDB-and-Cloud-Databases.md'],
+  'Databases': ['PostgreSQL.md', 'Redis.md', 'MySQL-and-MariaDB.md', 'MongoDB.md', 'Kafka-RabbitMQ-and-NATS.md', 'Supabase.md', 'Firebase.md', 'DynamoDB-and-Cloud-Databases.md'],
   'Monitoring': ['Prometheus.md', 'Grafana.md', 'Elastic-Beats.md', 'ELK-Stack.md', 'Elasticsearch.md', 'Logstash.md', 'Kibana.md', 'Datadog.md', 'CloudWatch.md', 'PagerDuty.md', 'Nagios.md'],
   'Observability': ['Observability-Concepts.md', 'OpenTelemetry.md', 'Grafana-LGTM-Stack.md', 'eBPF-Profiling-Beyla-and-Tetragon.md', 'ClickHouse-VictoriaMetrics-and-HyperDX.md'],
   'SRE': ['SLIs-SLOs-and-Error-Budgets.md', 'OpenSLO-Sloth-and-Multi-Window-Burn-Rates.md', 'Incident-Management-and-Postmortems.md', 'AIOps-HolmesGPT-K8sGPT-and-Keep.md', 'Chaos-Engineering-and-Resilience.md', 'Disaster-Recovery-and-Backup.md', 'Capacity-Planning-and-Load-Testing.md'],
@@ -148,6 +148,13 @@ const NAME_OVERRIDES = {
   'Supply-Chain-VEX-GUAC-and-AI-SBOMs': 'OpenVEX, GUAC & AI-BOMs',
   'Envoy-AI-Gateway-and-kgateway': 'Envoy AI Gateway & kgateway',
   'YAML': 'YAML (YML)',
+  'FastAPI': 'FastAPI',
+  'Boto3': 'Boto3 (AWS SDK)',
+  'DevOps-Python-Libraries': 'DevOps Python Libraries',
+  'Kafka-RabbitMQ-and-NATS': 'Kafka, RabbitMQ & NATS',
+  'Systemd-and-Journalctl': 'systemd & journalctl',
+  'OpenSSL-TLS-and-PKI': 'OpenSSL, TLS & PKI',
+  'Packer': 'Packer (Golden Images)',
 }
 
 const titleFrom = f => {
@@ -451,7 +458,7 @@ export default defineConfig({
 
   markdown: {
     languages: ['hcl', 'terraform', 'nix'],
-    languageAlias: { cfg: 'ini', promql: 'js', logql: 'js', logsql: 'txt', traceql: 'js', rego: 'js' },
+    languageAlias: { cfg: 'ini', promql: 'js', logql: 'js', logsql: 'txt', traceql: 'js', rego: 'js', redis: 'bash', cron: 'bash' },
     config: (md) => {
       // Escape {{ }} so GitHub Actions ${{ }} / Jinja syntax doesn't get
       // compiled as Vue interpolation inside tables and inline code.

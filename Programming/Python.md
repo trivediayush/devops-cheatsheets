@@ -307,6 +307,44 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
+
+## **11. Hidden, Rare & Zero-Install Python CLI Tricks**
+
+Built-in Python standard-library one-liners that work on almost any Linux host without installing extra tools.
+
+```bash
+# Stdlib CLI utilities you already have
+# serve a directory safely on localhost only (never expose 0.0.0.0 by accident)
+python3 -m http.server 8000 --bind 127.0.0.1
+# validate & deterministically pretty-print JSON
+python3 -m json.tool --sort-keys resp.json
+# inspect zip contents when unzip isn't installed
+python3 -m zipfile -l bundle.zip
+# extract tarballs when tar flags differ across OSes
+python3 -m tarfile -e archive.tar.gz /tmp/out
+python3 -m calendar 2026  # print full calendar right in the terminal
+# URL-encode cleanly
+python3 -c 'import urllib.parse, sys; print(urllib.parse.quote(sys.argv[1]))' "a b/c"
+
+# Profiling, debugging & dependency diagnostics
+# enable dev diagnostics & turn warnings into hard errors in CI
+python3 -X dev -W error app.py
+# find the slowest functions without external profilers
+python3 -m cProfile -s cumtime app.py | head -30
+# trace every executed line (great for mystery exit hangs)
+python3 -m trace --trace script.py | head -50
+# verify linked OpenSSL & active interpreter
+python3 -c 'import sys, ssl; print(ssl.OPENSSL_VERSION, sys.executable)'
+# detect silent broken version conflicts across installed packages
+pip check
+python3 -m site  # inspect sys.path, user site-packages, and venv isolation
+# execute a script with ephemeral isolated dependencies (zero polluting!)
+uv run --with requests script.py
+```
+
+> [!NOTE]
+> Add `import faulthandler; faulthandler.register(signal.SIGUSR1)` to long-running Python services — sending `kill -USR1 <pid>` dumps every thread's live stack trace without killing the process.
+
 ---
 
 ## **Learning Resources**
@@ -315,3 +353,6 @@ if __name__ == "__main__":
 * 📦 [Real Python](https://realpython.com/)
 * 🛡️ [Python Standard Library](https://docs.python.org/3/library/)
 * 🧪 [pytest docs](https://docs.pytest.org/)
+* ⚡ [FastAPI Cheatsheet](./FastAPI.md)
+* ☁️ [Boto3 (AWS SDK for Python) Cheatsheet](./Boto3.md)
+* 🧰 [DevOps Python Libraries (psutil & more)](./DevOps-Python-Libraries.md)

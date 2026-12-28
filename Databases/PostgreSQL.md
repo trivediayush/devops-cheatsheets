@@ -250,6 +250,49 @@ SELECT id, content FROM docs ORDER BY embedding <=> '[0.01, -0.04, ...]' LIMIT 5
 | Using `OFFSET 100000` for pagination | Postgres scans and discards 100k rows on every request | Use keyset (cursor) pagination: `WHERE (created_at, id) < ($1, $2)` |
 | `VACUUM FULL` on a live table | Locks the entire table exclusively (`ACCESS EXCLUSIVE`) and doubles disk usage | Use `pg_repack` for online bloat removal |
 
+
+## **10. Hidden, Rare & PostgreSQL SRE Commands**
+
+```sql
+-- Find exact blocking PID tree causing hung deploys or locked tables
+SELECT blocked.pid AS blocked_pid, blocked.query AS blocked_query,
+       blocking.pid AS blocking_pid, blocking.state AS blocker_state,
+       now() - blocking.query_start AS blocker_age,
+       blocking.query AS blocking_query
+FROM pg_locks bl
+JOIN pg_stat_activity blocked ON bl.pid = blocked.pid
+JOIN pg_locks kl ON kl.locktype = bl.locktype
+  AND kl.relation = bl.relation AND kl.pid <> bl.pid
+JOIN pg_stat_activity blocking ON kl.pid = blocking.pid
+WHERE NOT bl.granted;
+
+-- Spot table bloat & vacuum starvation (dead tuples + xid wraparound check)
+SELECT relname, n_live_tup, n_dead_tup,
+       round(100.0 * n_dead_tup
+         / NULLIF(n_live_tup + n_dead_tup, 0), 1) AS dead_pct,
+       last_autovacuum
+FROM pg_stat_user_tables ORDER BY n_dead_tup DESC LIMIT 15;
+
+-- Check oldest transaction & TXID wraparound danger BEFORE emergency shutdown
+SELECT datname, age(datfrozenxid) AS xid_age FROM pg_database ORDER BY xid_age DESC;
+
+-- Full query execution forensics including actual buffer cache hits vs disk reads
+EXPLAIN (ANALYZE, BUFFERS, VERBOSE, SETTINGS)
+SELECT * FROM orders WHERE user_id = 42;
+```
+
+```bash
+# CLI power commands for backup, WAL forensics & live polling
+# live refresh connection states every 2 seconds
+watch -n 2 "psql -c 'SELECT state, count(*) FROM pg_stat_activity GROUP BY 1;'"
+# compressed custom format (supports parallel selective restore!)
+pg_dump -Fc -Z 6 -f prod.dump "$DATABASE_URL"
+# parallel 4-worker restore (massive speedup on large DBs)
+pg_restore -j 4 -d "$TARGET_URL" prod.dump
+# inspect raw WAL records to diagnose sudden replication/disk spikes
+pg_waldump /var/lib/postgresql/data/pg_wal/000000010000000000000001 | head -30
+```
+
 ---
 
 ## **Learning Resources**

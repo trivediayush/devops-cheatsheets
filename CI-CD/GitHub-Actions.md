@@ -264,6 +264,34 @@ runs:
    run: echo "$TITLE"
    ```
 
+
+## **9. Hidden, Rare & GHA Security/Debug Commands**
+
+```bash
+# Lint, pin SHAs & catch injection vulnerabilities before pushing
+# catch expression typos, invalid matrix vars, and bad runner labels
+actionlint -verbose
+# audit workflows for script injection, unpinned actions & excessive perms
+zizmor .github/workflows/
+# auto-pin every uses: org/action@v4 to its immutable full commit SHA
+pinact run
+# list jobs that will run locally via Docker before pushing a commit
+act pull_request -W .github/workflows/ci.yml -l
+
+# Debug stubborn CI runs without spamming commits
+# unlock verbose internal step diagnostics for the next run
+gh variable set ACTIONS_STEP_DEBUG --body true
+# dump full runner agent lifecycle & network diagnostics
+gh variable set ACTIONS_RUNNER_DEBUG --body true
+# pull raw zipped logs offline for grep/jq analysis
+gh api repos/:owner/:repo/actions/runs/<id>/logs > run.log
+# list current GitHub Actions outbound IP CIDRs for allowlists
+curl -sSfL https://api.github.com/meta | jq '.actions[]'
+```
+
+> [!WARNING]
+> Always pass untrusted inputs like `github.event.issue.title` through `env:` instead of interpolating `${{ ... }}` directly inside `run:` — otherwise attackers can inject arbitrary shell commands.
+
 ---
 
 ## **Learning Resources**

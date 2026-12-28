@@ -194,6 +194,28 @@ clusters:
 3. **Use SDS for Certificate Rotation**: Never bake TLS certificates into containers; use SDS to rotate keys automatically.
 4. **Secure the Admin Port**: Never expose port `9901` to public traffic; bind it strictly to `127.0.0.1` or protect it behind firewall policies.
 
+
+## **8. Hidden, Rare & Envoy Admin API Commands**
+
+Envoy exposes a goldmine on its local admin port (`15000` in Istio, `9901` standalone — never expose publicly!).
+
+```bash
+# confirm LIVE state + active config acceptance
+curl -s http://127.0.0.1:15000/ready
+# catch unhealthy/ejected upstream endpoints immediately
+curl -s http://127.0.0.1:15000/clusters | grep -E 'health_flags|cx_connect_fail|pending'
+# inspect circuit-breaker overflows, retries & 5xx counters directly
+curl -s http://127.0.0.1:15000/stats/prometheus | grep -E 'upstream_rq_5xx|overflow|timeout'
+# dump exact effective xDS configuration including live EDS endpoints
+curl -s http://127.0.0.1:15000/config_dump?include_eds | jq '.configs[0]'
+# turn on debug logging for HTTP filter ONLY without restarting Envoy!
+curl -s -X POST "http://127.0.0.1:15000/logging?http=debug"
+# ALWAYS reset log level back to info immediately after capture
+curl -s -X POST "http://127.0.0.1:15000/logging?level=info"
+# test graceful connection draining locally
+curl -s -X POST http://127.0.0.1:15000/drain_listeners?graceful
+```
+
 ---
 
 ## **Learning Resources**

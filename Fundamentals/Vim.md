@@ -150,6 +150,36 @@ set clipboard=unnamedplus   " yank → system clipboard
 
 `vi` = the POSIX original (on every rescue disk). `vim` = vi-improved, the standard. `nvim` (Neovim) = modern fork: Lua config, built-in LSP, async. On servers it's `vi`/`vim` that matters — everything else is local dev preference.
 
+
+## **12. Hidden, Rare & Power-User Vim Commands**
+
+Time-savers you rarely remember until you are SSH'd into a bare production box editing a 2,000-line config file.
+
+```vim
+" save a read-only file with sudo when you forgot sudo vim!
+:w !sudo tee % >/dev/null
+" pipe the entire buffer through jq to pretty-print JSON (works with yq too)
+:%!jq .
+:g/DEBUG/d  " global delete — remove every line matching DEBUG
+:v/^#/d  " inverse global — keep ONLY commented lines
+" append every TODO line into register a (use "ap to paste them all)
+:g/TODO/y A
+" diff two open splits side-by-side (run in both windows; :diffoff to exit)
+:diffthis
+:norm! @a  " replay macro recorded in register a across a visual selection
+:sort u  " sort lines and remove duplicates in place
+:retab  " convert tabs to spaces using current expandtab/tabstop settings
+" reveal hidden trailing spaces, tabs (^I), and EOL characters ($)
+:set list
+" time-travel undo — revert buffer to how it looked 10 minutes ago!
+:earlier 10m
+" copy Vim's error/message history into the system clipboard
+:redir @+ | messages | redir END
+" increment or decrement the next number on the line (works with counts: 10 Ctrl-a)
+Ctrl-a / Ctrl-x
+gUiw / guiw  " uppercase / lowercase the entire inner word under the cursor
+```
+
 ---
 
 ## **Learning Resources**

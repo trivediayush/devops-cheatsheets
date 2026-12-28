@@ -207,6 +207,27 @@ Pod Running but broken?
 └── Slow           → throttled? cpu.stat → resource limits / noisy neighbor
 ```
 
+
+## **8. Hidden, Rare & Production Rescue Commands**
+
+```bash
+# Cluster-wide risk & resource audits
+# list every pod running WITHOUT memory limits (OOM neighbor risk)
+kubectl get pods -A -o json | jq -r '.items[] | select(.spec.containers[] | (.resources.limits.memory // "") == "") | "\(.metadata.namespace)/\(.metadata.name)"' | sort -u
+# find overly strict PodDisruptionBudgets blocking upgrades/drains
+kubectl get pdb -A
+# list every pod scheduled on a suspect node
+kubectl get pods -A --field-selector=spec.nodeName=<node> -o wide
+# inspect exact pod template of a historical ReplicaSet before rollback
+kubectl rollout history deploy/api --revision=4
+# roll straight back to a known-good revision
+kubectl rollout undo deploy/api --to-revision=4
+# live cluster-wide warning firehose during active outages
+kubectl get events -A --sort-by='.lastTimestamp' -w | grep -E 'Warning|Failed|OOM|Evicted'
+# inspect nr_throttled & throttled_usec (silent CFS CPU throttling!)
+kubectl exec -it <pod> -- cat /sys/fs/cgroup/cpu.stat
+```
+
 ---
 
 ## **Learning Resources**

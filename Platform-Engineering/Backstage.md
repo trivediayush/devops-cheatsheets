@@ -348,3 +348,21 @@ docker build -f packages/backend/Dockerfile -t registry.acme.internal/backstage:
 | **Low developer adoption** | Catalog only shows links; doesn't save devs time | Ship high-leverage Scaffolder templates + live K8s/Argo/SLO scorecards |
 | **GitHub API rate limits (403)** | Using a personal PAT instead of GitHub App | Configure a **GitHub App** integration (5,000–15,000 req/hr per installation) |
 | **Upgrade pain across plugins** | Heavy custom forks of core plugins | Stick to standard extension points and run `versions:bump` monthly |
+
+
+## **10. Hidden, Rare & Backstage CLI / TechDocs Commands**
+
+```bash
+# run tests ONLY for changed Backstage packages (fast CI)
+yarn backstage-cli repo test --since origin/main
+# align all @backstage/* package versions cleanly during upgrades
+yarn backstage-cli versions:bump --release next
+# catch catalog/plugin TypeScript mismatches across monorepo
+yarn tsc --noEmit
+# build TechDocs locally without Docker daemon in CI runners
+npx @techdocs/cli generate --source-dir . --output-dir ./site --no-docker
+# live-preview MkDocs TechDocs site locally before merging
+npx @techdocs/cli serve
+# audit catalog ingestion directly via REST API
+curl -s "$BACKSTAGE_URL/api/catalog/entities?filter=kind=Component" | jq '.[].metadata.name'
+```

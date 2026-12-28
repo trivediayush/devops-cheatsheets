@@ -230,6 +230,24 @@ const wt = db.serverStatus().wiredTiger.cache;
 - **Default `mongod` exposed without auth**: Always enable `security.authorization: enabled`, keyfile/x.509 internal auth, and TLS (`net.tls.mode: requireTLS`).
 - **Connection pool exhaustion**: Never open a new `MongoClient` per HTTP request — instantiate a single pooled client per process (default `maxPoolSize: 100`).
 
+
+## **Hidden, Rare & MongoDB Forensics Commands**
+
+```bash
+# Live query killers, replication lag & disk profiling
+# spot runaway queries holding locks > 5 seconds
+mongosh --eval 'db.currentOp({"active": true, "secs_running": {"$gt": 5}})'
+# check exact replication lag in seconds per secondary node
+mongosh --eval 'rs.printSecondaryReplicationInfo()'
+# catch COLLSCAN vs IXSCAN & totalDocsExamined waste
+mongosh --eval 'db.orders.find({status:"open"}).explain("executionStats").executionStats'
+# live ops/sec, dirty cache %, faults & queue depth
+mongostat --rowcount 10 1
+mongotop 2  # rank collections consuming the most read/write time right now
+# consistent hot replica-set backup stream including oplog slice
+mongodump --oplog --gzip --archive=mongo.gz
+```
+
 ---
 
 ## Learning Resources

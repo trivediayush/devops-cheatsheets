@@ -176,6 +176,28 @@ docker run -d \
   app:1.0
 ```
 
+
+## **9. Hidden, Rare & Container Forensics Commands**
+
+```bash
+# Catch silent OOM kills, filesystem drift & live limit tweaks
+# spot containers killed silently by cgroup OOM (Exit 137)
+docker inspect -f '{{.Name}} OOMKilled={{.State.OOMKilled}} Exit={{.State.ExitCode}}' $(docker ps -aq)
+# list every file Added (A), Changed (C), or Deleted (D) in writable layer
+docker diff <container>
+# stream real-time crash & OOM events
+docker events --filter event=die --filter event=oom --since 1h
+# adjust CPU/RAM limits LIVE without restarting the container
+docker update --cpus="1.5" --memory="1g" --memory-swap="1g" <container>
+# pinpoint exact images, volumes, and build cache eating disk
+docker system df -v
+# peek inside image archive layers (preserves history/tags)
+docker save app:1.0 | tar -t | head -30
+dive app:1.0  # interactive layer-by-layer wasted-space & bloat analyzer
+# attach full networking Swiss-army container to any distroless pod/container
+docker run --rm --net=container:<target> nicolaka/netshoot ss -tulpn
+```
+
 ---
 
 ## **Learning Resources**

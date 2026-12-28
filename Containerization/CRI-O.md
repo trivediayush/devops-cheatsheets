@@ -159,6 +159,26 @@ nodeRegistration:
   sudo crictl rmi --prune
   ```
 
+
+## **7. Hidden, Rare & CRI-O / `crictl` Rescue Commands**
+
+```bash
+# find exited containers directly when kubelet or API server is down
+sudo crictl ps -a --state Exited
+# inspect raw Pod sandbox IP and namespace layout
+sudo crictl inspectp <pod-id> | jq '.status.network.ip, .info.runtimeSpec.linux.namespaces'
+# read crashed container logs straight from disk without apiserver
+sudo crictl logs --previous <container-id>
+# quick node-local CPU/memory usage table per container
+sudo crictl stats -o table
+# remove unused images immediately during DiskPressure emergencies
+sudo crictl rmi --prune
+# print effective merged CRI-O configuration (including drop-ins)
+sudo crio status config
+# show ONLY settings customized from upstream defaults
+sudo crio config --default | diff -u - /etc/crio/crio.conf
+```
+
 ---
 
 ## **Learning Resources**

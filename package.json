@@ -1,33 +1,46 @@
 {
-  "name": "devops-cheatsheet",
-  "version": "1.0.0",
-  "description": "Open-source DevOps, SRE and platform engineering cheatsheets.",
+  "name": "react-example",
   "private": true,
-  "type": "commonjs",
-  "allowScripts": {
-    "esbuild": true
-  },
+  "version": "0.0.0",
+  "type": "module",
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "vitepress dev --host 0.0.0.0 --port 3000",
-    "build": "vitepress build",
-    "preview": "vitepress preview --host 0.0.0.0 --port 3000",
+    "dev": "node scripts/dev.mjs",
+    "build": "vitepress build && rm -rf dist && cp -r .vitepress/dist dist",
+    "preview": "vitepress preview",
     "check:links": "node scripts/check-links.mjs",
-    "check": "npm run check:links && npm run build",
     "test": "node --test .vitepress/theme/utils/*.test.mjs && node scripts/check-links.mjs",
-    "lint": "node scripts/check-links.mjs",
-    "clean": "rm -rf .vitepress/dist .vitepress/cache"
+    "clean": "rm -rf dist .vitepress/dist .vitepress/cache",
+    "lint": "node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
     "@vercel/analytics": "^2.0.1",
-    "botid": "^1.5.15"
+    "@vitejs/plugin-react": "^6.1.1",
+    "botid": "^1.5.17",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "vitepress": "^1.6.4"
   },
   "devDependencies": {
-    "vitepress": "^1.6.4"
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.28.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
   }
 }

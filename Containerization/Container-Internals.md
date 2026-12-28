@@ -854,6 +854,33 @@ cat memory.pressure
 cat io.pressure
 ```
 
+
+## **11. Hidden, Rare & Low-Level Runtime Commands**
+
+```bash
+# Direct containerd (ctr) & OCI runtime (runc) inspection
+# list raw Kubernetes containers directly in containerd
+sudo ctr -n k8s.io containers list
+# read raw cgroup CPU, memory, and I/O counters from containerd
+sudo ctr -n k8s.io tasks metrics <container-id>
+# inspect overlayfs snapshot storage per container
+sudo ctr -n k8s.io snapshots usage
+sudo runc list  # list every low-level OCI container tracked by runc
+# print exact PID, bundle path, status & annotations
+sudo runc state <container-id>
+# stream raw cgroup v2 stats & OOM notifications
+sudo runc events --stats <container-id>
+
+# Cgroup v2 & filesystem boundary checks
+systemd-cgls --no-pager  # draw full host cgroup hierarchy tree
+# check high/max/oom/oom_kill counters directly from kernel
+cat /sys/fs/cgroup/memory.events
+# print inode IDs of every namespace (same inode = shared namespace!)
+ls -l /proc/<pid>/ns/
+# inspect exact lowerdir/upperdir/workdir mounts backing containers
+findmnt -t overlay
+```
+
 ---
 
 ## **Learning Resources**

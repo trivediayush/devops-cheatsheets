@@ -206,3 +206,17 @@ kubectl describe workload jobset-llama-posttrain-run-42-abc12 -n ml-training
 1. **Always enable `waitForPodsReady` in Kueue**: Without `waitForPodsReady`, a JobSet with 1 broken GPU node can occupy 31 healthy GPUs while the 32nd pod sits in `ImagePullBackOff`. Enable `waitForPodsReady.timeout: 10m` so Kueue automatically evicts and requeues stalled jobs.
 2. **Combine Kueue with NVIDIA Node Problem Detector / DCGM XID health checks**: Auto-taint nodes hitting fatal ECC/NVLink errors (`Xid 48`, `Xid 74`, `Xid 79`) so gang-scheduled jobs never land on degraded GPUs.
 3. **Checkpoint frequency dictates preemption tolerance**: Only enable `reclaimWithinCohort` preemption on training queues that save async checkpoints (e.g., PyTorch DCP / TorchSnapshot) to NVMe/S3 every 15–30 minutes.
+
+
+## **6. Hidden, Rare & Kueue / DRA CLI Diagnostics**
+
+```bash
+# audit GPU quota borrowing, pending queue depth & admitted workloads
+kubectl get clusterqueues,localqueues,workloads -A -o wide
+# see EXACT quota/flavor reason a training job stays pending
+kubectl describe workload <name> -n <ns>
+# inspect Kubernetes Dynamic Resource Allocation (DRA) GPU devices
+kubectl get resourceslices,resourceclaims,resourceclaimtemplates -A
+# verify driver-advertised GPU UUIDs, VRAM & topology attributes
+kubectl describe resourceslice <node-slice>
+```

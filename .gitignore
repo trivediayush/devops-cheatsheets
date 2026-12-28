@@ -1,10 +1,11 @@
 node_modules/
 build/
 dist/
-.vitepress/dist/
-.vitepress/cache/
 coverage/
 .DS_Store
 *.log
 .env*
 !.env.example
+.vitepress/dist/
+.vitepress/cache/
+.playwright-cli/

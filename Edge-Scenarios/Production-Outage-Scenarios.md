@@ -214,6 +214,25 @@ ping -M do -s 1392 -c 3 <target-ip>   # Succeeds -> MTU is ~1420!
 - Allow **ICMP Type 3 Code 4** across internal VPCs/firewalls.
 - Configure **TCP MSS Clamping** (`iptables -t mangle -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu`) and lower CNI/WireGuard interface MTU (`1420`).
 
+
+## **Hidden, Rare & War-Room One-Liners**
+
+```bash
+# Emergency read-only system triage in 10 seconds
+# check load, RAM, disk bytes AND inode exhaustion (df -ih!)
+uptime; free -h; df -hT; df -ih
+# spot silent conntrack table full or ephemeral port exhaustion
+sysctl -a 2>/dev/null | grep -E 'conntrack_(count|max)|local_port_range'
+# instantly reveal which process owns thousands of open TCP connections
+lsof -nP -iTCP -sTCP:ESTABLISHED | awk '{print $1}' | sort | uniq -c | sort -rn | head
+# inspect firewall drop rules WITH exact packet/byte hit counters
+sudo iptables-save -c | grep -E 'DROP|REJECT' | head -20
+# inspect modern nftables rules when iptables-save looks empty
+sudo nft list ruleset
+# check why a node suddenly rebooted last night
+sudo journalctl -k -b -1 | tail -50
+```
+
 ---
 
 ## **Practice & Related Playbooks**

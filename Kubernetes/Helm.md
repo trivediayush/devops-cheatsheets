@@ -157,6 +157,27 @@ dependencies:
 3. **Pin Subchart Versions**: Always define explicit semantic versions in `dependencies` of `Chart.yaml`.
 4. **Prefer OCI Registries**: Store container images and Helm charts together in the same secure, audited registry.
 
+
+## **8. Hidden, Rare & Helm Forensics Commands**
+
+```bash
+# print the EXACT YAML Helm actually applied to the cluster
+helm get manifest my-rel -n prod
+# inspect pre/post-upgrade hook Jobs causing stuck installs
+helm get hooks my-rel -n prod
+# reveal merged default + user values (including hidden defaults)
+helm get values my-rel --all -n prod
+# render a single template file with full debug errors
+helm template my-rel ./chart --show-only templates/deployment.yaml --debug
+# auto-rollback automatically if Deployment or hook Job fails
+helm upgrade --install my-rel ./chart --atomic --wait-for-jobs --timeout 5m
+# see live status of every owned resource in one table
+helm status my-rel --show-resources
+# roll back to previous revision and prune broken new resources
+helm rollback my-rel 0 --cleanup-on-fail
+helm env  # show exact cache, config & repository paths Helm uses
+```
+
 ---
 
 ## **Learning Resources**

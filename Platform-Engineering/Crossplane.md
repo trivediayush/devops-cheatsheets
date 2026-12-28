@@ -291,3 +291,21 @@ kubectl patch instance.rds.aws.upbound.io <name> --type=merge -p '{"metadata":{"
 | **`CannotResolveResourceReferences`** | Referenced SubnetGroup / SecurityGroup not Ready yet | Check `crossplane beta trace` for the upstream failing dependency |
 | **Cloud API RateLimitExceeded** | Too many MRs polling too fast | Tune `--poll-interval=10m` and `--max-reconcile-rate=10` in `DeploymentRuntimeConfig` |
 | **Claim stuck Terminating** | Cloud delete blocked (e.g. non-empty S3 bucket or deletion protection) | Clear cloud blocker or switch `deletionPolicy: Orphan` |
+
+
+## **8. Hidden, Rare & Crossplane Composition Debug Commands**
+
+```bash
+# draw the full dependency tree: Claim → XR → Managed Resources + errors
+crossplane beta trace my-db -n team-a
+# test Composition rendering locally in 1s with zero cluster!
+crossplane beta render xr.yaml composition.yaml functions.yaml
+# validate rendered resources offline against XRD/Provider schemas
+crossplane beta validate schemas/ rendered.yaml
+# list EVERY cloud resource reconciled by Crossplane across providers
+kubectl get managed
+# verify every XRD is ESTABLISHED=True and OFFERED=True
+kubectl get compositeresourcedefinitions.apiextensions.crossplane.io
+# pause drift reconciliation safely during cloud maintenance
+kubectl annotate <managed-resource> crossplane.io/paused="true"
+```

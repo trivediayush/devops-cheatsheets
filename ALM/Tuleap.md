@@ -176,6 +176,25 @@ tuleap queue-task-worker                    # Process background jobs
 #   /var/lib/mysql   → database (separate volume)
 ```
 
+
+## **9. Hidden, Rare & Tuleap Admin & API Commands**
+
+```bash
+# Paginated REST API query with exact total-count header
+curl -sI -H "X-Auth-AccessKey: $TULEAP_KEY" "https://tuleap.internal/api/projects?limit=50&offset=0" \
+# discover total records before looping offsets
+  | grep -i 'x-pagination-size'
+
+# Server-side config, upgrades & log diagnostics
+# regenerate Nginx config safely after domain/TLS updates
+sudo tuleap-cfg site-deploy:nginx
+# inspect all Tuleap-managed background workers & services
+sudo tuleap-cfg systemctl status
+# preview pending database migrations without executing them
+sudo /usr/lib/forgeupgrade/bin/forgeupgrade --config=/etc/tuleap/forgeupgrade/config.ini check-update
+sudo journalctl -u tuleap-worker --since "1h ago" # inspect async Git/tracker notification worker failures
+```
+
 ---
 
 ## **Learning Resources**

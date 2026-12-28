@@ -149,6 +149,20 @@ Stay on shared when:           Move to VPS/cloud when:
 curl -I https://example.com        # now hits the NEW server
 ```
 
+
+## **7. Hidden, Rare & Server Utility Commands**
+
+```bash
+caddy fmt --overwrite Caddyfile && caddy validate # auto-format and validate Caddy config before reload
+# inspect compiled JSON config generated from a Caddyfile
+caddy adapt --config Caddyfile --pretty
+# dry-run force logrotate to verify postrotate reload scripts
+sudo logrotate -df /etc/logrotate.d/app
+ss -s  # compact kernel summary of total TCP/UDP/TIME_WAIT/orphan sockets
+# verify domain lock, nameservers & registrar expiration date
+whois example.com | grep -iE 'registrar|expiry|name server|status'
+```
+
 ---
 
 ## **Learning Resources**

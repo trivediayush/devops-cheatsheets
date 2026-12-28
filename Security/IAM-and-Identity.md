@@ -160,6 +160,22 @@ Practical stack: IdP (Okta/Entra) → device trust (MDM) → context-aware polic
 * **SCIM deprovisioning gaps** = orphaned accounts — the #1 audit finding.
 * **SSO as single point of failure** — break-glass accounts bypassing IdP for emergencies.
 
+
+## **10. Hidden, Rare & Certificate, SSH & Identity Commands**
+
+```bash
+# inspect signed SSH certificate validity window, principals & CA key
+ssh-keygen -Lf ~/.ssh/id_ed25519-cert.pub
+# print the FINAL resolved SSH config for a host (debug ~/.ssh/config)
+ssh -G prod.internal | grep -iE '^(user|hostname|port|identityfile|proxyjump) '
+# inspect Java truststore certs, aliases & expiry dates
+keytool -list -v -keystore truststore.jks
+# modern human-readable TLS certificate & chain inspector
+step crypto inspect https://api.example.com
+# audit MFA status, stale access keys & last login across every IAM user
+aws iam generate-credential-report && aws iam get-credential-report --query Content --output text | base64 -d
+```
+
 ---
 
 ## **Learning Resources**

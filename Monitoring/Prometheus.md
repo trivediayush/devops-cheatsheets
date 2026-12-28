@@ -288,6 +288,29 @@ spec:
 3. **Use Recording Rules for Dashboards**: Precompute heavy aggregations to reduce Grafana query load.
 4. **Set Scrape Timeouts**: Always ensure `scrape_timeout <= scrape_interval` (default timeout is usually 10s for a 15s interval).
 
+
+## **10. Hidden, Rare & `promtool` / TSDB Cardinality Commands**
+
+```bash
+# Hunt down cardinality bombs BEFORE Prometheus OOMs!
+# report top 10 highest-cardinality metric names & label pairs
+promtool tsdb analyze /prometheus
+# list all TSDB block ULIDs, time ranges & compaction levels
+promtool tsdb list /prometheus
+# validate PromQL syntax, labels & duplicate rule names in CI
+promtool check rules alerts.yml
+# unit-test alert firing/resolution with synthetic time series!
+promtool test rules alerts.test.yml
+# inspect top 10 series-count offenders LIVE via HTTP API
+curl -s http://localhost:9090/api/v1/status/tsdb | jq '.data.seriesCountByMetricName[:10]'
+# hot-reload config/rules (requires --web.enable-lifecycle)
+curl -X POST http://localhost:9090/-/reload
+# list firing alerts straight from terminal
+amtool alert query --alertmanager.url=http://localhost:9093
+# silence an alert cleanly during maintenance without opening UI
+amtool silence add alertname="DiskFull" instance="node-3:9100" --duration=2h --comment="expanding volume"
+```
+
 ---
 
 ## **Learning Resources**

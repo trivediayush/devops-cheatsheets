@@ -169,3 +169,15 @@ avg_over_time(ai_eval_faithfulness_score{env="prod"}[1h]) < 0.85
 1. **Sample traces, never sample metrics**: Capturing full prompt/completion payloads for 100% of traffic balloons trace storage costs. Record **100% of `gen_ai.*` metrics**, and use **OTel tail-sampling** to keep **100% of errors/slow traces (>5s) + 5% of healthy traces**.
 2. **Separate Judge model from Production model**: Using the same model family to grade its own outputs introduces self-preference bias. Pin a deterministic temperature-0 judge model version and calibrate it against 100 human-labeled golden examples.
 3. **Track `cache_read_input_tokens` explicitly**: A single accidental dynamic timestamp at the top of a system prompt silently destroys 90% of prefix-cache savings. Alert if `cache_hit_ratio` drops below baseline after a deploy.
+
+
+## **7. Hidden, Rare & Eval & Trace CLI Commands**
+
+```bash
+# run deterministic prompt/model regression evals in CI without cache
+npx promptfoo eval -c promptfooconfig.yaml --no-cache
+# fail builds cleanly when pass rate or latency SLA regresses
+npx promptfoo eval --output results.json && jq '.results.stats' results.json
+# mirror model weights reproducibly into shared PVCs / air-gap caches
+huggingface-cli download meta-llama/Llama-3.1-8B-Instruct --local-dir /models/llama --local-dir-use-symlinks False
+```

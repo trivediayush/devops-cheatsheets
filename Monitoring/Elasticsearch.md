@@ -130,3 +130,22 @@ curl -X POST localhost:9200/_snapshot/s3_repo/snap-1/_restore
 | Heap pressure or circuit breaker errors | Too many shards, large aggregations, fielddata on `text` fields |
 | Unassigned shards | Allocation explain, node attributes, replica count above node count |
 | Mapping conflicts | Use an explicit mapping or index template instead of dynamic mapping |
+
+
+## **10. Hidden, Rare & Elasticsearch Forensics APIs**
+
+```bash
+# Diagnose RED/YELLOW clusters in 3 seconds
+# list ONLY unassigned/initializing shards and the exact reason
+curl -s "localhost:9200/_cat/shards?v&h=index,shard,prirep,state,unassigned.reason" | grep -v STARTED
+# ask Elasticsearch to explain WHY the first unassigned shard won't place
+curl -s "localhost:9200/_cluster/allocation/explain?pretty"
+# spot saturated write/search queues causing 429 rejections
+curl -s "localhost:9200/_cat/thread_pool/write,search?v&h=node_name,name,active,queue,rejected"
+# catch runaway expensive search queries pinning cluster CPU
+curl -s "localhost:9200/_tasks?detailed=true&actions=*search*" | jq '.nodes[].tasks'
+# check disk watermark usage & shard balance across every data node
+curl -s "localhost:9200/_cat/allocation?v"
+# inspect segment bloat before deciding on forcemerge
+curl -s "localhost:9200/_cat/segments/logs-*?v" | head -25
+```

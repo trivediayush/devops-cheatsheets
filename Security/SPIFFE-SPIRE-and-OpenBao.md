@@ -166,3 +166,21 @@ bao lease revoke -prefix database/creds/payments-rw
 2. **Short JWT-SVID TTLs (`5m–15m`) + strict `bound_audiences`**: Never accept broad wildcard audiences (`aud`) in OpenBao or AWS STS — bind every trust policy to a specific audience URI to prevent cross-service JWT replay attacks.
 3. **Never expose `spire-agent.sock` to hostPath-privileged pods**: Use the official **`spiffe-csi-driver`** (`readOnly: true`) instead of mounting `/run/spire/sockets` via `hostPath`, so Pod Security Standards (`restricted`) remain enforced cluster-wide.
 4. **Plan Trust Domain Federation early**: Pick immutable, environment-scoped trust domains (`prod.acme.io`, `staging.acme.io`) before issuing SVIDs — changing a SPIFFE trust domain later requires rotating every downstream RBAC & mTLS trust bundle.
+
+
+## **6. Hidden, Rare & SPIRE / OpenBao CLI Commands**
+
+```bash
+# list every attested node agent & attestation expiration
+spire-server agent list
+# inspect exact selector rules granting a workload identity
+spire-server entry show -spiffeID spiffe://prod.internal/ns/api/sa/web
+# fetch live short-lived X.509 SVID & trust bundle from workload API
+spire-agent api fetch x509 -socketPath /run/spire/sockets/agent.sock
+# fetch short-lived JWT-SVID to verify OIDC federation claims
+spire-agent api fetch jwt -audience api.internal
+# OpenBao drop-in CLI health & Raft quorum verification
+bao status && bao operator raft list-peers
+# inspect secret versions, deletion flags & custom metadata
+bao kv metadata get secret/app
+```

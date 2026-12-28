@@ -336,6 +336,40 @@ aws ce get-cost-and-usage --time-period Start=2026-10-01,End=2026-11-01 \
 * ✅ Tag taxonomy enforced via SCPs/OPA — no tags = no cost allocation = no accountability
 * ✅ Budget alerts at 80%/100% + anomaly detection — find the leak before finance does
 
+
+## **13. Hidden, Rare & AWS CLI Power Commands**
+
+Commands that decode cryptic IAM denials, replace SSH bastions completely, and unblock stuck VPC deletes.
+
+```bash
+# IAM & authorization forensics
+# decode encrypted EC2/IAM AccessDenied messages into exact missing actions
+aws sts decode-authorization-message --encoded-message "<blob>" --query DecodedMessage --output text | jq .
+aws iam simulate-principal-policy --policy-source-arn arn:aws:iam::123456789012:role/app \
+# dry-run test whether a role is allowed an action BEFORE deploying
+  --action-names s3:GetObject --resource-arns arn:aws:s3:::my-bucket/*
+# dump every IAM user, group, role, and inline/managed policy in one call
+aws iam get-account-authorization-details > iam-audit.json
+
+# SSH-less port-forwarding & stuck VPC/SG cleanup
+aws ssm start-session --target i-0abc123 --document-name AWS-StartPortForwardingSessionToRemoteHost \
+# tunnel private RDS through a private EC2 via SSM — zero SSH/bastion/open port 22!
+  --parameters '{"host":["db.internal"],"portNumber":["5432"],"localPortNumber":["5432"]}'
+aws ec2 describe-network-interfaces --filters Name=group-id,Values=sg-0123456789 \
+# find the EXACT hidden ENI blocking Security Group or subnet deletion
+  --query 'NetworkInterfaces[].[NetworkInterfaceId,Status,Description,Attachment.InstanceId]' --output table
+
+# Logs, DNS, S3 versioning & CloudTrail blame
+# stream CloudWatch logs natively in your terminal
+aws logs tail /aws/eks/prod/cluster --follow --since 15m --filter-pattern "ERROR"
+# verify Route 53 routing policy resolution without waiting on DNS TTLs
+aws route53 test-dns-answer --hosted-zone-id Z123 --record-name api.example.com --record-type A
+# inspect delete markers & hidden old versions blocking bucket deletion
+aws s3api list-object-versions --bucket my-bucket --max-items 20
+# find WHO changed a security group, IAM policy, or instance in seconds
+aws cloudtrail lookup-events --lookup-attributes AttributeKey=ResourceName,AttributeValue=sg-012345 --max-results 10
+```
+
 ---
 
 ## **Learning Resources**

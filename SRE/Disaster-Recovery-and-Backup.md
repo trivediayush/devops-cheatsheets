@@ -159,3 +159,23 @@ aws rds failover-global-cluster \
 2. **Region Evacuation Drill** — Shift 10% → 100% of live traffic out of Primary Region for 30 minutes using Route 53 / Global Accelerator; verify latency, auth tokens, webhooks, and external partner IP allowlists.
 3. **Break-Glass Credential Test** — Verify engineers can access DR console/clusters even if Okta SSO or the primary AWS region's STS endpoint is degraded.
 4. **Update Runbook with Observed Timings** — Document real observed RTO (e.g., *"Aurora promotion took 62s; Karpenter scaled 40 nodes in 3m15s"*).
+
+
+## **8. Hidden, Rare & Backup Verification Commands**
+
+```bash
+# Velero — surgical cross-namespace restores & dry checks
+# snapshot namespace synchronously before risky upgrades
+velero backup create prod-pre-upgrade --include-namespaces prod --wait
+velero backup describe prod-pre-upgrade --details # inspect exact warnings, errors & volume snapshot counts
+# test restoring into an isolated namespace WITHOUT touching prod!
+velero restore create --from-backup prod-pre-upgrade --namespace-mappings prod:prod-restore-drill
+
+# Restic & Rclone — integrity verification & dry-run safety
+# probabilistically verify backup repository blobs aren't silently corrupt
+restic check --read-data-subset=10%
+# preview backup retention deletions before reclaiming storage
+restic forget --keep-daily 7 --keep-weekly 4 --prune --dry-run
+# verify byte-level sync plan without deleting or overwriting anything
+rclone sync ./backups s3:dr-bucket/backups --dry-run --checksum
+```

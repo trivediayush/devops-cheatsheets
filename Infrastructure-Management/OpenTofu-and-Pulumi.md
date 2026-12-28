@@ -227,3 +227,28 @@ pulumi import aws:s3/bucketV2:BucketV2 legacy my-existing-bucket
 - **Enable S3 Native Locking (`use_lockfile = true`)** in OpenTofu 1.10+ / Terraform 1.10+ to retire legacy DynamoDB lock tables.
 - **Schedule daily drift detection** (`tofu plan -detailed-exitcode` — exit code `2` alerts Slack/PagerDuty on out-of-band console changes).
 - **Pin exact module & provider versions** (`.terraform.lock.hcl` committed to Git) and scan with `trivy config` / `checkov` on every PR.
+
+
+## **6. Hidden, Rare & OpenTofu / Pulumi Commands**
+
+```bash
+# OpenTofu & Terragrunt hidden gems
+# run native HCL integration/mock tests for a single file
+tofu test -filter=tests/vpc.tftest.hcl
+# wait up to 5 minutes for concurrent CI lock release instead of failing
+tofu apply -lock-timeout=5m
+# visualize multi-module execution order
+terragrunt run-all graph-dependencies | dot -Tpng > deps.png
+# enforce canonical HCL formatting across every module in CI
+terragrunt hclfmt --terragrunt-check
+
+# Pulumi state & drift forensics
+# fail CI immediately if anyone edited cloud resources by hand
+pulumi refresh --expect-no-changes
+# export full checkpoint graph (keep encrypted/deleted after debugging!)
+pulumi stack export --show-secrets > stack.json
+# drop orphaned resource from state without touching cloud
+pulumi state delete 'urn:pulumi:...' --target-dependents
+# show property-level diff including read-only data lookups
+pulumi preview --diff --show-reads
+```

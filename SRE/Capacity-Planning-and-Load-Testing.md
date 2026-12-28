@@ -176,3 +176,24 @@ When scaling pods from 10 → 100 during a load test, what actually breaks first
 - **Weekly:** Review saturation dashboards (CPU, RAM, DB connections, disk growth, Kafka consumer lag, IP exhaustion in VPC subnets).
 - **Monthly:** Run automated peak-scale k6 test in staging; compare p95/p99 latency and cost-per-million-requests against last month's baseline.
 - **Before Major Events (Launches / Black Friday):** Run a `2x` projected peak load test 3 weeks early, verify cloud account quotas (EC2 vCPU, EIPs, ALB targets, EKS IPs), and pre-warm ALBs/autoscalers.
+
+
+## **6. Hidden, Rare & Host/Network Benchmarking Commands**
+
+```bash
+# HTTP load testing (minimal overhead CLI tools)
+# print parsed VUs, duration, stages & thresholds before running
+k6 inspect script.js
+# run load test with explicit tail-latency percentiles
+k6 run --vus 50 --duration 2m --summary-trend-stats="avg,p(95),p(99),max" script.js
+# constant-rate open-loop load test (avoids coordinated omission!)
+echo "GET https://api.example.com/health" | vegeta attack -rate=200/s -duration=30s | vegeta report
+# quick Go HTTP benchmark with per-worker rate limit
+hey -n 5000 -c 50 -q 10 https://api.example.com/
+
+# Raw storage IOPS & network throughput limits
+# measure true disk 4K random read IOPS bypassing Linux page cache
+fio --name=randread --ioengine=libaio --direct=1 --bs=4k --iodepth=32 --size=1G --rw=randread --runtime=20 --group_reporting
+# measure actual cross-AZ / cross-node TCP bandwidth (4 parallel streams)
+iperf3 -s -D && iperf3 -c <target-ip> -P 4 -t 15
+```

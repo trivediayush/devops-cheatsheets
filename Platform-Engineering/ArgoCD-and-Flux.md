@@ -309,3 +309,23 @@ flux logs --all-namespaces --level=error --follow
 | **Secrets committed to Git** | Putting raw K8s Secrets in GitOps repo | Use **External Secrets Operator** (ESO) or **SOPS + KMS** (native in Flux) |
 | **App-of-Apps blast radius** | Root app deleting everything if Git branch is misconfigured | Set `allowEmpty: false`, enable branch protection, use `AppProject` RBAC |
 | **Argo repo-server OOM / slow syncs** | Massive monorepo with hundreds of Helm renders | Split repos or push pre-rendered OCI artifacts; scale `argocd-repo-server` replicas |
+
+
+## **7. Hidden, Rare & Platform GitOps Commands**
+
+```bash
+# full resource replacement when immutable fields change (use carefully!)
+argocd app sync my-app --replace --force --prune
+# inspect active sync freeze / maintenance windows
+argocd proj windows list my-project
+# audit registered clusters, versions & connection health
+argocd cluster list
+# gate CI pipelines on true Argo health, not just apply success
+argocd app wait my-app --health --sync --timeout 180
+# verify cluster meets Flux prerequisites before bootstrapping
+flux check --pre
+# export live GitRepository manifests back to Git
+flux export source git --all > git-sources.yaml
+# instantly show ONLY failing Flux reconciliations across all namespaces
+flux get all -A --status-selector ready=false
+```

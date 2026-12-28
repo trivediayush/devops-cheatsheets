@@ -318,6 +318,44 @@ json.Unmarshal(body, &pod)
 * **`range` over channels** — `for v := range ch` blocks until `close(ch)`; forgetting close = deadlock.
 * **Goroutine leak** — `go f()` with no way to cancel/drain = leak. Pass context, respect `ctx.Done()`.
 
+
+## **13. Hidden, Rare & Production Go Diagnostic Commands**
+
+Commands used to catch data races, shrink container binaries, diagnose GC pauses, and trace transitive module bloat.
+
+```bash
+# Hardened static builds & supply-chain checks
+# reproducible, stripped, static binary for scratch/distroless images
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags='-s -w -buildid=' -o app .
+# call-graph vulnerability scan (reports only reachable CVEs!)
+govulncheck ./...
+# dump embedded Go version, module deps, build tags & VCS revision
+go version -m ./app
+
+# Deep dependency & test forensics
+# explain the exact import chain pulling in a transitive module
+go mod why -m golang.org/x/net
+# list only direct/indirect modules that have newer versions
+go list -m -u all | grep '\['
+# bypass test cache, randomize order, catch data races
+go test -race -count=1 -shuffle=on -run TestFoo ./...
+go test -fuzz=FuzzParse -fuzztime=30s ./pkg/parse # run native Go coverage-guided fuzzing for 30s
+
+# Runtime profiling & zero-recompile debugging
+# emit live garbage-collector pause & heap stats to stderr
+GODEBUG=gctrace=1 ./app
+# print ALL goroutine stacks on crash (not just the faulting one)
+GOTRACEBACK=all ./app
+# live interactive flamegraph & allocation view
+go tool pprof -http=:8080 http://127.0.0.1:6060/debug/pprof/heap
+# pinpoint cumulative allocations driving GC pressure
+go tool pprof -alloc_space -top mem.pprof
+# visualize goroutine scheduling latency, syscalls & STW pauses
+go tool trace trace.out
+# browse exact struct fields/docs offline in terminal
+go doc -all net/http.Transport
+```
+
 ---
 
 ## **Learning Resources**

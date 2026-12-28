@@ -99,3 +99,95 @@ test('matches git and Git command queries to Version Control & GitOps', () => {
   }
 })
 
+test('matches hidden and rare power-user commands across all 21 tracks', () => {
+  const rareChecks = [
+    ['nsenter', 'Fundamentals'],
+    ['govulncheck', 'Programming'],
+    ['range-diff', 'Version Control & GitOps'],
+    ['zizmor', 'CI/CD Automation'],
+    ['crictl', 'Containers & Images'],
+    ['etcdctl', 'Kubernetes'],
+    ['cmctl', 'Platform Engineering'],
+    ['replace-provider', 'Infrastructure as Code'],
+    ['ipcalc', 'Cloud'],
+    ['config_dump', 'Networking & Service Mesh'],
+    ['goaccess', 'Web Servers & Hosting'],
+    ['pg_waldump', 'Databases'],
+    ['promtool', 'Monitoring Tools'],
+    ['mimirtool', 'Observability'],
+    ['stress-ng', 'SRE & Reliability'],
+    ['ssh-keygen', 'Security'],
+    ['vexctl', 'DevSecOps'],
+    ['imdsv2', 'Edge Scenarios'],
+    ['dcgmi', 'AI, GenAI & FinOps'],
+    ['forgeupgrade', 'ALM'],
+    ['one-liners', 'Interview Prep'],
+  ]
+
+  for (const [query, expectedTitle] of rareChecks) {
+    const results = filterCategories(sampleFeatures, { track: 'all', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.ok(matched.includes(expectedTitle), `Expected "${query}" to match "${expectedTitle}", got ${JSON.stringify(matched)}`)
+  }
+})
+test('matches hidden and rare power-user commands across all 21 tracks', () => {
+  const rareChecks = [
+    ['nsenter', 'Fundamentals'],
+    ['govulncheck', 'Programming'],
+    ['range-diff', 'Version Control & GitOps'],
+    ['zizmor', 'CI/CD Automation'],
+    ['crictl', 'Containers & Images'],
+    ['etcdctl', 'Kubernetes'],
+    ['cmctl', 'Platform Engineering'],
+    ['replace-provider', 'Infrastructure as Code'],
+    ['ipcalc', 'Cloud'],
+    ['config_dump', 'Networking & Service Mesh'],
+    ['goaccess', 'Web Servers & Hosting'],
+    ['pg_waldump', 'Databases'],
+    ['promtool', 'Monitoring Tools'],
+    ['mimirtool', 'Observability'],
+    ['stress-ng', 'SRE & Reliability'],
+    ['ssh-keygen', 'Security'],
+    ['vexctl', 'DevSecOps'],
+    ['imdsv2', 'Edge Scenarios'],
+    ['dcgmi', 'AI, GenAI & FinOps'],
+    ['forgeupgrade', 'ALM'],
+    ['one-liners', 'Interview Prep'],
+  ]
+
+  for (const [query, expectedTitle] of rareChecks) {
+    const results = filterCategories(sampleFeatures, { track: 'all', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.ok(matched.includes(expectedTitle), `Expected "${query}" to match "${expectedTitle}", got ${JSON.stringify(matched)}`)
+  }
+})
+
+test('matches fastapi, boto3, psutil, and DevOps Python libraries to Programming', () => {
+  for (const query of ['fastapi', 'uvicorn', 'pydantic', 'boto3', 'botocore', 'psutil', 'paramiko', 'httpx', 'tenacity', 'ruamel', 'structlog', 'dnspython']) {
+    const results = filterCategories(sampleFeatures, { track: 'core', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.ok(matched.includes('Programming'), `Expected "${query}" to match "Programming", got ${JSON.stringify(matched)}`)
+  }
+})
+
+test('matches kafka, rabbitmq, nats, systemd, journalctl, openssl, mtls, and packer', () => {
+  const checks = [
+    ['kafka', 'Databases'],
+    ['rabbitmq', 'Databases'],
+    ['nats', 'Databases'],
+    ['jetstream', 'Databases'],
+    ['systemd', 'Fundamentals'],
+    ['journalctl', 'Fundamentals'],
+    ['x509', 'Fundamentals'],
+    ['s_client', 'Fundamentals'],
+    ['packer', 'Infrastructure as Code'],
+    ['amazon-ebs', 'Infrastructure as Code'],
+  ]
+  for (const [query, expectedTitle] of checks) {
+    const results = filterCategories(sampleFeatures, { track: 'all', query })
+    const matched = results.filter((r) => r.visible).map((r) => sampleFeatures[r.index].title)
+    assert.ok(matched.includes(expectedTitle), `Expected "${query}" to match "${expectedTitle}", got ${JSON.stringify(matched)}`)
+  }
+})
+
+

@@ -156,6 +156,26 @@ setsebool -P httpd_can_network_connect 1
 ausearch -m avc -ts recent        # see the denials
 ```
 
+
+## **7. Hidden, Rare & Nginx Forensics Commands**
+
+```bash
+# dump ENTIRE merged config across all included files to stdout!
+sudo nginx -T
+# map every active virtual host and upstream in one command
+sudo nginx -T 2>/dev/null | grep -nE 'server_name|listen|proxy_pass'
+# inspect exact compiled-in modules & OpenSSL version
+nginx -V 2>&1 | tr ' ' '\n' | grep -E 'http_|ssl|stream|module'
+# reopen log files cleanly after logrotate (zero dropped requests)
+sudo nginx -s reopen
+# graceful shutdown — finish in-flight requests before exiting
+sudo nginx -s quit
+# interactive terminal real-time traffic, 4xx/5xx & latency analyzer
+goaccess /var/log/nginx/access.log -c
+# simulate automated TLS renewal safely before certs expire
+sudo certbot renew --dry-run
+```
+
 ---
 
 ## **Learning Resources**

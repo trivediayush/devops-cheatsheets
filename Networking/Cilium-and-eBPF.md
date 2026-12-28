@@ -202,3 +202,24 @@ bpftool map list
 | **Cilium policy drops legitimate health probes** | Strict ingress policy blocks kubelet node IP | Allow `fromEntities: ["host", "remote-node"]` or rely on Cilium's automatic kubelet probe allowance |
 | **Identity exhaustion on huge clusters** | High-cardinality pod labels (e.g., git SHA or timestamp in pod labels!) | Never put unique/per-build values in Pod labels — put them in **annotations**! |
 | **MTU blackholing with WireGuard enabled** | WireGuard adds 60–80 bytes overhead on top of VPC MTU | Let Cilium auto-detect WireGuard MTU or set `MTU: 1420` explicitly |
+
+
+## **8. Hidden, Rare & Cilium BPF Map Forensics**
+
+```bash
+# Inspect live kernel eBPF maps directly inside the cilium-agent pod
+# check kube-proxy replacement mode, BPF map pressure & cluster health
+cilium status --verbose
+# inspect raw eBPF conntrack entries (bypassing iptables entirely)
+cilium bpf ct list global | head -30
+# verify exact ClusterIP/NodePort → Pod backend NAT mappings in kernel
+cilium bpf lb list
+# debug SNAT/masquerade port exhaustion & egress NAT entries
+cilium bpf nat list
+# stream kernel-level packet drops with exact numeric DROP_REASON
+cilium monitor --type drop
+# live stream of policy/network drops with source & dest pod labels
+hubble observe --verdict DROPPED --follow
+# run automated end-to-end DNS, policy, L7 & encryption probe suite
+cilium connectivity test --single-node
+```

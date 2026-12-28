@@ -414,6 +414,30 @@ collections:
 5. **Always Set File Permissions**: Always declare `mode: '0644'` or `mode: '0755'` when creating files and directories.
 6. **Set `ansible_managed` Header**: Add `{{ ansible_managed }}` at the top of templates to warn users against manual edits.
 
+
+## **Hidden, Rare & Ansible Power Commands**
+
+```bash
+# visualize full host/group tree with resolved variable inheritance
+ansible-inventory --graph --vars
+# print minimal copy-pasteable task snippet for any module offline
+ansible-doc -s ansible.builtin.systemd
+# see ONLY settings diverging from Ansible defaults (huge debugging win)
+ansible-config dump --only-changed
+# resume mid-playbook in dry-run diff mode without re-running earlier roles
+ansible-playbook site.yml --start-at-task="Restart Nginx" --check --diff
+# interactively confirm (y/n/c) every single task before execution
+ansible-playbook site.yml --step
+# encrypt a single inline variable inside an otherwise readable vars file
+ansible-vault encrypt_string 's3cr3t' --name 'db_password'
+# rotate vault passphrase cleanly without decrypting to disk
+ansible-vault rekey secrets.yml
+# verify installed collections match checksums (supply-chain integrity)
+ansible-galaxy collection verify
+# readable multi-line YAML diff/error output instead of escaped JSON strings
+ANSIBLE_CALLBACK_RESULT_FORMAT=yaml ansible-playbook site.yml
+```
+
 ---
 
 ## **Learning Resources**
