@@ -217,6 +217,23 @@ spec:
   ports: [{ port: 8080 }]
 ```
 
+
+## **Hidden, Rare & Edge-Case Recovery Commands**
+
+```bash
+# DNS ndots:5 storm check — count search-path expansions live inside a pod
+# inspect ndots:5 (causes 5x A + 5x AAAA queries on external domains!)
+kubectl exec -it <pod> -- cat /etc/resolv.conf
+# watch actual DNS query amplification in real time
+kubectl exec -it <pod> -- tcpdump -ni eth0 port 53 -c 20
+
+# Stuck multi-attach RWO volume & ungraceful node failure
+# find stale VolumeAttachment pinned to a dead/cordoned node
+kubectl get volumeattachments | grep <pv-name>
+# quickly gather every pod stuck after an AZ or node event
+kubectl get pods -A -o wide | grep -E 'Terminating|ContainerCreating|Unknown'
+```
+
 ---
 
 ## **Practice & Related Playbooks**

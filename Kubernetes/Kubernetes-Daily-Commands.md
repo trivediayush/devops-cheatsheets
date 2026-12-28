@@ -203,6 +203,48 @@ stern api -n app             # multi-pod log tail (regex, colors, --since)
 krew install neat ctx ns     # the plugin manager
 ```
 
+
+## **11. Hidden, Rare & Power-User `kubectl` Commands**
+
+Rarely used flags and commands that resolve stuck clusters, verify RBAC accurately, and inspect raw API internals.
+
+```bash
+# Raw API server endpoints & RBAC impersonation
+# check EVERY individual apiserver health probe (etcd, Informers, webhooks)
+kubectl get --raw /readyz?verbose
+# scrape raw control-plane Prometheus metrics via kubeconfig
+kubectl get --raw /metrics | head -40
+# confirm the exact user, groups, and UID your kubeconfig authenticates as
+kubectl auth whoami
+# dump EVERY permission a Pod ServiceAccount actually has
+kubectl auth can-i --list --as=system:serviceaccount:prod:api-sa -n prod
+
+# Stuck Terminating namespaces & server-side diff/apply
+# preview exact live server-side diff before applying anything
+kubectl diff -f manifest.yaml
+# validate admission webhooks & SSA field ownership safely
+kubectl apply --server-side --force-conflicts --dry-run=server -f manifest.yaml
+# find the EXACT hidden resource/finalizer blocking namespace deletion
+kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubectl get --show-kind --ignore-not-found -n stuck-ns
+# clear orphaned finalizers (verify controller is truly gone first!)
+kubectl patch <kind>/<name> -n stuck-ns --type=merge -p '{"metadata":{"finalizers":null}}'
+
+# Surgical debugging & kubeconfig hygiene
+# clone a crashing pod with shared PID/net namespaces and full debug tools
+kubectl debug -it api-xyz --copy-to=api-dbg --share-processes --image=nicolaka/netshoot --target=api
+# RFC 6902 JSON patch — add a single env var without overwriting the array
+kubectl patch deploy/api --type=json -p='[{"op":"add","path":"/spec/template/spec/containers/0/env/-","value":{"name":"LOG_LEVEL","value":"debug"}}]'
+# export one self-contained kubeconfig with embedded certs for CI/sharing
+kubectl config view --minify --flatten > single-cluster.kubeconfig
+# search nested API field schemas offline without leaving the terminal
+kubectl explain --recursive deploy.spec.template.spec | grep -i topology
+# safe node drain; add --disable-eviction only during active PDB deadlocks
+kubectl drain <node> --ignore-daemonsets --delete-emptydir-data --grace-period=60
+```
+
+> [!WARNING]
+> Clearing `finalizers` skips controller cleanup (leaving behind cloud load balancers, EBS volumes, or DNS records). Always confirm external resources are cleaned up first.
+
 ---
 
 ## **Learning Resources**

@@ -181,6 +181,21 @@ Git commits are immutable snapshots; deleting a file in commit #2 leaves the sec
 Only the **AWS Account Root User** (which cannot be blocked by an S3 bucket policy) can delete the broken policy via `aws s3api delete-bucket-policy --bucket <bucket>` (or AWS Console signed in as Root with hardware MFA).
 **Prevention:** Test every bucket/KMS policy in OpenTofu with IAM Policy Simulator + always include your CI/break-glass admin ARN inside the `StringNotLike: { "aws:PrincipalArn": [...] }` exclusion!
 
+
+## **Hidden, Rare & Cloud Lockout Rescue Commands**
+
+```bash
+# S3 accidental Deny-all lockout check (must use AWS account root only to fix!)
+# inspect explicit Deny statements locking out IAM admins
+aws s3api get-bucket-policy --bucket <bucket> --query Policy --output text | jq .
+
+# Detect IMDSv1 vs IMDSv2 enforcement on EC2
+# 401 means IMDSv2 is properly enforced; 200 means SSRF exposure risk!
+curl -s -o /dev/null -w "%{http_code}\n" http://169.254.169.254/latest/meta-data/
+TOKEN=$(curl -sX PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 60")
+curl -sH "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id
+```
+
 ---
 
 ## **Practice & Related Playbooks**

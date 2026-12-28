@@ -97,6 +97,23 @@ A: Total cost incl. maintenance/on-call (the hidden 70%), maturity & community, 
 | "Your best engineer pushes to prod on Fridays and breaks things." | People problem disguised as tech — deploy windows, flags, coaching |
 | "Design CI for a regulated industry (audit + approvals)." | Segregation of duties, signed artifacts, immutable audit trail, change management |
 
+
+## **7. Hidden, Rare & Deep-Dive Diagnostic Commands**
+
+```bash
+# Kernel, eBPF & live runtime forensics interviewers love hearing about
+# CPU flamegraph sampling with minimal production overhead
+perf record -F 99 -ag -- sleep 15 && perf report
+# confirm exact blocked DNS/connect/read syscall & microsecond latency
+strace -ff -tt -T -e trace=network -p <pid>
+# pinpoint runaway file-open storms causing high sys% CPU
+sudo bpftrace -e 'tracepoint:syscalls:sys_enter_openat { @[comm] = count(); }'
+# audit systemd timers replacing fragile legacy cron jobs
+systemctl list-timers --all --no-pager
+# raise file descriptor limit on a live process during an outage
+prlimit --pid <pid> --nofile=65536:65536
+```
+
 ---
 
 ## **Learning Resources**

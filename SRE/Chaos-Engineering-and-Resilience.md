@@ -215,3 +215,23 @@ terminationGracePeriodSeconds: 45
 - **Single-AZ NAT Gateway or Redis** → App pods span 3 AZs, but traffic routes through 1 AZ's NAT Gateway.
 - **Hardcoded DNS cache (JVM / Go / Node)** → Clients keep hitting old RDS primary IP after Aurora failover.
 - **Synchronous call to non-critical telemetry/analytics** → Analytics outage takes down checkout.
+
+
+## **8. Hidden, Rare & Kernel Fault-Injection Commands**
+
+Run strictly on staging or scoped GameDay targets with an automatic rollback timer!
+
+```bash
+# Inject 120ms ±20ms network jitter + 5% packet loss on eth0 (auto-revert after 60s!)
+sudo tc qdisc add dev eth0 root netem delay 120ms 20ms loss 5% && sleep 60; sudo tc qdisc del dev eth0 root
+
+# Controlled CPU, memory & disk I/O pressure (no extra container needed)
+# simulate 80% CPU contention for 45 seconds
+stress-ng --cpu 2 --cpu-load 80 --timeout 45s
+# test memory pressure & autoscaler reactions safely
+stress-ng --vm 1 --vm-bytes 75% --timeout 30s
+# induce heavy disk write saturation to test timeouts
+stress-ng --hdd 2 --hdd-bytes 1G --timeout 30s
+# inspect active Chaos Mesh experiments across namespaces
+kubectl get podchaos,networkchaos,stresschaos -A
+```

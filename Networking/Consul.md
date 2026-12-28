@@ -246,6 +246,26 @@ spec:
               value: "http://localhost:9001"
 ```
 
+
+## **9. Hidden, Rare & Consul Operator Commands**
+
+```bash
+# inspect Raft quorum leader, voter status & consensus health
+consul operator raft list-peers
+# verify gossip (Serf) cluster membership and WAN/LAN datacenters
+consul members -status=alive
+# list every registered service and its routing tags
+consul catalog services -tags
+# dump an entire KV subtree for backup or config audit
+consul kv get -recurse service/api/
+# distributed mutex — ensure only ONE node runs a DB migration!
+consul lock -n=1 locks/migration ./migrate.sh
+# stream live agent gossip/TLS/DNS logs without editing config
+consul monitor -log-level=debug
+# capture complete CPU/goroutine/metrics bundle for troubleshooting
+consul debug -duration=1m
+```
+
 ---
 
 ## **Learning Resources**

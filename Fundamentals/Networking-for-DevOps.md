@@ -283,6 +283,48 @@ docker inspect -f '{{json .NetworkSettings.Networks}}' zomato-redis
 docker port zomato-redis
 ```
 
+
+## **10. Hidden, Rare & Packet-Level Diagnostic Commands**
+
+Commands that instantly answer "is it DNS, MTU, conntrack, TLS SNI, or a silent firewall drop?"
+
+```bash
+# Socket internals & kernel drop counters
+# show listeners + process + internal TCP socket metrics (cwnd, rtt)
+ss -tulpni
+# count TIME_WAIT sockets (ephemeral port exhaustion check)
+ss -o state time-wait | wc -l
+# read exact TCP retransmits, listen overflows, and backlog drops
+nstat -az | grep -iE 'drop|retrans|listen'
+sudo conntrack -S  # check conntrack drop / insert_failed / clash counters
+# inspect NIC driver ring-buffer & rx_dropped counters
+sudo ethtool -S eth0 | grep -v ': 0$'
+# reveal qdisc queueing drops & pacing delays on an interface
+tc -s qdisc show dev eth0
+
+# Routing & MTU path debugging
+# ask the kernel the EXACT src IP, interface, and gateway used
+ip route get 8.8.8.8
+# simulate source-based policy routing decision
+ip route get 10.0.5.12 from 10.0.1.8
+# Path MTU check (1472 + 28 ICMP/IP header = 1500 byte frame)
+ping -M do -s 1472 -c 3 <host>
+# combined traceroute + packet-loss table with ASN lookup
+mtr -rwzc 50 <host>
+
+# Raw TLS, HTTP/2 & relay Swiss-army knife
+# inspect exact TLS chain, ALPN, and SNI-selected certificate
+openssl s_client -connect api.example.com:443 -servername api.example.com -showcerts </dev/null
+# verify TLS 1.3 negotiation explicitly
+openssl s_client -connect host:443 -tls1_3 </dev/null | grep -E 'Protocol|Cipher'
+# trace full delegation chain from root servers down
+dig +trace +nodnssec api.example.com
+# instant bidirectional TCP proxy / forwarder
+socat -d -d TCP-LISTEN:9090,fork TCP:127.0.0.1:8080
+# capture ONLY unexpected TCP RST resets in real time
+tcpdump -i any -nn 'tcp[tcpflags] & (tcp-rst) != 0'
+```
+
 ---
 
 ## **Learning Resources**

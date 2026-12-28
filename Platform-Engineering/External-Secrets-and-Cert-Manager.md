@@ -272,3 +272,24 @@ kubectl get secret api-tls-secret -n checkout -o jsonpath='{.data.tls\.crt}' \
 - **Use `trust-manager`** (cert-manager companion) to distribute internal CA trust bundles consistently across all namespaces via `Bundle` CRDs.
 - **Encrypt Kubernetes etcd at rest** (AWS KMS / GCP KMS / Azure Key Vault envelope encryption) since ESO creates standard K8s `Secret` objects in etcd.
 - **Scope `ClusterSecretStore` access** with `conditions.namespaces` or `namespaceSelector` so dev namespaces cannot read `prod/*` secrets.
+
+
+## **6. Hidden, Rare & ESO / `cert-manager` Rescue Commands**
+
+```bash
+# cert-manager CLI (cmctl) — save hours during TLS renewal outages
+cmctl check api  # verify cert-manager webhook & API server readiness
+# inspect exact renewal window, issuer, DNS names & failure reason
+cmctl status certificate api-tls -n prod
+# force immediate certificate rotation without deleting the Secret
+cmctl renew api-tls -n prod
+# print decoded cert subject, SANs, issuer, and expiry dates
+cmctl inspect secret api-tls -n prod
+
+# External Secrets Operator (ESO) force-sync & secret-store health
+# trigger immediate secret refresh without waiting for refreshInterval
+kubectl annotate externalsecret api-db-creds -n prod force-sync="$(date +%s)" --overwrite
+# spot disconnected Vault/AWS SM stores immediately
+kubectl get clustersecretstore,secretstore -A
+kubectl get certificaterequest,order,challenge -A # trace exact ACME DNS-01/HTTP-01 validation stuck points
+```

@@ -108,3 +108,21 @@ Interviewers love testing systematic debugging rather than random guessing. Foll
 | **Sidecar Mesh (Istio) vs Sidecar-less (Cilium / Istio Ambient)?** | Prefer **sidecar-less eBPF/Ambient** in 2026 for lower RAM overhead, faster pod startup, and decoupled proxy upgrades unless legacy per-pod Envoy WASM filters are mandatory |
 | **CPU Limits on Kubernetes Pods?** | Set **CPU `requests`** accurately + **Memory `requests == limits`** (prevents surprise OOM kills), and consider **omitting CPU `limits`** on latency-sensitive services to avoid unnecessary Linux CFS throttling |
 | **Build vs Buy (Observability / IDP / CI)?** | Buy commodity SaaS when team < 50 engineers (time-to-market wins); adopt open-source CNCF standards (**OTel + LGTM + Backstage + Crossplane**) at scale to prevent 7-figure vendor lock-in |
+
+
+## **8. Staff-Level Verification Commands Worth Knowing Cold**
+
+```bash
+# Multi-layer blast-radius & reliability verification
+# verify upgrade safety across stateful/stateless workloads
+kubectl get pdb -A
+# prove quorum & DB headroom before Kubernetes minor upgrades
+etcdctl endpoint status --cluster -w table
+# distinguish software OOM from GPU Xid or hardware faults
+dmesg -T | grep -iE 'oom|xid|reset|mce'
+conntrack -S  # catch silent NAT/packet drops under high RPS microservices
+# verify delegation & TTL propagation during global DNS failover
+dig +trace +nodnssec api.example.com
+# gate production promotion on actionable, patched CVEs only
+trivy image --ignore-unfixed --exit-code 1 app:1
+```

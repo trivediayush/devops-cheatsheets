@@ -266,6 +266,27 @@ SET PERSIST super_read_only = ON;
 - **Large `ALTER TABLE` locking production**: Verify `ALGORITHM=INSTANT` or `ALGORITHM=INPLACE, LOCK=NONE`; for older schemas or column type changes, use `gh-ost` or `pt-online-schema-change`.
 - **ProxySQL for connection multiplexing**: MySQL uses one OS thread per connection; put **ProxySQL** in front of high-concurrency microservices to pool connections and split read/write traffic.
 
+
+## **Hidden, Rare & MySQL / InnoDB Rescue Commands**
+
+```bash
+# Live deadlock, lock wait & binlog inspection
+# dump latest deadlock graph, buffer pool hit rate & I/O threads
+mysql -e "SHOW ENGINE INNODB STATUS\G"
+# inspect active row/gap locks in MySQL 8+
+mysql -e "SELECT * FROM performance_schema.data_locks\G"
+# execute and print ACTUAL per-operator rows & timing
+mysql -e "EXPLAIN ANALYZE SELECT * FROM users WHERE email='a@b.com'\G"
+# decode row-based binlogs into readable SQL for point-in-time forensics
+mysqlbinlog --base64-output=DECODE-ROWS -vv --start-datetime="2026-01-10 02:00:00" mysql-bin.000042 | head -80
+# consistent non-blocking InnoDB dump with exact replication coordinates
+mysqldump --single-transaction --routines --triggers --source-data=2 mydb > backup.sql
+# rank normalized slow queries by total DB time consumed
+pt-query-digest /var/log/mysql/slow.log | head -60
+# preview zero-downtime ALTER TABLE via shadow table + triggers
+pt-online-schema-change --alter "ADD INDEX idx_x (x)" D=mydb,t=orders --dry-run
+```
+
 ---
 
 ## Learning Resources

@@ -189,6 +189,38 @@ git revert <deploy-commit> && git push   # controller syncs back
 - `selfHeal: true` for prod (kills manual drift), maybe off for dev.
 - Sync waves + hooks for ordering; health assessment decides "synced = healthy".
 
+
+## **7. Hidden, Rare & Drift-Recovery GitOps Commands**
+
+```bash
+# Argo CD — surgical diff, stuck-op rescue & local preview
+# preview diff against local unpushed YAML before opening a PR
+argocd app diff my-app --local ./manifests/prod
+# kill a hung sync operation blocking all future deployments
+argocd app terminate-op my-app
+# emergency pause of auto-sync during an incident
+argocd app patch my-app --patch '{"spec":{"syncPolicy":{"automated":null}}}' --type merge
+# dump all Apps, Projects, repos & RBAC state cleanly
+argocd admin export > argocd-backup.yaml
+
+# Flux v2 — trace ownership & force end-to-end reconcile
+# pull Git source FIRST, then reconcile Kustomization immediately
+flux reconcile kustomization apps --with-source
+# dry-run diff local repo manifests against live cluster state
+flux diff kustomization apps --path ./clusters/prod
+# trace ANY live pod back to its exact HelmRelease/GitRepository commit
+flux trace pod api-7f9b8c -n prod
+# pause reconciliation during hotfix debugging (don't forget resume!)
+flux suspend helmrelease payments -n billing
+
+# Encrypted GitOps secrets (SOPS + age)
+age-keygen -o age.key  # generate a modern SSH-free age keypair for SOPS
+# encrypt ONLY Secret values while keeping metadata/keys readable in PR diffs
+sops --encrypt --age "$(age-keygen -y age.key)" --encrypted-regex '^(data|stringData)$' secret.yaml > secret.enc.yaml
+# rotate recipients after adding/removing a team member's key
+sops updatekeys secret.enc.yaml
+```
+
 ---
 
 ## **Learning Resources**

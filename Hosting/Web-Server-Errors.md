@@ -143,6 +143,27 @@ grep -c "POST" access.log                    # is traffic legit or an attack?
 curl -o /dev/null -s -w "dns:%{time_namelookup} connect:%{time_connect} tls:%{time_appconnect} ttfb:%{time_starttransfer} total:%{time_total}\n" https://site.com
 ```
 
+
+## **8. Hidden, Rare & HTTP Timing Waterfall Commands**
+
+```bash
+# Exact millisecond timing breakdown (DNS → TCP → TLS → TTFB → Total)
+curl -sS -o /dev/null -w \
+'dns:%{time_namelookup}s tcp:%{time_connect}s tls:%{time_appconnect}s ttfb:%{time_starttransfer}s total:%{time_total}s code:%{http_code} ip:%{remote_ip}\n' \
+  https://api.example.com/health
+
+# Bypass DNS to test an origin/backend IP directly WITH proper TLS SNI & Host header
+curl -i --resolve api.example.com:443:203.0.113.10 https://api.example.com/health
+
+# Verify HTTP/2, compression & redirect chain step by step
+# verify HTTP/2 ALPN negotiation & exact response headers
+curl -sS --http2 -I https://api.example.com
+curl -sS -L -o /dev/null -w '%{num_redirects} -> %{url_effective} (%{http_code})\n' http://example.com
+curl -sS -H 'Accept-Encoding: br,gzip' -I https://api.example.com | grep -i content-encoding
+# inspect local PEM cert expiry & covered domains instantly
+openssl x509 -in fullchain.pem -noout -dates -subject -ext subjectAltName
+```
+
 ---
 
 ## **Learning Resources**

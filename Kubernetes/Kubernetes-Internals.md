@@ -501,6 +501,33 @@ kubectl get events -A --sort-by=.metadata.creationTimestamp
 kubectl get pod POD_NAME -n NAMESPACE -o yaml
 ```
 
+
+## **12. Hidden, Rare & Control-Plane / `etcd` Commands**
+
+```bash
+# etcd health, alarms, compaction & defrag (run with ETCDCTL_API=3 + certs)
+# show leader, DB size, Raft index & version for every member
+etcdctl endpoint status --cluster -w table
+# spot NOSPACE alarms that make the entire cluster READ-ONLY
+etcdctl alarm list
+REV=$(etcdctl endpoint status --write-out="json" | jq -r '.[0].Status.header.revision')
+# compact old revisions and reclaim disk space across quorum
+etcdctl compact "$REV" && etcdctl defrag --cluster
+etcdctl alarm disarm  # clear NOSPACE alarm AFTER defrag succeeds
+# verify backup hash, revision, and key count before you need it
+etcdctl snapshot status backup.db -w table
+
+# Certificate expiry & kubeadm forensics
+# audit every control-plane cert expiry date at once
+sudo kubeadm certs check-expiration
+# renew expiring control-plane certs (restart static pods after)
+sudo kubeadm certs renew all
+# check webhooks causing API timeouts or failed creates
+kubectl get --raw /apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations | jq '.items[].metadata.name'
+# inspect active control-plane leader election holders & renew times
+kubectl get leases -n kube-system
+```
+
 ---
 
 ## **Learning Resources**

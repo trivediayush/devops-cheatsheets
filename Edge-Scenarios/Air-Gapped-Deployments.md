@@ -205,6 +205,22 @@ Online world → Artifact repo (boundary) → Offline world
 * **kubectl version skew** vs cluster — copy the matching binary.
 * **License-locked tools** that phone home — verify they work offline before the deploy, not during the demo.
 
+
+## **9. Hidden, Rare & Offline Bundle Commands**
+
+```bash
+# pull multi-layer images directly to portable directory layout
+skopeo sync --src docker --dest dir docker.io/library/nginx:1.27 ./offline-mirror/
+# save exact arch image tarball without running Docker daemon
+crane pull --platform linux/amd64 ghcr.io/org/app:1.0 app-amd64.tar
+# push saved tarball straight into internal air-gapped registry
+crane push app-amd64.tar internal.registry/org/app:1.0
+# download and unpack OCI Helm chart for offline inspection
+helm pull oci://registry.example.com/charts/app --version 2.1.0 --untar -d ./charts
+# generate and verify tamper-evident transfer manifest after USB/media hop
+find ./bundle -type f -exec sha256sum {} + > SHA256SUMS && sha256sum -c SHA256SUMS
+```
+
 ---
 
 ## **Learning Resources**

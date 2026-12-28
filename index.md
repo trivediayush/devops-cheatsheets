@@ -26,14 +26,14 @@ features:
       width: 28
       height: 28
     title: Fundamentals
-    details: Linux, networking, editors and distributions — start here.
+    details: Linux, systemd & journalctl, OpenSSL/TLS & PKI, networking, editors and distributions — start here.
     link: /Fundamentals/Linux-Daily-Commands
   - icon:
       src: /icons/bash.svg
       width: 28
       height: 28
     title: Programming
-    details: Bash, Python, Go and YAML (YML) — the languages and config format DevOps runs on.
+    details: Bash, Python, FastAPI, Boto3 (AWS SDK), psutil & DevOps libraries, Go and YAML (YML).
     link: /Programming/Bash
   - icon:
       src: /icons/git.svg
@@ -75,7 +75,7 @@ features:
       width: 28
       height: 28
     title: Infrastructure as Code
-    details: Terraform, OpenTofu, Terragrunt, Terramate, Spacelift, Pulumi, Ansible, Chef and Puppet.
+    details: Terraform, OpenTofu, Terragrunt, Terramate, Spacelift, Pulumi, Packer (golden AMIs), Ansible, Chef and Puppet.
     link: /Infrastructure-Management/Terraform
   - icon:
       src: /icons/aws.svg
@@ -103,7 +103,7 @@ features:
       width: 28
       height: 28
     title: Databases
-    details: PostgreSQL, Redis & Valkey, MySQL & MariaDB, MongoDB, Supabase, Firebase, DynamoDB and managed cloud databases.
+    details: PostgreSQL, Redis & Valkey, MySQL & MariaDB, MongoDB, Kafka/RabbitMQ/NATS, Supabase, Firebase, DynamoDB and cloud databases.
     link: /Databases/PostgreSQL
   - icon:
       src: /icons/prometheus.svg

@@ -119,3 +119,21 @@ The Agent runs as a DaemonSet, and the Cluster Agent handles cluster-level check
 | No traces | `DD_AGENT_HOST`, port 8126, tracer version, sampling |
 | Wrong tags | Check `DD_TAGS`, `env/service/version` and Kubernetes labels mapping |
 | Integration failing | `datadog-agent check <name>` and the log in `/var/log/datadog` |
+
+
+## **10. Hidden, Rare & Datadog Agent Rescue Commands**
+
+```bash
+# full health breakdown: collector, dogstatsd, APM & logs agent
+sudo datadog-agent status
+# run a single integration check interactively with JSON/metrics output
+sudo datadog-agent check nginx
+# reveal exact merged check configs & active autodiscovery rules
+sudo datadog-agent configcheck
+# tail collected logs live straight out of the Agent pipeline
+sudo datadog-agent stream-logs --name api
+# generate sanitized diagnostic bundle for Datadog support
+sudo datadog-agent flare
+# spot dropped custom metrics packets or buffer overflows
+sudo datadog-agent dogstatsd-stats
+```

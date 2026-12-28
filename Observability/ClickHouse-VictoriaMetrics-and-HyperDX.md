@@ -129,3 +129,26 @@ LIMIT 15;
 1. **ClickHouse `ORDER BY` key makes or breaks query latency**: Always put low-cardinality filter columns (`ServiceName`, `SeverityText`) **before** `Timestamp` in `ORDER BY`, and use `LowCardinality(String)` for repeated keys to cut storage and RAM by 60%+.
 2. **Never send tiny unbatched inserts to ClickHouse**: ClickHouse creates a new disk part per `INSERT` — sending 100 tiny batches/sec triggers `Too many parts` crashes. Always buffer in the OTel Collector (`send_batch_size: 10000`, `timeout: 5s`) or enable `async_insert = 1`.
 3. **Always cap VictoriaMetrics churn**: Enable `-search.maxUniqueTimeseries` and alert on `vm_new_timeseries_created_total` spikes so a developer accidentally putting `request_id` in a Prometheus label cannot degrade cluster performance.
+
+
+## **5. Hidden, Rare & ClickHouse / VictoriaMetrics Commands**
+
+```sql
+-- ClickHouse: catch slow queries, merge backlog & oversized tables
+SELECT query_duration_ms, read_rows,
+       formatReadableSize(memory_usage) AS mem, query
+FROM system.query_log WHERE type = 'QueryFinish'
+  AND event_time > now() - INTERVAL 15 MINUTE
+ORDER BY query_duration_ms DESC LIMIT 10;
+
+SELECT table, count() AS parts, formatReadableSize(sum(bytes_on_disk)) AS size
+FROM system.parts WHERE active GROUP BY table ORDER BY parts DESC LIMIT 15;
+```
+
+```bash
+# VictoriaMetrics: rule unit tests, migration & storage inspection
+# test MetricsQL/PromQL alerts offline in CI
+vmalert-tool unittest --files='alerts_test.yml'
+# bulk-migrate historical Prometheus TSDB snapshots cleanly
+vmctl prometheus --prom-snapshot=/path/to/snap --vm-addr=http://vm:8428
+```

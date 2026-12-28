@@ -212,6 +212,37 @@ command -v python3
 @reboot         # when the cron daemon starts
 ```
 
+
+## **Hidden, Rare & Production-Safe Scheduling Commands**
+
+```bash
+# Validate systemd timer calendars before shipping
+# preview next trigger timestamp and verify expression syntax
+systemd-analyze calendar "Mon..Fri 02:30:00 UTC"
+# print the next 5 fire times (prevents midnight/DST surprises)
+systemd-analyze calendar --iterations=5 "*:0/15"
+# inspect all active/inactive timers, NEXT run, and LAST run
+systemctl list-timers --all --no-pager
+
+# Overlap protection, jitter & one-shot jobs
+# exit immediately if previous cron instance is still running
+flock -xn /var/lock/db-sync.lock -c '/opt/db-sync.sh'
+# random jitter (0-300s) to stop fleet-wide thundering herds
+sleep $((RANDOM % 300)) && /opt/backup.sh
+# schedule a one-time command without editing crontab
+echo "/opt/one-off.sh" | at now + 45 minutes
+atq; atrm 3  # list pending one-off jobs / cancel job #3
+# dry-run which scripts cron will actually execute (dots in names are skipped!)
+run-parts --test /etc/cron.daily
+# reproduce cron's stripped environment to catch missing PATH/env bugs
+sudo -u www-data env -i PATH=/usr/bin:/bin HOME=/tmp /opt/job.sh
+```
+
+> [!NOTE]
+> `run-parts` silently **ignores** any filename inside `/etc/cron.daily/` that contains a dot (like `backup.sh`). Always verify with `run-parts --test`.
+
+---
+
 ## Learning Resources
 
 - [crontab(5) — crontab file format](https://man7.org/linux/man-pages/man5/crontab.5.html)

@@ -202,6 +202,36 @@ cat /sys/kernel/mm/transparent_hugepage/enabled
 | Forking `BGSAVE` at 90% RAM usage | Copy-on-Write (CoW) spikes RAM and triggers Linux OOM killer | Keep `maxmemory` at ≤ 60–70% of node RAM when persistence is enabled |
 | Multi-key `MGET`/`Lua` in Redis Cluster | Fails with `CROSSSLOT Keys in request don't hash to the same slot` | Co-locate related keys with hash tags: `{tenant:7}:key` |
 
+
+## **9. Hidden, Rare & Redis / Valkey Forensics Commands**
+
+```bash
+# Safe key/memory diagnostics (avoid KEYS * in prod — blocks the single thread!)
+# find largest keys per data type with 50ms sleep throttling
+redis-cli --bigkeys -i 0.05
+# rank keys by actual RAM bytes (catches giant hashes/lists)
+redis-cli --memkeys --memkeys-samples 10000
+# find hottest accessed keys (requires maxmemory-policy LFU)
+redis-cli --hotkeys
+# measure OS/hypervisor jitter independent of Redis commands
+redis-cli --intrinsic-latency 10
+# continuously chart RTT spikes every 5 seconds
+redis-cli --latency-history -i 5
+# live compact ticker of keys, mem, clients, ops/sec & evicted
+redis-cli --stat
+# built-in diagnostic report on fragmentation & allocator waste
+redis-cli MEMORY DOCTOR
+# inspect the 20 slowest commands + exact execution microseconds
+redis-cli SLOWLOG GET 20
+# rank commands by call volume & CPU cost
+redis-cli INFO commandstats | sort -t= -k2 -nr | head -15
+# verify all 16,384 hash slots, replicas & cluster consistency
+redis-cli --cluster check 127.0.0.1:7000
+```
+
+> [!WARNING]
+> **Never run `MONITOR` or `KEYS *` on a busy production Redis primary.** `MONITOR` can cut throughput by 50%+ and spike memory; use `SLOWLOG GET` and `--scan --pattern` instead.
+
 ---
 
 ## **Learning Resources**

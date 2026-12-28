@@ -162,6 +162,23 @@ ignore:
 * **Distroless images** — no package manager ≠ no packages; Syft detects binaries/libs too.
 * **Layer scope matters** — `--scope squashed` (default) scans the final image; `all-layers` catches vulnerabilities in build-only layers you don't ship.
 
+
+## **7. Hidden, Rare & SBOM / VEX Commands**
+
+```bash
+# produce SPDX 2.3 SBOM without pulling via Docker daemon
+syft ghcr.io/org/app:1.0 -o spdx-json=sbom.spdx.json
+# convert between SPDX and CycloneDX formats seamlessly
+syft convert sbom.spdx.json -o cyclonedx-json=sbom.cdx.json
+# scan an existing SBOM in milliseconds & fail only on fixable highs
+grype --only-fixed --fail-on high sbom:sbom.spdx.json
+# verify vulnerability DB age & checksum before air-gapped scans
+grype db status && grype db check
+vexctl create --product="pkg:oci/app@sha256:..." --vuln="CVE-2025-1234" --status="not_affected" \
+# generate machine-readable OpenVEX statement to silence false positives
+  --justification="vulnerable_code_not_in_execute_path" > app.openvex.json
+```
+
 ---
 
 ## **Learning Resources**

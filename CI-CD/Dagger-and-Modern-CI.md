@@ -191,3 +191,29 @@ target "worker" {
 | **Merge Queues (GitHub Merge Queue / Aviator / Mergify)** | Prevents broken `main` when two passing PRs conflict semantically |
 | **Monorepo Affected-Only Execution (Bazel / Turborepo / Nx)** | Remote build cache + change graph keeps CI under 5 minutes at 500+ engineers |
 | **Concurrency Cancel-in-Progress on PRs** | Cancels superseded PR runs immediately, saving 30–50% runner minutes |
+
+
+## **6. Hidden, Rare & BuildKit / Registry Commands**
+
+```bash
+# BuildKit cache & multi-arch manifest surgery
+# inspect exact disk usage per BuildKit cache layer
+docker buildx du --verbose
+# inspect multi-arch index digests without pulling
+docker buildx imagetools inspect ghcr.io/org/app:latest
+# stitch separate arch builds into a single manifest list
+docker buildx imagetools create -t org/app:1.0 org/app:1.0-amd64 org/app:1.0-arm64
+
+# Daemonless registry ops (crane & skopeo — zero Docker needed!)
+crane digest ghcr.io/org/app:1.0  # print immutable sha256 digest instantly
+# list newest tags directly from registry API
+crane ls ghcr.io/org/app | sort -V | tail -20
+# mirror image without pulling layers to local disk!
+crane copy --all-tags src.io/app dst.io/app
+# collapse layers into a single layer (shrinks bloated history)
+crane flatten --new_tag org/app:flat org/app:1.0
+# inspect raw OCI manifest/annotations before deploying
+skopeo inspect --raw docker://ghcr.io/org/app:1.0 | jq .
+# drop straight into an interactive shell inside a failed Dagger step
+dagger call --debug build
+```

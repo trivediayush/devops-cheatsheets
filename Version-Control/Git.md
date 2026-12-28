@@ -293,3 +293,52 @@ git checkout main
 | Switching context for a hotfix | `git worktree add ../hotfix -b hotfix/x main` | Stashing across 10 dirty files and losing context |
 | Auditing secrets before push | Pre-commit hook (`gitleaks` / `detect-secrets`) | Committing credentials then trying to amend later |
 | Working with CI/CD & GitOps | Atomic commits, signed tags, Conventional Commits | Long-lived feature branches diverging for weeks |
+
+
+## **11. Hidden, Rare & Power-User Git Commands**
+
+Rare Git commands that rescue deleted commits, automate regression hunting, and keep monorepo history clean.
+
+```bash
+# Forensic search & automated regression hunting
+# pickaxe — find commits that ADDED or REMOVED an exact string
+git log -S "MAX_RETRIES" -p
+# regex pickaxe — find commits where matching lines changed
+git log -G "timeout\s*=\s*[0-9]+" --oneline
+# trace the exact history of lines 42-68 across renames
+git log -L 42,68:server.go
+# automatically binary-search the exact commit that broke tests
+git bisect start HEAD v2.4.0 && git bisect run pytest tests/test_auth.py
+
+# Worktrees, rerere & cleaner rebases
+# check out a second branch in a sibling folder (no stash!)
+git worktree add ../hotfix-prod origin/main
+# prevent accidental prune of an active worktree
+git worktree lock ../hotfix-prod --reason "prod"
+# "reuse recorded resolution" — remember conflict fixes automatically
+git config --global rerere.enabled true
+# fold fixups right into the target commit
+git commit --fixup=<sha> && git rebase -i --autosquash <sha>~1
+# diff TWO versions of a rebased branch cleanly
+git range-diff origin/main...old-pr origin/main...new-pr
+
+# Recovery, bloat hunting & air-gap bundles
+# locate unreachable dangling commits/blobs after a bad reset
+git fsck --lost-found
+# pack entire repo + refs into a single portable file (air-gap/email)
+git bundle create repo.bundle --all
+# verify bundle integrity before cloning from it
+git bundle verify repo.bundle
+git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' \
+# reveal the 20 largest blobs bloating .git history
+  | awk '$1=="blob"' | sort -k3 -nr | head -20
+# ignore local edits to a tracked template file cleanly
+git update-index --skip-worktree .env.local
+# see WHICH config file set every Git option
+git config --show-origin --list
+# schedule background prefetch, repack & commit-graph optimization
+git maintenance start
+```
+
+> [!WARNING]
+> Prefer `git filter-repo` over legacy `git filter-branch` when purging secrets from history — it is 100x faster and avoids corrupting tags or reflogs.

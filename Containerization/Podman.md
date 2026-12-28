@@ -239,6 +239,26 @@ podman run -d --memory 512m --cpus 0.5 --pids-limit 100 myapp
 * Rootless port-forward below 1024 requires `--sysctl net.ipv4.ip_unprivileged_port_start=80` or mapping 8080→80.
 * `podman machine` (macOS/Windows) runs containers inside a Linux VM — the socket is how your local Docker CLI reaches it.
 
+
+## **14. Hidden, Rare & Quadlet / Rootless Commands**
+
+```bash
+# fix host volume ownership inside the user's rootless UID map
+podman unshare chown -R 1000:1000 ./data
+# inspect exact rootless container-UID → host-UID range mapping
+podman unshare cat /proc/self/uid_map
+# preview containers tagged for auto-update via systemd label
+podman auto-update --dry-run
+# inspect configured signature verification policy.json rules
+podman image trust show
+# export running Podman pod/container straight to K8s YAML
+podman generate kube my-app > my-app.yaml
+# run a Kubernetes Pod manifest directly under Podman (no cluster!)
+podman kube play --replace my-app.yaml
+# squash multi-stage layers into a single slim OCI layer
+buildah bud --squash -t app:slim .
+```
+
 ---
 
 ## **Learning Resources**

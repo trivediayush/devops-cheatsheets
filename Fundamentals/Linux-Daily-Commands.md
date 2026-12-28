@@ -180,6 +180,65 @@ ss -s                             # connection overload?
 top                               # what's consuming
 ```
 
+
+## **11. Hidden, Rare & Power-User Linux Commands**
+
+Rarely taught, frequently life-saving commands for production incidents, mystery disk leaks, stuck mounts, and resource isolation.
+
+```bash
+# Deleted files still held open (when df says 100% full but du disagrees)
+lsof +L1  # list unlinked open files and the PID holding them
+# inspect exact deleted file descriptors for a PID
+ls -la /proc/<pid>/fd | grep '(deleted)'
+# truncate open deleted log WITHOUT restarting the process
+: > /proc/<pid>/fd/<fd>
+
+# Stuck mounts & busy devices ("target is busy" on umount)
+fuser -vm /mnt/data  # show every PID, user, and access mode using a mount
+# send SIGKILL to all processes locking the mount (last resort)
+fuser -km /mnt/data
+# lazy unmount — detach namespace immediately, clean up when idle
+umount -l /mnt/data
+
+# Filesystem attributes & immutable protection (even root gets EPERM!)
+# show ext4/xfs flags (i = immutable, a = append-only)
+lsattr /etc/resolv.conf
+# lock file against modification, rename, or deletion
+sudo chattr +i /etc/resolv.conf
+sudo chattr -i /etc/resolv.conf  # remove immutable flag before editing
+# allow appends only — blocks truncation/tampering
+sudo chattr +a /var/log/audit.log
+
+# Instant space allocation & safe zero-fill truncation
+# allocate 10G file instantaneously without writing blocks
+fallocate -l 10G /tmp/test.img
+# shrink log to 0 bytes safely while preserving inode
+truncate -s 0 /var/log/huge.log
+
+# Process affinity, I/O priority & ephemeral cgroup caps
+taskset -cp 0,1 <pid>  # pin a noisy process to CPU cores 0 and 1
+numactl --hardware  # inspect NUMA nodes and cross-socket memory latency
+# run backup in idle I/O class so DB latency stays flat
+ionice -c3 tar czf backup.tar.gz /data
+chrt -p <pid>  # inspect real-time scheduling policy and priority
+prlimit --pid <pid>  # view live soft/hard limits (nofile, memlock, nproc)
+# raise open-file limit on a running PID without restart
+prlimit --pid <pid> --nofile=65536:65536
+# run any one-off script inside a hard 2G cgroup cap
+systemd-run --scope -p MemoryMax=2G ./job.sh
+
+# Privilege dropping, locking & safer scripts
+# prevent overlapping cron/ops runs using a kernel file lock
+flock -n /tmp/job.lock /opt/sync.sh
+# drop root cleanly without PAM/su overhead
+setpriv --reuid=nobody --regid=nogroup --clear-groups id
+# send SIGTERM at 30s, escalate to SIGKILL 5s later
+timeout --kill-after=5s 30s ./flaky-cmd
+```
+
+> [!WARNING]
+> **Immutable flag trap:** If even `root` receives `Operation not permitted` when editing or deleting a file, always run `lsattr <file>` before blaming disk corruption or SELinux.
+
 ---
 
 ## **Learning Resources**

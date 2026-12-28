@@ -170,3 +170,18 @@ bpftool map list
 1. **Always roll out Tetragon policies in `Post` (Audit) mode first**: Deploying `action: Sigkill` without 7 days of audit logging will inevitably kill a legitimate initContainer, liveness probe script, or sidecar. Verify zero false positives in `tetra getevents`, then switch to `Sigkill`.
 2. **Frame pointers & DWARF symbols for Profiling**: Rust/C++ binaries compiled with `-fomit-frame-pointer` produce broken `[unknown]` stack traces unless your profiler uses eBPF DWARF unwinding (supported in Parca/Pyroscope 2025+) or you compile with `-fno-omit-frame-pointer` (Go 1.7+ includes frame pointers by default).
 3. **Kernel BTF requirement**: Modern CO-RE eBPF tools require Linux kernel **>= 5.8** with `CONFIG_DEBUG_INFO_BTF=y` (`/sys/kernel/btf/vmlinux` must exist). Check with `ls -la /sys/kernel/btf/vmlinux`.
+
+
+## **6. Hidden, Rare & Tetragon / eBPF CLI Commands**
+
+```bash
+# live stream concise kernel exec, file & network events
+tetra getevents -o compact
+# filter JSON events triggered by custom TracingPolicies
+tetra getevents -o json --process kprobe
+# list active synchronous kernel security TracingPolicies
+tetra tracingpolicy list
+tetra status  # confirm eBPF probe attach state & kernel BTF compatibility
+# verify CO-RE BTF support (required for zero-header portable eBPF!)
+ls -l /sys/kernel/btf/vmlinux
+```

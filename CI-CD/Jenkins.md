@@ -300,6 +300,27 @@ tar -czvf jenkins_backup_$(date +%F).tar.gz \
   /var/jenkins_home/
 ```
 
+
+## **Hidden, Rare & Jenkins Admin Rescue Commands**
+
+```bash
+# Remote diagnostics via jenkins-cli.jar
+# validate Jenkinsfile syntax without queueing a build
+java -jar jenkins-cli.jar -s https://jenkins.internal/ -auth user:$TOKEN declarative-linter < Jenkinsfile
+# drain active builds cleanly before restarting Jenkins controller
+java -jar jenkins-cli.jar -s https://jenkins.internal/ -auth user:$TOKEN safe-restart
+# flag plugins with pending updates quickly
+java -jar jenkins-cli.jar -s https://jenkins.internal/ -auth user:$TOKEN list-plugins | grep -v ')\s*$'
+# verify active API token permissions & authorities
+java -jar jenkins-cli.jar -s https://jenkins.internal/ -auth user:$TOKEN who-am-i
+
+# Stuck queue & Script Console forensics
+# inspect queued jobs
+curl -s -u user:$TOKEN https://jenkins.internal/queue/api/json | jq '.items[].task.name'
+# spot offline or disk-full agents immediately
+curl -s -u user:$TOKEN https://jenkins.internal/computer/api/json | jq '.computer[] | {name: .displayName, offline: .offline}'
+```
+
 ---
 
 ## **Learning Resources**

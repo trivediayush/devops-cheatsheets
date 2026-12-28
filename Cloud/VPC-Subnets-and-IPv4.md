@@ -266,6 +266,28 @@ aws ec2 describe-flow-logs --filter Name=resource-id,Values=vpc-0123456789abcdef
 - Subnet launch failures: inspect available IPv4 address count and AWS-reserved addresses; also check ENI/IP consumption by managed services.
 - One AZ fails while another works: compare subnet associations, route targets, NAT dependencies and AZ-specific endpoints.
 
+
+## **Hidden, Rare & IPv4 / Subnet CLI Tools**
+
+```bash
+# instant CIDR breakdown: network, netmask, broadcast, usable range & host count
+ipcalc 10.24.0.0/21
+# split a /16 VPC into all exact /22 subnets cleanly
+sipcalc 10.24.0.0/16 -s 22
+# enumerate every IP address inside a CIDR block for scripts
+prips 10.0.1.0/29
+# verify zero VPC peering / TGW CIDR overlap before Terraform apply
+python3 -c 'import ipaddress; n1,n2=ipaddress.ip_network("10.0.0.0/16"),ipaddress.ip_network("10.0.12.0/22"); print("overlaps:", n1.overlaps(n2))'
+# inspect ARP/neighbor table (spot STALE/FAILED MAC resolution)
+ip neigh show
+# test Layer-2 gateway reachability when ICMP is blocked
+arping -I eth0 -c 3 10.0.1.1
+# TCP-based traceroute on port 443 (bypasses firewalls dropping UDP/ICMP)
+traceroute -T -p 443 api.example.com
+```
+
+---
+
 ## 10. Learning resources
 
 - [AWS VPC CIDR blocks](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-cidr-blocks.html)

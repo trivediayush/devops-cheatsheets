@@ -150,6 +150,27 @@ DEV-123 #transition "In Review"
 * **Transition ID wrong** → IDs are per-workflow; fetch `/transitions` first — never hardcode without checking the project.
 * **Resolution stuck Unresolved** → the Done transition lacked the "set Resolution" post-function — classic admin bug.
 
+
+## **7. Hidden, Rare & Advanced JQL / REST API v3 Commands**
+
+```text
+# Rarely used JQL operators that save hours in audits & postmortems
+status WAS "In Progress" BY currentUser() DURING ("2026-01-01", "2026-03-31")
+status CHANGED FROM "Open" TO "Blocked" AFTER -7d
+priority = Highest AND resolution = Unresolved AND updated < -3d
+issue in linkedIssues("INC-402", "blocks")
+project = PLAT AND labels is EMPTY AND sprint in openSprints()
+```
+
+```bash
+# Discover hidden customfield IDs (e.g. Story Points / Team) & inspect API rate limits
+curl -s -u "$JIRA_EMAIL:$JIRA_TOKEN" "https://co.atlassian.net/rest/api/3/field" | jq '.[] | select(.custom==true) | {id, name}'
+# verify remaining API quota headers before running bulk scripts
+curl -sI -u "$JIRA_EMAIL:$JIRA_TOKEN" "https://co.atlassian.net/rest/api/3/myself" | grep -iE 'x-ratelimit|retry-after'
+# always fetch valid workflow transition IDs dynamically per issue
+curl -s -u "$JIRA_EMAIL:$JIRA_TOKEN" "https://co.atlassian.net/rest/api/3/issue/DEV-123/transitions" | jq '.transitions[] | {id, name}'
+```
+
 ---
 
 ## **Learning Resources**

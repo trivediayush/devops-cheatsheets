@@ -181,3 +181,15 @@ An SLO without a pre-agreed **Error Budget Policy** (signed by Engineering + Pro
 ### Toil Definition (Eliminate What Doesn't Scale)
 **Toil** is work that is: **Manual**, **Repetitive**, **Automatable**, **Tactical** (interrupt-driven), **Devoid of enduring value**, and **Scales linearly `O(N)`** with service growth.
 - **SRE Ceiling:** Keep toil `< 50%` of SRE engineering time (target `< 25%` in 2026); spend the rest on engineering automation and reliability improvements.
+
+
+## **7. Hidden, Rare & SLO-as-Code CLI Commands**
+
+```bash
+sloth generate -i slo.yml -o prometheus-rules.yml # compile high-level SLO spec into multi-window burn-rate alerts
+sloth validate -i slo.yml  # validate SLO YAML syntax & objective math in CI
+# verify generated recording & alerting rules before deploy
+promtool check rules prometheus-rules.yml
+# Quick mental check / CLI calc for allowed downtime budget in a 30-day month
+python3 -c 'for slo in [99,99.9,99.95,99.99]: m=30*24*60*(1-slo/100); print(f"{slo}% -> {m:.1f} min/month")'
+```

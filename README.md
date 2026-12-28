@@ -304,6 +304,9 @@ AI fundamentals for infrastructure engineers plus cloud cost engineering:
 
 The languages DevOps is written in — scripting to shipping binaries:
 💻 [Python](./Programming/Python.md)  
+💻 [FastAPI](./Programming/FastAPI.md)  
+💻 [Boto3 (AWS SDK)](./Programming/Boto3.md)  
+💻 [DevOps Python Libraries](./Programming/DevOps-Python-Libraries.md)  
 💻 [Go](./Programming/Go.md)  
 💻 [Bash](./Programming/Bash.md)  
 💻 [YAML (YML)](./Programming/YAML.md)  

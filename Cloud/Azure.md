@@ -369,6 +369,28 @@ az monitor metrics alert create --name high-cpu --resource-group rg-prod ...
 * ✅ NSG flow logs + Defender for Cloud + Sentinel (SIEM) for security posture
 * ✅ Budget + cost alerts per subscription; Azure Advisor recommendations reviewed monthly
 
+
+## **14. Hidden, Rare & Azure CLI Power Commands**
+
+```bash
+# Fleet-wide KQL queries & private cluster access
+# query across ALL subscriptions instantly via Azure Resource Graph (KQL)
+az graph query -q "Resources | where type =~ 'microsoft.compute/virtualmachines' | summarize count() by location" -o table
+# run kubectl on a PRIVATE AKS cluster without VPN or jumpbox!
+az aks command invoke -g rg-prod -n aks-prod --command "kubectl get pods -A"
+az network watcher test-ip-flow --resource-group rg --vm app-vm --direction Outbound \
+# pinpoint the EXACT NSG rule allowing or denying a packet
+  --protocol TCP --local 10.0.1.4:* --remote 10.0.2.9:5432
+
+# Raw ARM API, tokens & activity forensics
+# grab raw bearer token for direct REST debugging
+az account get-access-token --resource https://management.azure.com/ --query accessToken -o tsv
+# call ANY preview/unwrapped ARM API endpoint directly
+az rest --method get --uri "/subscriptions/{subscriptionId}/providers/Microsoft.Compute/skus?api-version=2021-07-01"
+# spot recent failed deployments, quota hits & RBAC denials
+az monitor activity-log list --offset 2h --query "[?level=='Error'].{Time:eventTimestamp,Op:operationName.value,Status:status.value}" -o table
+```
+
 ---
 
 ## **Learning Resources**

@@ -156,3 +156,18 @@ PostgreSQL connection pool exhaustion triggered by an unindexed migration query.
 | **Runbook Coverage** | `100%` of paging alerts link to a runbook | Engineers guessing fixes at 3 AM |
 | **Rotation Size** | `>= 6–8` engineers (or follow-the-sun) | 2–3 people carrying permanent pager duty |
 | **Postmortem Action Completion** | `> 85%` P0/P1 actions closed within 30d | Repeat incidents from ignored action items |
+
+
+## **7. Hidden, Rare & Incident-Triage CLI Snippets**
+
+```bash
+# Fast timeline reconstruction during war-room triage
+# ALWAYS record incident timestamps in UTC to prevent TZ confusion
+date -u +"%Y-%m-%dT%H:%M:%SZ"
+# correlate outage start with recent code/config merges
+git log --since="6 hours ago" --stat --oneline
+# build immediate chronological cluster event timeline
+kubectl get events -A --sort-by='.metadata.creationTimestamp' | tail -40
+# extract ONLY error/critical/emergency systemd logs
+journalctl --since "2 hours ago" -p err..emerg --no-pager
+```

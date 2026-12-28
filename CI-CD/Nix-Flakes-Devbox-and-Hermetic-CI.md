@@ -169,3 +169,22 @@ attic push corp:platform-ci ./result
 1. **Always commit `flake.lock` / `devbox.lock`**: Without the lockfile in Git, Nix resolves floating branch heads and defeats reproducibility. Update lockfiles via weekly automated Renovate/Dependabot PRs.
 2. **Never use `nix-build` in CI without a binary cache**: Building compilers or custom packages from source on ephemeral runners burns 20+ minutes per PR. Always enable **Magic Nix Cache** (GitHub Actions) or **Attic** (self-hosted S3 cache).
 3. **Avoid building macOS-only binaries inside Linux containers**: On Apple Silicon Macs (`aarch64-darwin`), configure a lightweight Linux remote builder (OrbStack / Lima / remote x86_64 EC2 builder) when running `nix2container` for `x86_64-linux` EKS/GKE clusters.
+
+
+## **6. Hidden, Rare & Closure Forensics Commands**
+
+```bash
+# Closure bloat & dependency blame
+# explain EXACTLY why a package or CVE is in your closure
+nix why-depends .#default /nix/store/...-openssl
+# list the 20 largest transitive runtime dependencies
+nix path-info -Sh .#default | sort -h | tail -20
+nix store diff-closures ./result-old ./result-new # compare exact package & size deltas between two builds
+nix log .#default  # read full build log of a cached or failed derivation
+# evaluate ALL flake checks instead of stopping at the first failure
+nix flake check --keep-going
+# reclaim exactly 10 GiB instead of wiping the whole store
+nix store gc --max-freed $((10*1024*1024*1024))
+# enter a strictly isolated dev shell (zero host PATH leakage)
+devbox shell --pure
+```

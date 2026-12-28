@@ -115,3 +115,13 @@ sum(rate(gen_ai_usage_cache_read_input_tokens_total[1h]))
 1. **Idle GPU != Idle CPU**: A pod holding `nvidia.com/gpu: 1` at 2% utilization still blocks 100% of that GPU's `$3–$5/hour` cost. Bill teams on **allocated GPU-hours**, NOT utilized GPU-hours, to incentivize right-sizing and MIG adoption.
 2. **Enforce mandatory label policies at admission**: Use **Kyverno** to reject any Deployment/JobSet missing `cost-center`, `team`, and `service` labels — unallocated spend quickly becomes the #1 line item in growing AI orgs.
 3. **Watch hidden egress & vector DB bills**: Cross-AZ traffic between Kubernetes pods and GPU nodes or S3 model weight pulls without VPC Gateway Endpoints can silently add 15–25% to AI infra spend. Always cache model weights on local NVMe or same-AZ FSx/OCI ModelCars.
+
+
+## **7. Hidden, Rare & AI Cost Audit Commands**
+
+```bash
+# Query OpenCost HTTP API directly for idle GPU spend & per-namespace attribution
+curl -s "http://opencost.monitoring:9003/allocation/compute?window=24h&aggregate=namespace" | jq '.data[0] | to_entries[] | {ns: .key, gpuCost: .value.gpuCost, totalCost: .value.totalCost}'
+# quantify wasted idle cluster/GPU dollars over the last 7 days
+curl -s "http://opencost.monitoring:9003/allocation/compute?window=7d&aggregate=cluster&idle=true" | jq '.data[0].__idle__'
+```

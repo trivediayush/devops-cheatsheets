@@ -214,6 +214,28 @@ gcloud billing budgets create \
   --budget-amount=500USD
 ```
 
+
+## **9. Hidden, Rare & `gcloud` Power Commands**
+
+```bash
+# IAM blame, private IAP tunnels & fleet inventory
+gcloud policy-troubleshoot iam //storage.googleapis.com/projects/_/buckets/my-bucket \
+# explain EXACTLY which allow/deny binding caused a GCP 403
+  --principal-email=sa@proj.iam.gserviceaccount.com --permission=storage.objects.get
+# secure TCP tunnel via Identity-Aware Proxy — no public IP needed
+gcloud compute start-iap-tunnel db-jump 5432 --local-host-port=localhost:5432 --zone=us-central1-a
+# fast cross-service inventory query via Cloud Asset Inventory
+gcloud asset search-all-resources --scope=projects/my-proj --asset-types='compute.googleapis.com/Instance' --format='table(name,location,state)'
+# tail recent errors straight from Cloud Logging
+gcloud logging read 'severity>=ERROR' --freshness=30m --limit=25 --format='table(timestamp,resource.type,textPayload)'
+# mint OIDC ID token to curl authenticated Cloud Run / IAP endpoints
+gcloud auth print-identity-token --audiences=https://my-run-service.a.run.app
+# show subnets & secondary IP ranges your current project can deploy into
+gcloud compute networks subnets list-usable
+# inspect soft-deleted/noncurrent object versions eating storage cost
+gcloud storage ls --all-versions gs://my-bucket/path
+```
+
 ---
 
 ## **Learning Resources**

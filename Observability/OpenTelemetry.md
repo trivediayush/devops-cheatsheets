@@ -212,6 +212,24 @@ curl -H "traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01" \
 * **Collector memory**: tail sampling + big traces = memory — always `memory_limiter` first in pipelines.
 * **Auto-instrumentation ≠ free**: it adds latency & a big agent jar; still the 80/20 answer for most services.
 
+
+## **8. Hidden, Rare & OTel Collector Forensics Commands**
+
+```bash
+# catch invalid receivers/processors/exporters in CI before deploy
+otelcol validate --config=otel-collector.yaml
+# list every compiled-in component inside a custom collector distro
+otelcol components
+# inject synthetic traces to verify end-to-end collector → backend path
+telemetrygen traces --otlp-insecure --traces 20 --service smoke-test
+# verify metric pipeline ingestion & cardinality limits live
+telemetrygen metrics --otlp-insecure --metrics 50 --duration 10s
+# inspect live zPages receiver/exporter flow (when zpages ext enabled)
+curl -s http://127.0.0.1:55679/debug/pipelinez
+# catch silent dropped spans/logs right at the collector!
+curl -s http://127.0.0.1:8888/metrics | grep -E 'otelcol_exporter_(sent|send_failed)|refused'
+```
+
 ---
 
 ## **Learning Resources**

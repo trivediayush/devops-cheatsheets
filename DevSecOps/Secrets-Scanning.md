@@ -156,6 +156,22 @@ git filter-repo --path secrets.env --invert-paths --force
 | Short-lived credentials (OIDC, IRSA, workload identity) | Leaked keys expire in minutes |
 | GitHub push protection / GitLab push rules | Server blocks the push before it lands |
 
+
+## **8. Hidden, Rare & Deep History Secret-Hunt Commands**
+
+```bash
+# scan repo and REDACT secret values so CI logs never re-leak them!
+gitleaks detect --source . --redact --report-path leaks.json
+# fast targeted scan of the latest 500 commits in CI
+gitleaks git --log-opts="-n 500" --redact
+# verify found credentials LIVE against provider APIs (near-zero false positives)
+trufflehog git file://. --only-verified --fail
+# scan compiled build artifacts & bundles before publishing
+trufflehog filesystem ./dist --no-verification
+# emergency zero-tool fallback grep across every commit ever pushed
+git rev-list --all | xargs git grep -n "PRIVATE KEY"
+```
+
 ---
 
 ## **Learning Resources**

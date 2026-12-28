@@ -184,6 +184,24 @@ trivy clean --all
 trivy clean --scan-cache
 ```
 
+
+## **9. Hidden, Rare & Trivy Power Commands**
+
+```bash
+# fail CI ONLY on exploitable CVEs that actually have a patched version
+trivy image --ignore-unfixed --exit-code 1 --severity CRITICAL,HIGH app:1.0
+# single-pass scan for CVEs, leaked secrets, IaC bugs & risky licenses
+trivy fs --scanners vuln,secret,misconfig,license .
+# generate CycloneDX SBOM directly from image layers
+trivy image --format cyclonedx --output sbom.cdx.json app:1.0
+# rescan an archived SBOM tomorrow without re-pulling the image!
+trivy sbom sbom.cdx.json
+# quick security posture summary across running K8s workloads
+trivy k8s --report summary cluster
+# wipe stale vulnerability DB/cache during corrupted DB errors
+trivy clean --all
+```
+
 ---
 
 ## **Learning Resources**

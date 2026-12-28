@@ -258,6 +258,34 @@ updates:
    ```
 4. **Use PR Issue Closing Keywords**: Use `Fixes #12` or `Closes #12` in PR descriptions to automatically close linked issues upon merge.
 
+
+## **9. Hidden, Rare & Power-User `gh` Commands**
+
+```bash
+# API power-queries, pagination & GraphQL
+# paginate across every page and merge into a single JSON array
+gh api --paginate --slurp repos/org/repo/issues?state=closed | jq 'add | length'
+# list secret names without leaving the terminal
+gh api repos/org/repo/actions/secrets --jq '.secrets[].name'
+gh api repos/org/repo/rulesets  # inspect branch/tag repository rulesets
+
+# Actions & release forensics
+# re-run ONLY failed jobs instead of rebuilding the whole matrix
+gh run rerun <run-id> --failed
+# block terminal until CI finishes and mirror its exit code
+gh run watch <run-id> --exit-status
+# download a specific CI artifact directly to disk
+gh run download <run-id> -n build-artifacts
+# hunt down stale or poisoned Actions caches
+gh cache list && gh cache delete <id>
+# verify GitHub Artifact Attestation cryptographically
+gh attestation verify oci://ghcr.io/org/app:1.2.3 --owner org
+# inspect a PR cleanly without polluting local branch names
+gh pr checkout 421 --detach
+# print active token for piping into curl/docker login (never commit!)
+gh auth token
+```
+
 ---
 
 ## **Learning Resources**

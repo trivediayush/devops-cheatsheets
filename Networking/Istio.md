@@ -224,6 +224,27 @@ kubectl apply -f https://raw.githubusercontent.com/istio/istio/master/samples/ad
 kubectl apply -f https://raw.githubusercontent.com/istio/istio/master/samples/addons/jaeger.yaml
 ```
 
+
+## **6. Hidden, Rare & `istioctl` Proxy Forensics Commands**
+
+```bash
+# catch broken VirtualServices, DestinationRules & port naming mismatches
+istioctl analyze -A
+# spot Envoy sidecars stuck STALE or NOT SENT relative to istiod
+istioctl proxy-status
+# inspect exact HTTP route table compiled inside Envoy
+istioctl proxy-config routes deploy/api -n prod
+istioctl proxy-config clusters deploy/api -n prod # verify upstream service discovery & outlier ejection settings
+# check live mTLS leaf cert & root CA expiration inside the sidecar
+istioctl proxy-config secret deploy/api -n prod
+# explain EVERY policy, PeerAuthentication & route affecting one pod
+istioctl experimental describe pod api-xyz -n prod
+# (Ambient mode) verify L4 HBONE tunnel registration per workload
+istioctl ztunnel-config workloads
+# bundle sanitized diagnostics for deep incident escalation
+istioctl bug-report --include prod
+```
+
 ---
 
 ## **Learning Resources**

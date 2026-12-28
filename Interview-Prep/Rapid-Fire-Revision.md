@@ -171,3 +171,41 @@ up == 0                                                    # target down
 * ✅ Numbers > adjectives: "p99 latency 250ms, 99.95% availability, deploy 12×/day."
 * ✅ Own your unknowns: "Haven't used it — closest thing I know is X, and I'd…"
 * ❌ Don't bluff internals — "I'm not sure how etcd handles X, my understanding is…" is fine.
+
+
+## **11. Hidden, Rare & Incident-Saving One-Liners (Senior Signal)**
+
+Mentioning the *exact* command and *why* it beats the naive one separates mid-level from senior/staff answers immediately.
+
+```bash
+# disk 100% full but du disagrees → deleted file still held open by PID
+lsof +L1
+# debug distroless container networking using host tools (no image bloat!)
+sudo nsenter -t <pid> -n -- ss -tulpn
+# detect memory thrashing BEFORE the OOM killer fires
+cat /proc/pressure/memory
+# check every individual control-plane probe (etcd, webhooks, informers)
+kubectl get --raw /readyz?verbose
+# prove exact effective RBAC instead of guessing YAML
+kubectl auth can-i --list --as=system:serviceaccount:ns:sa
+# debug crashing/distroless pods without restarting or editing deployments
+kubectl debug -it pod --copy-to=dbg --share-processes --image=nicolaka/netshoot
+# binary-search exact commit introducing a regression automatically
+git bisect run ./test.sh
+# pickaxe search — find the commit that added or deleted a line
+git log -S "EXACT_STRING" -p
+# safe provider address migration across remote state
+terraform state replace-provider old new
+# zero-bastion private RDS/service tunneling without open port 22
+aws ssm start-session --target i-xxx ...
+# pinpoint exact latency layer in one request
+curl -s -o /dev/null -w 'dns:%{time_namelookup} tcp:%{time_connect} tls:%{time_appconnect} ttfb:%{time_starttransfer}\n' URL
+# find memory hogs safely without blocking Redis like KEYS * does
+redis-cli --bigkeys -i 0.05
+# inspect real Postgres row estimates vs disk/cache buffer reads
+EXPLAIN (ANALYZE, BUFFERS) SELECT ...
+# catch exploding metric cardinality before Prometheus OOMs
+promtool tsdb analyze /prometheus
+# verify full image signature, SBOM & SLSA attestation chain
+cosign tree ghcr.io/org/app:1.0
+```

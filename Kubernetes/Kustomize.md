@@ -211,3 +211,20 @@ kustomize build overlays/prod | kubeconform -strict -summary
 | **JSON Patch `/` in annotation key fails** | Forward slash `/` in path must be escaped as `~1` (`~` as `~0`) | Write `custom.acme.io~1tier` instead of `custom.acme.io/tier` |
 | **SecretGenerator committing plaintext secrets** | Using `secretGenerator` with real prod creds in Git | Never store prod secrets in Kustomize — use **External Secrets Operator** |
 | **Built-in `kubectl kustomize` version lag** | `kubectl` ships an older bundled Kustomize | Install standalone `kustomize` v5+ CLI for CI validation |
+
+
+## **8. Hidden, Rare & Kustomize Power Commands**
+
+```bash
+# validate final rendered manifests against K8s JSON schemas
+kustomize build overlays/prod | kubeconform -strict -summary
+# inflate embedded helmCharts inside a Kustomization locally
+kustomize build overlays/prod --enable-helm
+# copy all remote Git/HTTP bases into a local air-gapped folder
+kustomize localize ./overlays/prod ./vendored
+# add strategic/JSON patch cleanly via CLI
+kustomize edit add patch --path fix.yaml --kind Deployment --name api
+# pin immutable digest cleanly in CI
+kustomize edit set image ghcr.io/org/api=ghcr.io/org/api@sha256:...
+kustomize build overlays/prod | kubectl diff -f - # preview exact cluster diff before merging overlay changes
+```

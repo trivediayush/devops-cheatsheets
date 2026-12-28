@@ -152,6 +152,24 @@ docker run --rm -v $(pwd):/host aquasec/kube-bench:latest run --targets node
 docker run --rm -it --network host aquasec/kube-hunter:latest --remote worker-1
 ```
 
+
+## **8. Hidden, Rare & Policy-as-Code Commands**
+
+```bash
+# run targeted CIS/security policy IDs with clean output
+checkov -d . --compact --check CKV_AWS_20,CKV_K8S_21
+# scan Terraform, K8s, Helm & Dockerfiles with one binary
+trivy config --severity HIGH,CRITICAL --exit-code 1 .
+# enforce custom Rego policies against YAML/JSON/HCL in CI
+conftest test deploy.yaml -p policy/
+# evaluate a single OPA Rego decision interactively for debugging
+opa eval -i input.json -d policy.rego 'data.authz.allow'
+# dry-run test Kyverno cluster policies offline without a cluster
+kyverno apply policy.yaml --resource pod.yaml
+# catch missing probes, runAsNonRoot & default SA mistakes fast
+kube-linter lint ./manifests/
+```
+
 ---
 
 ## **Learning Resources**

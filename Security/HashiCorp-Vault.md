@@ -262,6 +262,29 @@ vault audit enable file file_path=/var/log/vault_audit.log
 vault audit list
 ```
 
+
+## **10. Hidden, Rare & Vault Operator Rescue Commands**
+
+```bash
+# inspect Raft cluster leader, voters & consensus lag
+vault operator raft list-peers
+# capture consistent encrypted Raft snapshot for DR
+vault operator raft snapshot save vault-$(date +%F).snap
+# check exact CRUD capabilities of current token on any path
+vault token capabilities <policy-path>
+# inspect TTL & renewability of a dynamic secret lease
+vault lease lookup sys/leases/lookup/database/creds/readonly/<id>
+# emergency revoke ALL dynamic DB leases for a role instantly
+vault lease revoke -prefix database/creds/readonly/
+# update ONE field in KV v2 without wiping sibling secret keys
+vault kv patch secret/app api_key=newval
+# revert an accidentally overwritten KV v2 secret cleanly
+vault kv rollback -version=3 secret/app
+vault policy fmt app-policy.hcl  # canonically format HCL policies in CI
+# collect full diagnostics tarball during latency/lock storms
+vault debug --duration=1m --interval=10s
+```
+
 ---
 
 ## **Learning Resources**

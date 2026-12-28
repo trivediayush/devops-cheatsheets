@@ -164,6 +164,24 @@ spec:
       weight: 100m   # 10%
 ```
 
+
+## **7. Hidden, Rare & Linkerd Diagnostic Commands**
+
+```bash
+# verify data-plane sidecar version, cert trust & proxy health
+linkerd check --proxy -n prod
+# instant golden-signal table: SR%, RPS, p50/p95/p99 latency per deploy
+linkerd viz stat deploy -n prod
+# live stream of real HTTP/gRPC requests & status codes (tcpdump for L7!)
+linkerd viz tap deploy/api -n prod
+# rank hottest endpoints by request volume, latency & failure rate
+linkerd viz top deploy/api -n prod
+# verify which callers actually hold mTLS identity connections
+linkerd viz edges deploy -n prod
+# read raw Rust proxy Prometheus metrics without Prometheus running
+linkerd diagnostics proxy-metrics deploy/api -n prod | grep -E 'tcp_open|response_total'
+```
+
 ---
 
 ## **Learning Resources**

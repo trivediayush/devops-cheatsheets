@@ -225,6 +225,24 @@ deploy:aws:
 3. **Use Artifact Expirations**: Always declare `expire_in` to prevent disk storage bloat on your GitLab instance.
 4. **Use DAG (`needs:`)**: Significantly reduce total pipeline duration by allowing jobs to run as soon as dependencies are ready.
 
+
+## **9. Hidden, Rare & GitLab CI Debug Commands**
+
+```bash
+# Lint, simulate & inspect merged YAML (including include/extends)
+# validate syntax + preview resolved jobs & stages via API
+glab ci lint --include-jobs .gitlab-ci.yml
+glab ci trace <job-id>  # stream live job output directly in your terminal
+# fetch latest artifact archive from main branch job
+glab ci artifact main build
+# trigger a manual pipeline job without opening the browser
+glab ci trigger deploy-prod
+# clean up dead/decommissioned runners from config.toml
+gitlab-runner verify --delete
+# (pipeline variable) print full expanded bash commands — mask secrets first!
+CI_DEBUG_TRACE=true
+```
+
 ---
 
 ## **Learning Resources**

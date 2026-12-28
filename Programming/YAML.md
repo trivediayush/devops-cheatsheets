@@ -367,6 +367,44 @@ YAML 1.1 (still used by PyYAML, older Ruby/Ansible parsers, and some CI tools) s
 | **Shallow merge on `<<:`** | Overriding one sub-key wipes sibling sub-keys in a nested map | Repeat nested map or merge with `yq` / Kustomize / Helm |
 | **Trailing whitespace in `\|` blocks** | Hidden spaces break checksums, scripts, or heredocs | Enable `trailing-spaces` in `yamllint` and editor trim-on-save |
 
+
+## **11. Hidden, Rare & Advanced `yq` & YAML Forensics**
+
+Commands for wrangling multi-document Kubernetes manifests, expanding anchors, and catching silent YAML type bugs before they hit production.
+
+```bash
+# Multi-doc filtering, anchor expansion & schema conversion
+# filter a single kind from a 20-doc bundle
+yq 'select(.kind == "Deployment") | .metadata.name' all.yaml
+# deep-merge two YAML files cleanly
+yq eval-all 'select(fileIndex == 0) * select(fileIndex == 1)' base.yaml overlay.yaml
+# expand all &anchors / *aliases to verify final output
+yq 'explode(.)' anchored.yaml
+# convert YAML → JSON for strict jq queries
+yq -o=json '.' config.yaml | jq .
+yq -P '.' config.json  # convert JSON → cleanly formatted YAML
+# surgical in-place manifest edit
+yq -i '.spec.template.spec.containers[0].image = "app:v2.1"' deploy.yaml
+
+# Catch silent YAML footguns (Norway problem, octal modes, duplicate keys)
+# spot unquoted octal trap
+yq '.. | select(tag == "!!int" and (. | tostring | test("^0[0-7]+$")))' config.yaml
+python3 -c 'import sys, yaml
+class Strict(yaml.SafeLoader): pass
+def no_dup(l, n, deep=False):
+    m = {}
+    for k, v in n.value:
+        key = l.construct_object(k, deep=deep)
+        if key in m: raise SystemExit(f"Duplicate key: {key}")
+        m[key] = l.construct_object(v, deep=deep)
+    return m
+Strict.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, no_dup)
+# fail fast on silent duplicate keys!
+list(yaml.load_all(open(sys.argv[1]), Loader=Strict))' values.yaml
+# lint entire repo with custom rule override
+yamllint -d '{extends: default, rules: {line-length: {max: 140}}}' .
+```
+
 ---
 
 ## **Learning Resources**

@@ -1258,6 +1258,52 @@ free -h
 vmstat 1 5
 ```
 
+
+## **21. Hidden, Rare & Kernel-Level Diagnostic Commands**
+
+Deep kernel inspection commands rarely used day-to-day, but irreplaceable when user-space tools lie or a box behaves inexplicably.
+
+```bash
+# Namespace surgery — enter any container/process context directly
+# enter mount, UTS, IPC, net, and PID namespaces of <pid>
+sudo nsenter -t <pid> -m -u -i -n -p -- sh
+# run host ss inside a distroless container's netns (no tools needed in image)
+sudo nsenter -t <pid> -n -- ss -tulpn
+# spawn an isolated sandbox with private net & mount namespaces
+unshare --net --mount --fork bash
+
+# Live syscall, library & kernel-event tracing
+# trace syscalls across threads with microsecond duration & network only
+strace -ff -tt -T -e trace=network -p <pid>
+strace -c -p <pid>  # summarize syscall counts, time %, and errors on exit
+# trace dynamic library calls (SSL, libc) instead of syscalls
+ltrace -f -p <pid>
+perf top -g  # real-time CPU hotspot profiler with call graphs
+# capture 15s system-wide stack samples for flamegraphs
+perf record -F 99 -ag -- sleep 15 && perf report
+# watch every process exec across the host with near-zero overhead
+sudo bpftrace -e 'tracepoint:syscalls:sys_enter_execve { printf("%s %s\n", comm, str(args->filename)); }'
+
+# eBPF, audit & kernel crash forensics
+# list every loaded eBPF program (XDP, TC, Cilium, Tetragon)
+sudo bpftool prog list
+sudo bpftool map list  # inspect live eBPF kernel maps
+# show recent SELinux denials that broke a service
+sudo ausearch -m avc -ts recent
+# search auditd watch rules with human-readable UIDs/timestamps
+sudo ausearch -k sshd_config -i
+# read kernel logs from the PREVIOUS boot (post-panic / OOM reboot)
+sudo journalctl -k -b -1
+# check human-timestamped OOM kills, GPU Xid, NIC resets, hardware errors
+dmesg -T | grep -iE 'oom|killed|xid|reset|mce'
+slabtop -o  # inspect kernel slab cache growth (dentry/inode/ext4 leaks)
+# Linux PSI (Pressure Stall Information) — exact % of stalled tasks
+cat /proc/pressure/cpu /proc/pressure/memory
+```
+
+> [!TIP]
+> `cat /proc/pressure/memory` detects memory thrashing **minutes before** the OOM killer fires — look at `some avg10` > 10% or any non-zero `full avg10`.
+
 ---
 
 ## **Learning Resources**

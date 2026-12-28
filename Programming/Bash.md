@@ -320,6 +320,46 @@ diff <(sort a.txt) <(sort b.txt)                         # set-compare two files
 curl -s -o /dev/null -w "%{http_code} %{time_total}\n" URL      # status+timing
 ```
 
+
+## **14. Hidden, Rare & Bulletproof Bash Idioms**
+
+Bash features that eliminate subtle quoting bugs, silent pipeline failures, and slow sequential loops.
+
+```bash
+# Strict mode + better tracing
+set -Eeuo pipefail  # -E propagates ERR trap into functions & subshells
+# pass errexit into $(...), expand empty globs to nothing, enable **
+shopt -s inherit_errexit nullglob globstar
+# pinpoint exact file/line/func during bash -x
+PS4='+${BASH_SOURCE}:${LINENO}:${FUNCNAME[0]:-main}: '
+IFS=$'\n\t'  # stop word-splitting on spaces in filenames
+
+# Safe arrays, associative maps & NUL-delimited loops
+# read command output into an array safely without subshell loss
+mapfile -t lines < <(kubectl get ns -o name)
+# associative array (hash map) built right into Bash 4+
+declare -A counts=([ok]=0 [err]=0)
+find . -name "*.log" -print0 | xargs -0 -P 4 gzip # parallel compression safe for filenames with spaces/newlines
+# shell-escape any arbitrary string for safe logging or ssh
+printf '%q\n' "$user_input"
+
+# Set math & file-descriptor tricks (no temp files!)
+# lines ONLY in a.txt (diff without headers)
+comm -23 <(sort a.txt) <(sort b.txt)
+comm -12 <(sort a.txt) <(sort b.txt)  # lines present in BOTH sorted files
+paste -sd+ nums.txt | bc  # sum a column of numbers in one pipeline
+# mirror ALL stdout+stderr of a script to a log file automatically
+exec > >(tee -a /var/log/deploy.log) 2>&1
+bash -n deploy.sh  # syntax-check without executing a single line
+# list all currently defined variable names matching a prefix
+compgen -v | grep ^AWS_
+# show aliases, functions, AND binary paths shadowing a command
+type -a docker
+```
+
+> [!TIP]
+> Never parse `ls` or write `for f in $(find ...)`. Use `find ... -print0 | while IFS= read -r -d '' f; do ...; done` to stay immune to spaces, tabs, and newlines.
+
 ---
 
 ## **Learning Resources**
