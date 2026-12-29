@@ -44,6 +44,7 @@ onBeforeUnmount(() => {
     class="page-bookmark"
     :class="{ 'is-saved': saved }"
     :aria-pressed="saved"
+    :title="saved ? 'Remove from Saved' : 'Save cheatsheet'"
     :aria-label="saved ? 'Remove bookmark for this cheatsheet' : 'Pin this cheatsheet to Saved (max 5)'"
     @click="handleToggle"
   >
@@ -51,11 +52,10 @@ onBeforeUnmount(() => {
       <path
         d="M5 3.5A1.5 1.5 0 0 1 6.5 2h7A1.5 1.5 0 0 1 15 3.5v14l-5-3-5 3v-14Z"
         stroke="currentColor"
-        stroke-width="1.7"
+        stroke-width="1.65"
         stroke-linejoin="round"
         :fill="saved ? 'currentColor' : 'none'"
       />
     </svg>
-    <span>{{ saved ? 'Saved' : 'Save' }}</span>
   </button>
 </template>

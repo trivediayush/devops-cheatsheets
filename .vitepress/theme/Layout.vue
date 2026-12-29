@@ -1,7 +1,6 @@
 <script setup>
 import { defineAsyncComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
-import AtlasNavigator from './components/AtlasNavigator.vue'
 import BackToTop from './components/BackToTop.vue'
 import ReadingProgress from './components/ReadingProgress.vue'
 
@@ -10,6 +9,8 @@ const FeaturedToolsStrip = defineAsyncComponent(() => import('./components/Featu
 const HomeFilterBar = defineAsyncComponent(() => import('./components/HomeFilterBar.vue'))
 const SidebarQuickFilter = defineAsyncComponent(() => import('./components/SidebarQuickFilter.vue'))
 const TopicBrand = defineAsyncComponent(() => import('./components/TopicBrand.vue'))
+const InPageFilter = defineAsyncComponent(() => import('./components/InPageFilter.vue'))
+const CodeBlockEnhancer = defineAsyncComponent(() => import('./components/CodeBlockEnhancer.vue'))
 const RelatedVisualLab = defineAsyncComponent(() => import('./components/RelatedVisualLab.vue'))
 const AsideEcosystemCard = defineAsyncComponent(() => import('./components/AsideEcosystemCard.vue'))
 
@@ -20,9 +21,6 @@ const Layout = DefaultTheme.Layout
   <Layout>
     <template #layout-top>
       <ReadingProgress />
-    </template>
-    <template #nav-bar-content-after>
-      <AtlasNavigator />
     </template>
     <template #home-hero-after>
       <HomeHeroSearch />
@@ -36,6 +34,8 @@ const Layout = DefaultTheme.Layout
     </template>
     <template #doc-before>
       <TopicBrand />
+      <InPageFilter />
+      <CodeBlockEnhancer />
     </template>
     <template #aside-outline-after>
       <AsideEcosystemCard />

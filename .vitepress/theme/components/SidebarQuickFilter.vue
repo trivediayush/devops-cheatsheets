@@ -123,7 +123,7 @@ onBeforeUnmount(() => {
         v-model="filterText"
         type="search"
         class="sidebar-quick__input"
-        placeholder="Filter sidebar…"
+        placeholder="Filter 167 sheets..."
         autocomplete="off"
         spellcheck="false"
       >
@@ -139,24 +139,23 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="sidebar-quick__row">
-      <span v-if="matchCount !== null" class="sidebar-quick__status tabular-nums" role="status">
-        {{ matchCount }} match
-      </span>
-      <span v-else class="sidebar-quick__status tabular-nums">{{ domainCount }} tracks</span>
+      <button
+        type="button"
+        class="sidebar-quick__textlink"
+        :class="{ 'is-active': showSaved }"
+        :aria-pressed="showSaved"
+        @click="showSaved = !showSaved"
+      >
+        Saved ({{ savedItems.length }})
+      </button>
 
       <div class="sidebar-quick__actions">
+        <span v-if="matchCount !== null" class="sidebar-quick__status tabular-nums" role="status">
+          {{ matchCount }}
+        </span>
         <button
           type="button"
-          class="sidebar-quick__pill"
-          :class="{ 'is-active': showSaved }"
-          :aria-pressed="showSaved"
-          @click="showSaved = !showSaved"
-        >
-          Saved {{ savedItems.length }}
-        </button>
-        <button
-          type="button"
-          class="sidebar-quick__toggle"
+          class="sidebar-quick__textlink"
           @click="toggleAllGroups"
         >
           {{ allExpanded ? 'Collapse' : 'Expand' }}
