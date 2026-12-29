@@ -7,15 +7,25 @@ import {
   getTrackForFolder,
   normalizeSidebarGroups,
 } from '../utils/navigation-atlas.mjs'
+import {
+  buildAskAiLinks,
+  buildCanonicalPageUrl,
+  extractDocMarkdown,
+} from '../utils/ai-markdown.mjs'
+import PageBookmark from './PageBookmark.vue'
 
 const { page, theme } = useData()
 const route = useRoute()
 const router = useRouter()
 
 const menuOpen = ref(false)
+const aiMenuOpen = ref(false)
+const copiedForAi = ref(false)
 const dropdownRef = ref(null)
+const aiDropdownRef = ref(null)
 const readingMinutes = ref(0)
 const sectionCount = ref(0)
+let copyAiTimer = null
 
 const brands = {
   'AI-ML/AI-Fundamentals.md': { name: 'AI & Machine Learning', icon: 'ai' },
@@ -228,6 +238,15 @@ const normalizedGroups = computed(() => normalizeSidebarGroups(theme.value?.side
 
 const siblingInfo = computed(() => findCategorySiblings(normalizedGroups.value, route.path))
 
+const canonicalPageUrl = computed(() => buildCanonicalPageUrl(route.path))
+
+const askAiLinks = computed(() =>
+  buildAskAiLinks({
+    title: page.value.title || brand.value?.name || 'DevOps Cheatsheet',
+    pageUrl: canonicalPageUrl.value,
+  })
+)
+
 function measureDoc() {
   if (typeof document === 'undefined') return
   const docEl = document.querySelector('.vp-doc')
@@ -235,6 +254,26 @@ function measureDoc() {
   const words = (docEl.textContent || '').trim().split(/\s+/).filter(Boolean).length
   readingMinutes.value = Math.max(1, Math.round(words / 220))
   sectionCount.value = docEl.querySelectorAll('h2').length
+}
+
+async function copyForAi() {
+  if (typeof document === 'undefined' || typeof navigator === 'undefined' || !navigator.clipboard) return
+  const docEl = document.querySelector('.vp-doc')
+  const markdown = extractDocMarkdown(docEl, {
+    title: page.value.title || brand.value?.name || 'DevOps Cheatsheet',
+    category: categoryLabel.value || folder.value,
+    url: canonicalPageUrl.value,
+  })
+  try {
+    await navigator.clipboard.writeText(markdown)
+    copiedForAi.value = true
+    if (copyAiTimer) window.clearTimeout(copyAiTimer)
+    copyAiTimer = window.setTimeout(() => {
+      copiedForAi.value = false
+    }, 2000)
+  } catch {
+    // Ignore clipboard restrictions inside sandboxed iframes.
+  }
 }
 
 function goHome() {
@@ -248,15 +287,18 @@ function selectSibling(link) {
 }
 
 function onDocumentClick(e) {
-  if (!menuOpen.value) return
-  if (dropdownRef.value && !dropdownRef.value.contains(e.target)) {
+  if (menuOpen.value && dropdownRef.value && !dropdownRef.value.contains(e.target)) {
     menuOpen.value = false
+  }
+  if (aiMenuOpen.value && aiDropdownRef.value && !aiDropdownRef.value.contains(e.target)) {
+    aiMenuOpen.value = false
   }
 }
 
 function onKeydown(e) {
-  if (e.key === 'Escape' && menuOpen.value) {
+  if (e.key === 'Escape') {
     menuOpen.value = false
+    aiMenuOpen.value = false
   }
 }
 
@@ -264,6 +306,8 @@ watch(
   () => route.path,
   () => {
     menuOpen.value = false
+    aiMenuOpen.value = false
+    copiedForAi.value = false
     nextTick(measureDoc)
   }
 )
@@ -275,6 +319,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  if (copyAiTimer && typeof window !== 'undefined') window.clearTimeout(copyAiTimer)
   if (typeof document !== 'undefined') {
     document.removeEventListener('click', onDocumentClick)
   }
@@ -285,84 +330,143 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div v-if="brand" class="topic-brand-bar" :data-accent="accent">
-    <nav class="topic-brand" :aria-label="`${brand.name} breadcrumb`">
-      <img
-        v-if="logoUrl"
-        :key="logoUrl"
-        class="topic-brand__logo"
-        :src="logoUrl"
-        alt=""
-        width="26"
-        height="26"
-        decoding="async"
-      >
+  <header v-if="brand" class="doc-header-card" :data-accent="accent">
+    <div class="doc-header-card__top">
+      <nav class="topic-brand" :aria-label="`${brand.name} breadcrumb`">
+        <img
+          v-if="logoUrl"
+          :key="logoUrl"
+          class="topic-brand__logo"
+          :src="logoUrl"
+          alt=""
+          width="24"
+          height="24"
+          decoding="async"
+        >
 
-      <div class="topic-brand__meta">
-        <a :href="withBase('/')" class="topic-brand__crumb" @click.prevent="goHome">
-          Home
-        </a>
-        <span class="topic-brand__sep" aria-hidden="true">/</span>
-
-        <div v-if="siblingInfo && siblingInfo.siblings.length > 1" ref="dropdownRef" class="topic-switcher">
-          <button
-            type="button"
-            class="topic-switcher__btn"
-            :aria-expanded="menuOpen"
-            aria-haspopup="menu"
-            @click.stop="menuOpen = !menuOpen"
-          >
-            <span>{{ siblingInfo.group.label }}</span>
-            <svg
-              class="topic-switcher__chev"
-              :class="{ 'is-open': menuOpen }"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 6l4 4 4-4"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-
-          <Transition name="switcher-pop">
-            <div v-if="menuOpen" class="topic-switcher__menu" role="menu">
-              <button
-                v-for="(item, idx) in siblingInfo.siblings"
-                :key="item.link"
-                type="button"
-                role="menuitem"
-                class="topic-switcher__item"
-                :class="{ 'is-active': idx === siblingInfo.activeIndex }"
-                @click="selectSibling(item.link)"
-              >
-                <span class="topic-switcher__idx tabular-nums">{{ String(idx + 1).padStart(2, '0') }}</span>
-                <span class="topic-switcher__text">{{ item.text }}</span>
-              </button>
-            </div>
-          </Transition>
-        </div>
-
-        <span v-else-if="categoryLabel" class="topic-brand__cat">{{ categoryLabel }}</span>
-
-        <template v-if="categoryLabel !== brand.name">
+        <div class="topic-brand__meta">
+          <a :href="withBase('/')" class="topic-brand__crumb" @click.prevent="goHome">
+            Home
+          </a>
           <span class="topic-brand__sep" aria-hidden="true">/</span>
-          <span class="topic-brand__name">{{ brand.name }}</span>
+
+          <div v-if="siblingInfo && siblingInfo.siblings.length > 1" ref="dropdownRef" class="topic-switcher">
+            <button
+              type="button"
+              class="topic-switcher__btn"
+              :aria-expanded="menuOpen"
+              aria-haspopup="menu"
+              @click.stop="menuOpen = !menuOpen"
+            >
+              <span>{{ siblingInfo.group.label }}</span>
+              <svg
+                class="topic-switcher__chev"
+                :class="{ 'is-open': menuOpen }"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 6l4 4 4-4"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <Transition name="switcher-pop">
+              <div v-if="menuOpen" class="topic-switcher__menu" role="menu">
+                <button
+                  v-for="(item, idx) in siblingInfo.siblings"
+                  :key="item.link"
+                  type="button"
+                  role="menuitem"
+                  class="topic-switcher__item"
+                  :class="{ 'is-active': idx === siblingInfo.activeIndex }"
+                  @click="selectSibling(item.link)"
+                >
+                  <span class="topic-switcher__idx tabular-nums">{{ String(idx + 1).padStart(2, '0') }}</span>
+                  <span class="topic-switcher__text">{{ item.text }}</span>
+                </button>
+              </div>
+            </Transition>
+          </div>
+
+          <span v-else-if="categoryLabel" class="topic-brand__cat">{{ categoryLabel }}</span>
+
+          <template v-if="categoryLabel !== brand.name">
+            <span class="topic-brand__sep" aria-hidden="true">/</span>
+            <span class="topic-brand__name">{{ brand.name }}</span>
+          </template>
+        </div>
+      </nav>
+
+      <div v-if="readingMinutes > 0" class="topic-brand__stats">
+        <span class="tabular-nums">{{ readingMinutes }} min read</span>
+        <template v-if="sectionCount > 0">
+          <span aria-hidden="true">·</span>
+          <span class="tabular-nums">{{ sectionCount }} sections</span>
         </template>
       </div>
-    </nav>
-
-    <div v-if="readingMinutes > 0" class="topic-brand__stats">
-      <span class="tabular-nums">{{ readingMinutes }} min read</span>
-      <template v-if="sectionCount > 0">
-        <span aria-hidden="true">·</span>
-        <span class="tabular-nums">{{ sectionCount }} sections</span>
-      </template>
     </div>
-  </div>
+
+    <div class="doc-header-card__actions" role="toolbar" aria-label="Cheatsheet AI and bookmark actions">
+      <button
+        type="button"
+        class="ai-action-btn"
+        :class="{ 'is-copied': copiedForAi }"
+        @click="copyForAi"
+      >
+        <svg v-if="!copiedForAi" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="7" y="7" width="9" height="9" rx="1.8" stroke="currentColor" stroke-width="1.6" />
+          <path d="M13 7V5.8A1.8 1.8 0 0 0 11.2 4H5.8A1.8 1.8 0 0 0 4 5.8v5.4A1.8 1.8 0 0 0 5.8 13H7" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+        <svg v-else viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m4.5 10.5 3.5 3.5 7.5-8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>{{ copiedForAi ? 'Copied for AI ✓' : 'Copy for AI' }}</span>
+      </button>
+
+      <div ref="aiDropdownRef" class="ai-dropdown">
+        <button
+          type="button"
+          class="ai-action-btn ai-dropdown__trigger"
+          :aria-expanded="aiMenuOpen"
+          aria-haspopup="menu"
+          @click.stop="aiMenuOpen = !aiMenuOpen"
+        >
+          <span>Ask AI</span>
+          <svg
+            class="ai-dropdown__chev"
+            :class="{ 'is-open': aiMenuOpen }"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div v-if="aiMenuOpen" class="ai-dropdown__menu" role="menu">
+          <a
+            v-for="item in askAiLinks"
+            :key="item.id"
+            :href="item.href"
+            :target="item.external ? '_blank' : undefined"
+            :rel="item.external ? 'noopener noreferrer' : undefined"
+            role="menuitem"
+            class="ai-dropdown__item"
+            @click="aiMenuOpen = false"
+          >
+            <span>{{ item.label }}</span>
+            <span v-if="item.external" class="ai-dropdown__ext" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <PageBookmark />
+    </div>
+  </header>
 </template>

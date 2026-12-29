@@ -1,201 +1,148 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useData } from 'vitepress'
-import { TRACKS, countVisible, filterCategories } from '../utils/catalog.mjs'
+import { CATEGORY_CATALOG } from '../utils/catalog.mjs'
 
-const { frontmatter } = useData()
+const { frontmatter, theme } = useData()
 
-const activeTrack = ref('all')
+const DIRECTORY_TABS = [
+  {
+    id: 'all',
+    label: 'All Domains',
+    accent: 'coral',
+    titles: null,
+  },
+  {
+    id: 'core-cloud',
+    label: 'Core & Cloud',
+    accent: 'coral',
+    titles: [
+      'Fundamentals',
+      'Programming',
+      'Version Control & GitOps',
+      'CI/CD Automation',
+      'Infrastructure as Code',
+      'Cloud',
+      'Web Servers & Hosting',
+      'Databases',
+    ],
+  },
+  {
+    id: 'k8s-platform',
+    label: 'Kubernetes & Platform',
+    accent: 'violet',
+    titles: [
+      'Containers & Images',
+      'Kubernetes',
+      'Platform Engineering',
+      'Networking & Service Mesh',
+    ],
+  },
+  {
+    id: 'ops-sre-sec',
+    label: 'Observability, SRE & Security',
+    accent: 'emerald',
+    titles: [
+      'Monitoring Tools',
+      'Observability',
+      'SRE & Reliability',
+      'Security',
+      'DevSecOps',
+      'Edge Scenarios',
+    ],
+  },
+  {
+    id: 'ai-career',
+    label: 'AI Infra & Career',
+    accent: 'magenta',
+    titles: [
+      'AI, GenAI & FinOps',
+      'Interview Prep',
+      'ALM',
+    ],
+  },
+]
+
+const TITLE_TO_GROUP = {}
+for (const tab of DIRECTORY_TABS) {
+  if (!tab.titles) continue
+  for (const t of tab.titles) TITLE_TO_GROUP[t] = tab.id
+}
+
+// Map homepage feature titles to config CATEGORY_META labels for exact dynamic sheet counts.
+const FEATURE_TO_COUNT_LABEL = {
+  'Cloud': 'Cloud Services',
+  'Security': 'Security & Compliance',
+  'ALM': 'Application Lifecycle Mgmt',
+}
+
+const activeTab = ref('all')
 const query = ref('')
-const trackListRef = ref(null)
 const searchInputRef = ref(null)
-const tabRefs = ref([])
-
-const indicatorStyle = ref({
-  transform: 'translate3d(0, 0, 0)',
-  width: '0px',
-  opacity: 0,
-})
-
-let resizeObserver = null
-let hasInitializedGrid = false
-let gridRoot = null
-let spotlightRaf = 0
-let pendingPointer = null
 
 const features = computed(() =>
   Array.isArray(frontmatter.value?.features) ? frontmatter.value.features : []
 )
 
-const filtered = computed(() =>
-  filterCategories(features.value, {
-    track: activeTrack.value,
-    query: query.value,
-  })
-)
+const categoryCounts = computed(() => theme.value?.categoryCounts || {})
+const totalSheets = computed(() => theme.value?.totalSheets || 162)
 
-const activeTrackAccent = computed(() => {
-  const found = TRACKS.find((t) => t.id === activeTrack.value)
-  return found?.accent || 'spectrum'
+function getSheetCount(title) {
+  const counts = categoryCounts.value
+  const label = FEATURE_TO_COUNT_LABEL[title] || title
+  return counts[label] || counts[title] || 0
+}
+
+function getTabSheetCount(tabId) {
+  if (tabId === 'all') return features.value.reduce((acc, f) => acc + getSheetCount(f.title), 0) || totalSheets.value
+  const tab = DIRECTORY_TABS.find((t) => t.id === tabId)
+  if (!tab?.titles) return 0
+  return tab.titles.reduce((acc, title) => acc + getSheetCount(title), 0)
+}
+
+const filtered = computed(() => {
+  const q = query.value.trim().toLowerCase()
+  const terms = q ? q.split(/\s+/).filter(Boolean) : []
+  return features.value.map((item, index) => {
+    const groupId = TITLE_TO_GROUP[item.title] || 'core-cloud'
+    const tabMatches = activeTab.value === 'all' || groupId === activeTab.value
+    if (!tabMatches) return { index, visible: false, groupId, sheetCount: getSheetCount(item.title) }
+
+    if (!terms.length) return { index, visible: true, groupId, sheetCount: getSheetCount(item.title) }
+
+    const meta = CATEGORY_CATALOG.find((entry) => entry.title === item.title)
+    const haystack = `${item.title || ''} ${item.details || ''} ${meta?.keywords || ''}`.toLowerCase()
+    const visible = terms.every((term) => haystack.includes(term))
+    return { index, visible, groupId, sheetCount: getSheetCount(item.title) }
+  })
 })
 
-const visibleCount = computed(() => countVisible(filtered.value))
+const visibleCount = computed(() => filtered.value.filter((f) => f.visible).length)
 const totalCount = computed(() => features.value.length)
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  )
-}
-
-function updateIndicator() {
-  const container = trackListRef.value
-  const activeIndex = TRACKS.findIndex((t) => t.id === activeTrack.value)
-  const activeEl = tabRefs.value[activeIndex]
-  if (!container || !activeEl) return
-
-  const left = activeEl.offsetLeft
-  const width = activeEl.offsetWidth
-
-  indicatorStyle.value = {
-    transform: `translate3d(${left}px, 0, 0)`,
-    width: `${width}px`,
-    opacity: 1,
-  }
-}
-
-function flushSpotlight() {
-  spotlightRaf = 0
-  if (!pendingPointer) return
-  const { card, clientX, clientY } = pendingPointer
-  pendingPointer = null
-  const rect = card.getBoundingClientRect()
-  if (!rect.width || !rect.height) return
-  const x = ((clientX - rect.left) / rect.width) * 100
-  const y = ((clientY - rect.top) / rect.height) * 100
-  card.style.setProperty('--mx', `${x.toFixed(1)}%`)
-  card.style.setProperty('--my', `${y.toFixed(1)}%`)
-}
-
-function onGridPointerMove(e) {
-  const card = e.target?.closest?.('.VPFeature')
-  if (!card) return
-  pendingPointer = { card, clientX: e.clientX, clientY: e.clientY }
-  if (!spotlightRaf && typeof window !== 'undefined') {
-    spotlightRaf = window.requestAnimationFrame(flushSpotlight)
-  }
-}
-
-function bindCardSpotlights() {
-  if (typeof document === 'undefined' || prefersReducedMotion()) return
-  unbindCardSpotlights()
-  gridRoot = document.querySelector('.VPHome .VPFeatures .items')
-  if (gridRoot) {
-    gridRoot.addEventListener('pointermove', onGridPointerMove, { passive: true })
-  }
-}
-
-function unbindCardSpotlights() {
-  if (gridRoot) {
-    gridRoot.removeEventListener('pointermove', onGridPointerMove)
-    gridRoot = null
-  }
-  if (spotlightRaf && typeof window !== 'undefined') {
-    window.cancelAnimationFrame(spotlightRaf)
-    spotlightRaf = 0
-  }
-  pendingPointer = null
-}
-
-function syncFeatureGrid(animate = false) {
+function syncFeatureGrid() {
   if (typeof document === 'undefined') return
   const cards = Array.from(document.querySelectorAll('.VPHome .VPFeatures .items > .item'))
   if (!cards.length) return
 
-  const shouldAnimate = animate && hasInitializedGrid && !prefersReducedMotion()
-  const prevRects = new Map()
-  const wasVisible = new Set()
-
-  if (shouldAnimate) {
-    cards.forEach((el) => {
-      if (!el.classList.contains('is-filtered-out')) {
-        wasVisible.add(el)
-        prevRects.set(el, el.getBoundingClientRect())
-      }
-    })
-  }
-
-  let visibleOrder = 0
-  filtered.value.forEach(({ index, visible, track }) => {
+  filtered.value.forEach(({ index, visible, groupId, sheetCount }) => {
     const el = cards[index]
     if (!el) return
-    el.dataset.track = track || 'core'
+    el.dataset.track = groupId
     el.classList.toggle('is-filtered-out', !visible)
-    if (visible) {
-      el.removeAttribute('aria-hidden')
-      el.style.setProperty('--card-order', String(Math.min(visibleOrder, 12)))
-      visibleOrder += 1
-    } else {
-      el.setAttribute('aria-hidden', 'true')
+    if (visible) el.removeAttribute('aria-hidden')
+    else el.setAttribute('aria-hidden', 'true')
+
+    const box = el.querySelector('.VPFeature .box')
+    if (box && sheetCount > 0) {
+      el.dataset.sheetCount = String(sheetCount)
+      box.setAttribute('data-count-label', `${sheetCount} ${sheetCount === 1 ? 'sheet' : 'sheets'}`)
     }
   })
-
-  if (shouldAnimate) {
-    const lastRects = new Map()
-    cards.forEach((el) => {
-      if (!el.classList.contains('is-filtered-out') && wasVisible.has(el)) {
-        lastRects.set(el, el.getBoundingClientRect())
-      }
-    })
-
-    cards.forEach((el) => {
-      if (el.classList.contains('is-filtered-out')) return
-
-      if (wasVisible.has(el)) {
-        const first = prevRects.get(el)
-        const last = lastRects.get(el)
-        if (!first || !last) return
-        const dx = first.left - last.left
-        const dy = first.top - last.top
-        if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
-          el.animate(
-            [
-              { transform: `translate3d(${dx}px, ${dy}px, 0)` },
-              { transform: 'translate3d(0, 0, 0)' },
-            ],
-            {
-              duration: 360,
-              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            }
-          )
-        }
-      } else {
-        const order = Number(el.style.getPropertyValue('--card-order') || 0)
-        el.animate(
-          [
-            { opacity: 0, transform: 'translate3d(0, 14px, 0) scale(0.96)' },
-            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-          ],
-          {
-            duration: 340,
-            delay: Math.min(order * 26, 200),
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            fill: 'backwards',
-          }
-        )
-      }
-    })
-  }
-  hasInitializedGrid = true
-}
-
-function selectTrack(trackId) {
-  activeTrack.value = trackId
 }
 
 function resetFilters() {
-  activeTrack.value = 'all'
+  activeTab.value = 'all'
   query.value = ''
 }
 
@@ -212,42 +159,22 @@ function onGlobalKeydown(e) {
       searchInputRef.value.focus()
     }
   } else if (e.key === 'Escape' && document.activeElement === searchInputRef.value) {
-    if (query.value) {
-      query.value = ''
-    } else {
-      searchInputRef.value.blur()
-    }
+    if (query.value) query.value = ''
+    else searchInputRef.value.blur()
   }
 }
 
-watch([activeTrack, query, features], () => {
-  nextTick(() => {
-    updateIndicator()
-    syncFeatureGrid(true)
-  })
+watch([activeTab, query, features, categoryCounts], () => {
+  nextTick(syncFeatureGrid)
 })
 
 onMounted(() => {
-  nextTick(() => {
-    updateIndicator()
-    syncFeatureGrid(false)
-    bindCardSpotlights()
-    if (typeof ResizeObserver !== 'undefined' && trackListRef.value) {
-      resizeObserver = new ResizeObserver(() => updateIndicator())
-      resizeObserver.observe(trackListRef.value)
-    }
-    window.addEventListener('resize', updateIndicator, { passive: true })
-    window.addEventListener('keydown', onGlobalKeydown)
-  })
+  nextTick(syncFeatureGrid)
+  window.addEventListener('keydown', onGlobalKeydown)
 })
 
 onBeforeUnmount(() => {
-  unbindCardSpotlights()
-  if (resizeObserver) resizeObserver.disconnect()
-  if (typeof window !== 'undefined') {
-    window.removeEventListener('resize', updateIndicator)
-    window.removeEventListener('keydown', onGlobalKeydown)
-  }
+  if (typeof window !== 'undefined') window.removeEventListener('keydown', onGlobalKeydown)
   if (typeof document === 'undefined') return
   const cards = document.querySelectorAll('.VPHome .VPFeatures .items > .item.is-filtered-out')
   cards.forEach((el) => {
@@ -269,7 +196,7 @@ onBeforeUnmount(() => {
             <span class="tabular-nums">{{ totalCount }}</span>
             <span> tracks</span>
             <span aria-hidden="true"> · </span>
-            <span>150+ cheatsheets</span>
+            <span class="tabular-nums">{{ totalSheets }} cheatsheets</span>
           </p>
         </div>
 
@@ -290,7 +217,7 @@ onBeforeUnmount(() => {
             v-model="query"
             type="search"
             class="home-explorer__input"
-            placeholder="Filter tools (YAML, Backstage, llm-d, Cilium, k8s…)"
+            placeholder="Filter tracks (systemd, Kafka, Cilium, vLLM…)"
             autocomplete="off"
             spellcheck="false"
           >
@@ -307,35 +234,24 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div
-        ref="trackListRef"
-        class="home-explorer__tracks"
-        role="tablist"
-        aria-label="Learning tracks"
-      >
-        <span
-          class="home-explorer__thumb"
-          :class="`is-${activeTrackAccent}`"
-          :style="indicatorStyle"
-          aria-hidden="true"
-        />
+      <div class="home-explorer__tracks" role="tablist" aria-label="Grouped category directories">
         <button
-          v-for="(track, idx) in TRACKS"
-          :key="track.id"
-          :ref="(el) => { if (el) tabRefs[idx] = el }"
+          v-for="tab in DIRECTORY_TABS"
+          :key="tab.id"
           type="button"
           role="tab"
           class="home-explorer__tab"
-          :class="[`is-${track.accent}`, { 'is-active': activeTrack === track.id }]"
-          :aria-selected="activeTrack === track.id"
-          @click="selectTrack(track.id)"
+          :class="[`is-${tab.accent}`, { 'is-active': activeTab === tab.id }]"
+          :aria-selected="activeTab === tab.id"
+          @click="activeTab = tab.id"
         >
-          {{ track.label }}
+          <span>{{ tab.label }}</span>
+          <span class="home-explorer__tab-count tabular-nums">{{ getTabSheetCount(tab.id) }}</span>
         </button>
       </div>
 
       <div v-if="visibleCount === 0" class="home-explorer__empty" role="status">
-        <p>No categories match “{{ query.trim() }}” in this track.</p>
+        <p>No categories match “{{ query.trim() }}” in this group.</p>
         <button type="button" class="home-explorer__reset" @click="resetFilters">
           Reset filters
         </button>

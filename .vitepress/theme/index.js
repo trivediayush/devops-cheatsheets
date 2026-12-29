@@ -1,7 +1,6 @@
 import { defineAsyncComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import { inject as injectVercelAnalytics } from '@vercel/analytics'
-import { initBotId } from 'botid/client/core'
 import Layout from './Layout.vue'
 import {
   armRouteRecovery,
@@ -16,6 +15,9 @@ import '@fontsource-variable/jetbrains-mono'
 import './custom.css'
 
 const SubnetCalculator = defineAsyncComponent(() => import('./components/SubnetCalculator.vue'))
+const CronBuilder = defineAsyncComponent(() => import('./components/CronBuilder.vue'))
+const K8sQosCalculator = defineAsyncComponent(() => import('./components/K8sQosCalculator.vue'))
+const SloBudgetCalculator = defineAsyncComponent(() => import('./components/SloBudgetCalculator.vue'))
 
 const prefetchedRoutes = new Set()
 
@@ -44,14 +46,12 @@ export default {
   Layout,
   enhanceApp({ app, router }) {
     app.component('SubnetCalculator', SubnetCalculator)
+    app.component('CronBuilder', CronBuilder)
+    app.component('K8sQosCalculator', K8sQosCalculator)
+    app.component('SloBudgetCalculator', SloBudgetCalculator)
 
     if (typeof window !== 'undefined') {
       injectVercelAnalytics({ framework: 'vitepress' })
-      initBotId({
-        protect: [
-          { path: '/api/*', method: '*' },
-        ],
-      })
     }
 
     if (typeof window !== 'undefined' && router) {

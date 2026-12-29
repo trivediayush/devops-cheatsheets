@@ -203,6 +203,11 @@ const sidebar = groups.map(g => {
   }
 })
 
+const categoryCounts = Object.fromEntries(
+  groups.map(g => [CATEGORY_META[g.dir]?.label ?? titleFrom(g.dir + '.md'), g.files.length])
+)
+const totalSheets = groups.reduce((acc, g) => acc + g.files.length, 0)
+
 const nav = [
   { text: 'Home', link: '/' },
   {
@@ -216,7 +221,7 @@ const nav = [
     }),
   },
   { text: 'Interview Prep', link: `/Interview-Prep/${(groups.find(g => g.dir === 'Interview-Prep')?.files[0] ?? 'README').replace(/\.md$/, '')}` },
-  { text: 'Practice', link: 'https://practice.atrivedi.online/' },
+  { text: 'Visual Course', link: 'https://built-to-orchestrate.vercel.app/' },
   { text: 'About', link: '/about' },
 ]
 
@@ -326,10 +331,11 @@ export default defineConfig({
   title: 'DevOps Cheatsheets',
   titleTemplate: ':title | DevOps Cheatsheets',
   description: 'Free DevOps cheatsheets for Docker, Kubernetes, CI/CD, cloud, security, monitoring, SRE, and platform engineering.',
+  appearance: false,
   ...(siteUrl ? { sitemap: { hostname: siteUrl } } : {}),
   lang: 'en-US',
   cleanUrls: true,
-  lastUpdated: false,
+  lastUpdated: true,
   ignoreDeadLinks: false,
   // Keep repository administration documents out of the public documentation site.
   // Tool-specific *-README.md sheets remain included as regular content pages.
@@ -341,9 +347,9 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' }],
     ['link', { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/favicon-192.png' }],
-    ['meta', { name: 'theme-color', content: '#f7f8fa', media: '(prefers-color-scheme: light)' }],
-    ['meta', { name: 'theme-color', content: '#0e1117', media: '(prefers-color-scheme: dark)' }],
-    ['meta', { name: 'color-scheme', content: 'light dark' }],
+    ['link', { rel: 'alternate', type: 'text/plain', href: 'https://devops.atrivedi.online/llms.txt' }],
+    ['meta', { name: 'theme-color', content: '#FAFAFB' }],
+    ['meta', { name: 'color-scheme', content: 'light' }],
     ['meta', { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }],
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0' }],
     ['meta', { property: 'og:image', content: '/brand-preview.png' }],
@@ -451,12 +457,73 @@ export default defineConfig({
   buildEnd(siteConfig) {
     const outputDirectory = path.resolve(siteConfig.outDir)
     fs.mkdirSync(outputDirectory, { recursive: true })
-    const lines = ['User-agent: *', 'Allow: /']
-    if (siteUrl) lines.push(`Sitemap: ${siteUrl}/sitemap.xml`)
-    fs.writeFileSync(path.join(outputDirectory, 'robots.txt'), `${lines.join('\n')}\n`)
+    const base = siteUrl || 'https://devops.atrivedi.online'
+
+    // 1. robots.txt
+    const robotLines = ['User-agent: *', 'Allow: /', `Sitemap: ${base}/sitemap.xml`]
+    fs.writeFileSync(path.join(outputDirectory, 'robots.txt'), `${robotLines.join('\n')}\n`)
+
+    // 2. llms.txt & llms-full.txt (structured index + full context bundle for LLMs/Cursor/Claude)
+    const llmsLines = [
+      '# DevOps Cheatsheets',
+      '',
+      `> ${totalSheets} open-source command-and-concept cheatsheets across ${groups.length} domains for DevOps, Platform, SRE, Cloud, Security & AI-Infra engineers — plus 4 interactive browser calculators and custom production outage diagrams.`,
+      '',
+      `- Site: ${base}/`,
+      '- Repository: https://github.com/trivediayush/devops-cheatsheets',
+      '- Visual Interactive Course: https://built-to-orchestrate.vercel.app/',
+      `- Full Context Dump: ${base}/llms-full.txt`,
+      '',
+      '## Interactive Calculators',
+      `- [IPv4 Subnet Calculator](${base}/Cloud/VPC-Subnets-and-IPv4): CIDR math, usable hosts, AWS VPC reserved IPs.`,
+      `- [Cron Expression Builder](${base}/Fundamentals/Cron): 5-field editor, plain-English translation, next 5 UTC runs.`,
+      `- [K8s QoS & Requests Checker](${base}/Kubernetes/Kubernetes-Production-Ops): QoS class, OOM eviction & CFS throttling checks, YAML snippet.`,
+      `- [SLO Burn-Rate Calculator](${base}/SRE/SLIs-SLOs-and-Error-Budgets): Error budget downtime, MWMBR burn-rate alerts, Prometheus & Sloth YAML.`,
+      '',
+    ]
+
+    const fullChunks = [
+      '# DevOps Cheatsheets — Full Reference Bundle',
+      '',
+      `> Generated from ${totalSheets} guides across ${groups.length} categories (${base}/).`,
+      '',
+    ]
+
+    for (const group of groups) {
+      const meta = CATEGORY_META[group.dir] ?? { label: titleFrom(group.dir + '.md') }
+      llmsLines.push(`## ${meta.label} (${group.files.length})`)
+      llmsLines.push('')
+      for (const file of group.files) {
+        const relPath = `${group.dir}/${file}`
+        const title = titleFrom(file)
+        const url = `${base}/${group.dir}/${file.replace(/\.md$/, '')}`
+        const intro = trimDescription(extractIntro(relPath) || `${meta.label} practical commands and production guide.`, 140)
+        llmsLines.push(`- [${title}](${url}): ${intro}`)
+
+        try {
+          const raw = fs.readFileSync(path.join(srcDir, relPath), 'utf8')
+            .replace(/^---\s*\n[\s\S]*?\n---\s*\n/, '')
+            .replace(/<[A-Z][A-Za-z0-9]*\s*\/>/g, '')
+            .trim()
+          fullChunks.push(`\n---\n\n# [${meta.label}] ${title}\nSource: ${url}\n\n${raw}\n`)
+        } catch {
+          // Skip unreadable files without breaking build.
+        }
+      }
+      llmsLines.push('')
+    }
+
+    llmsLines.push('## About & Meta')
+    llmsLines.push('')
+    llmsLines.push(`- [About DevOps Cheatsheets](${base}/about): Project mission, architecture, and how to contribute.`)
+    llmsLines.push('')
+
+    fs.writeFileSync(path.join(outputDirectory, 'llms.txt'), `${llmsLines.join('\n')}\n`)
+    fs.writeFileSync(path.join(outputDirectory, 'llms-full.txt'), `${fullChunks.join('\n')}\n`)
   },
 
   markdown: {
+    theme: 'vitesse-light',
     languages: ['hcl', 'terraform', 'nix'],
     languageAlias: { cfg: 'ini', promql: 'js', logql: 'js', logsql: 'txt', traceql: 'js', rego: 'js', redis: 'bash', cron: 'bash' },
     config: (md) => {
@@ -479,10 +546,19 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: { light: '/favicon.svg', dark: '/favicon-dark.svg', alt: 'DevOps Cheatsheets' },
+    logo: { src: '/favicon.svg', alt: 'DevOps Cheatsheets' },
     nav,
     sidebar,
+    categoryCounts,
+    totalSheets,
     outline: { level: [2, 3], label: 'On this page' },
+    editLink: {
+      pattern: 'https://github.com/trivediayush/devops-cheatsheets/edit/main/:path',
+      text: 'Suggest an edit or PR on GitHub',
+    },
+    lastUpdated: {
+      text: 'Last updated',
+    },
     search: {
       provider: 'local',
       options: {
@@ -492,13 +568,12 @@ export default defineConfig({
     },
     docFooter: { prev: '← Prev', next: 'Next →' },
     footer: {
-      message: 'DevOps Tools Cheatsheet Collection — built by <a href="https://github.com/trivediayush" target="_blank" rel="noopener">@trivediayush</a> · Hands-on practice labs at <a href="https://practice.atrivedi.online/" target="_blank" rel="noopener">practice.atrivedi.online</a>',
+      message: 'DevOps Cheatsheets v2.0.0 — open-source by <a href="https://github.com/trivediayush" target="_blank" rel="noopener">@trivediayush</a> · <a href="https://built-to-orchestrate.vercel.app/" target="_blank" rel="noopener">Visual Interactive Course ↗</a> · <a href="/llms.txt" target="_blank" rel="noopener">llms.txt</a>',
     },
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/trivediayush' },
+      { icon: 'github', link: 'https://github.com/trivediayush/devops-cheatsheets' },
     ],
     returnToTopLabel: 'Back to top',
-    darkModeSwitchLabel: 'Theme',
     sidebarMenuLabel: 'Categories',
     outlineTitle: 'On this page',
   },
