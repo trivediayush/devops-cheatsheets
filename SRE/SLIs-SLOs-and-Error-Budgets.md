@@ -79,6 +79,8 @@ For a 99.9% SLO (error budget = 0.001):
 
 > **Why the Short Window?** Requiring *both* the long window (`1h`) AND short window (`5m`) to exceed the burn rate guarantees the alert auto-resolves within 5 minutes once you roll back — eliminating zombie pages!
 
+<SloBudgetCalculator />
+
 ### Copy-Ready Prometheus Recording & Alerting Rules (99.9% SLO)
 
 ```yaml

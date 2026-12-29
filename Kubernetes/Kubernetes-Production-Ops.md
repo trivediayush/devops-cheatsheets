@@ -69,6 +69,8 @@ startupProbe:      # slow-starting apps — liveness ignored until this passes
 kubectl get pod <p> -o jsonpath='{.status.qosClass}'
 ```
 
+<K8sQosCalculator />
+
 ---
 
 ## **3. Storage — PV/PVC/StorageClass**

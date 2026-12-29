@@ -1,24 +1,24 @@
 ---
 layout: home
+titleTemplate: false
 
 hero:
   name: DevOps Cheatsheets
   text: Every tool. Every level. Interview-ready.
-  tagline: 150+ command-and-concept cheatsheets for DevOps, Platform, SRE & AI Infra Engineers — from Linux, YAML, PostgreSQL, Redis, Supabase & Firebase to Kubernetes, Backstage, Crossplane, Cilium eBPF, HolmesGPT AIOps, Gateway API Inference (llm-d), and GPU clusters. Press Ctrl+K to search anything.
-  image:
-    light: /hero-light.svg
-    dark: /hero-dark.svg
-    alt: DevOps Cheatsheets workflow and command reference overview
+  tagline: 162 practical command-and-concept cheatsheets across 21 tracks — from Linux, systemd, OpenSSL, FastAPI, Boto3 & Kafka to Kubernetes, Cilium eBPF, OpenTelemetry, SLO burn rates, and GPU/LLM inference. Plus 4 interactive calculators and war-room outage diagrams.
   actions:
     - theme: brand
-      text: Interview Prep
-      link: /Interview-Prep/Fresher-0-to-1-Years
+      text: Browse 162 Cheatsheets
+      link: /Kubernetes/Kubernetes-Production-Ops
     - theme: alt
-      text: Practice Labs ↗
-      link: https://practice.atrivedi.online/
+      text: War-Room Outage Playbooks
+      link: /Edge-Scenarios/Production-Outage-Scenarios
     - theme: alt
-      text: Browse All
-      link: /Platform-Engineering/Platform-Engineering-and-IDP
+      text: Interview Prep (0–5+ Yrs)
+      link: /Interview-Prep/Platform-and-SRE-System-Design
+    - theme: alt
+      text: Visual Interactive Course ↗
+      link: https://built-to-orchestrate.vercel.app/
 
 features:
   - icon:

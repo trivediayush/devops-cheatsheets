@@ -2,6 +2,8 @@
 
 Schedule recurring commands on Unix-like systems with cron.
 
+<CronBuilder />
+
 ## Basic Format
 
 A user crontab entry has five time fields followed by the command:
