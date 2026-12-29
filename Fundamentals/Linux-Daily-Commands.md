@@ -234,6 +234,27 @@ flock -n /tmp/job.lock /opt/sync.sh
 setpriv --reuid=nobody --regid=nogroup --clear-groups id
 # send SIGTERM at 30s, escalate to SIGKILL 5s later
 timeout --kill-after=5s 30s ./flaky-cmd
+
+# sudo redirection gotchas (no `sudo su` needed!)
+# WRONG: sudo echo 3 > /proc/sys/vm/drop_caches  (shell opens '>' as you!)
+# RIGHT: pipe into `sudo tee` (writes as root; >/dev/null hides echo)
+sync && echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null
+echo "127.0.0.1 app.local" | sudo tee -a /etc/hosts  # append safely
+sudo sh -c 'echo 1 > /proc/sys/vm/drop_caches'  # when writing multiple files
+sudoedit /etc/nginx/nginx.conf  # edit root files safely in YOUR $EDITOR
+sudo !!  # re-run the previous command with sudo
+sudo -u postgres -H psql  # run command as service user with its own $HOME
+sudo -v && sudo -l  # refresh cached ticket & list allowed sudo commands
+
+# Rare hardware, memory & process life-savers
+: | sudo tee /var/log/huge.log >/dev/null  # zero root-owned log safely
+sudo dmesg -T --level=err,crit,alert,emerg  # only real kernel emergencies
+# Force Linux to detect a newly resized block volume without rebooting
+echo 1 | sudo tee /sys/class/block/nvme0n1/device/rescan >/dev/null
+# Show exact mount options, source & filesystem for any path
+findmnt -T /var/lib/docker
+# Copy/create a file atomically with exact owner & mode in one step
+sudo install -o root -g root -m 600 secret.env /etc/app/secret.env
 ```
 
 > [!WARNING]

@@ -355,6 +355,27 @@ bash -n deploy.sh  # syntax-check without executing a single line
 compgen -v | grep ^AWS_
 # show aliases, functions, AND binary paths shadowing a command
 type -a docker
+
+# Rare sudo, redirection, history & FD power tricks
+# Why `sudo echo 1 > /proc/...` fails: '>' runs BEFORE sudo!
+echo 1 | sudo tee /proc/sys/vm/drop_caches >/dev/null  # write as root
+echo "line" | sudo tee -a /etc/app.conf >/dev/null  # append as root
+# Duplicate one stream into two different commands (no temp file)
+cat access.log | tee >(grep -c ' 502 ' >&2) | wc -l
+# Quick non-blocking script lock via FD 200 (safe for cron)
+exec 200>/tmp/deploy.lock && flock -n 200 || exit 0
+# Detach a running foreground job cleanly so SSH exit won't SIGHUP it
+disown -h %1
+# Fully detached background run (stdin closed, stdout+stderr captured)
+nohup ./worker.sh </dev/null >/var/log/worker.log 2>&1 &
+# Interactive history speedups
+sudo !!  # re-run last command with sudo
+!$:p  # print last arg of previous cmd before executing
+^old^new^  # re-run last cmd replacing first 'old' with 'new'
+# Replace a broken command's stdout with /dev/tty inside pipelines
+read -r -p "Continue? [y/N] " ans </dev/tty
+# Prefix every command in current shell without storing secrets in history
+ HISTCONTROL=ignorespace  # leading space skips bash history!
 ```
 
 > [!TIP]
