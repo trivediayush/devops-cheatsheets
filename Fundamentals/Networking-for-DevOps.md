@@ -323,6 +323,26 @@ dig +trace +nodnssec api.example.com
 socat -d -d TCP-LISTEN:9090,fork TCP:127.0.0.1:8080
 # capture ONLY unexpected TCP RST resets in real time
 tcpdump -i any -nn 'tcp[tcpflags] & (tcp-rst) != 0'
+
+# Rare /proc/sys/net kernel tuning & zero-tool probes
+# enable IPv4 packet forwarding (NAT, VPN, Docker/K8s nodes)
+echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
+# fix asymmetric routing drops (0=off, 1=strict, 2=loose)
+echo 2 | sudo tee /proc/sys/net/ipv4/conf/all/rp_filter
+# raise listen backlog when high-RPS servers drop SYN packets
+echo 4096 | sudo tee /proc/sys/net/core/somaxconn
+# widen ephemeral port range to prevent TIME_WAIT port exhaustion
+echo "10240 65535" | sudo tee /proc/sys/net/ipv4/ip_local_port_range
+# allow safe reuse of TIME_WAIT sockets for outbound connections
+echo 1 | sudo tee /proc/sys/net/ipv4/tcp_tw_reuse
+# raise netfilter conntrack table cap during traffic spikes
+echo 262144 | sudo tee /proc/sys/net/netfilter/nf_conntrack_max
+# pure-Bash TCP port check when nc/telnet/nmap are missing
+timeout 2 bash -c '</dev/tcp/10.0.1.5/5432' && echo OPEN || echo CLOSED
+# test exact TLS/SNI against a specific backend IP (bypass DNS!)
+curl -sv --resolve api.example.com:443:10.0.1.12 https://api.example.com/
+# live per-second interface bandwidth without installing iftop
+watch -n1 'cat /proc/net/dev'
 ```
 
 ---

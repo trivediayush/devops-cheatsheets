@@ -1299,10 +1299,38 @@ dmesg -T | grep -iE 'oom|killed|xid|reset|mce'
 slabtop -o  # inspect kernel slab cache growth (dentry/inode/ext4 leaks)
 # Linux PSI (Pressure Stall Information) — exact % of stalled tasks
 cat /proc/pressure/cpu /proc/pressure/memory
+
+# /proc/sys/vm/drop_caches & why `sudo echo 1 > ...` gives Permission denied!
+# WRONG: shell opens `>` redirect BEFORE sudo runs (runs as non-root!)
+# sudo echo 1 > /proc/sys/vm/drop_caches    # -> bash: Permission denied
+# RIGHT: flush dirty pages with sync first, then write via sudo tee
+sync && echo 1 | sudo tee /proc/sys/vm/drop_caches  # free pagecache
+sync && echo 2 | sudo tee /proc/sys/vm/drop_caches  # free slab (dentry/inode)
+sync && echo 3 | sudo tee /proc/sys/vm/drop_caches  # free pagecache + slab
+echo 4 | sudo tee /proc/sys/vm/drop_caches  # silence drop_caches dmesg logs
+# Alternative without spawning sudo su:
+sudo sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'
+
+# Live kernel VM, OOM & file-limit knobs (temporary until persisted in sysctl.d)
+echo 10 | sudo tee /proc/sys/vm/swappiness  # prefer RAM over swap
+echo 0 | sudo tee /proc/sys/vm/panic_on_oom  # OOM-kill instead of panic
+# Protect a critical daemon (e.g. sshd) from OOM killer (-1000 = never kill)
+echo -1000 | sudo tee /proc/$(pgrep -o sshd)/oom_score_adj
+# Show top 10 processes most likely to be killed by the OOM killer
+for p in /proc/[0-9]*; do printf "%4s %s\n" "$(cat $p/oom_score 2>/dev/null)" "$(cat $p/comm 2>/dev/null)"; done | sort -rn | head
+cat /proc/<pid>/smaps_rollup  # true PSS (shared memory counted honestly!)
+cat /proc/<pid>/environ | tr '\0' '\n'  # live env vars of a running PID
+cat /proc/sys/fs/file-nr  # allocated / unused / max kernel file descriptors
+echo 524288 | sudo tee /proc/sys/fs/inotify/max_user_watches  # fix ENOSPC watch errs
+# Emergency disk-sync (SysRq) if shell/systemd hangs (if sysrq enabled)
+echo s | sudo tee /proc/sysrq-trigger  # sync all mounted filesystems
 ```
 
 > [!TIP]
 > `cat /proc/pressure/memory` detects memory thrashing **minutes before** the OOM killer fires — look at `some avg10` > 10% or any non-zero `full avg10`.
+
+> [!WARNING]
+> **`drop_caches` explained:** `1` drops pagecache, `2` drops reclaimable slabs (dentries & inodes), `3` drops both, and `4` does **not** free extra memory — it sets the kernel quiet flag (`fs/drop_caches.c`) so future drops stop logging `drop_caches: N` to `dmesg`. Always run `sync` first, and remember it causes a temporary I/O spike while caches refill (use it for benchmarking or brief relief, never as a cron "memory fix").
 
 ---
 

@@ -231,6 +231,17 @@ sudo iptables-save -c | grep -E 'DROP|REJECT' | head -20
 sudo nft list ruleset
 # check why a node suddenly rebooted last night
 sudo journalctl -k -b -1 | tail -50
+# brief memory-cache relief (1=pagecache, 2=slab, 3=both, 4=quiet dmesg)
+sync && echo 3 | sudo tee /proc/sys/vm/drop_caches >/dev/null
+# recover disk space from deleted-but-open log WITHOUT restarting app
+sudo lsof +L1 | head -20
+: | sudo tee /proc/<pid>/fd/<fd> >/dev/null  # instant safe truncate
+# find uninterruptible D-state processes (storage/NFS hang — unkillable!)
+ps -eo pid,stat,wchan:24,comm | awk '$2 ~ /D/'
+# confirm recent OOM kills & exact victim RSS
+sudo dmesg -T | grep -iE 'killed process|out of memory' | tail -10
+# check top memory consumers using true PSS instead of inflated RSS
+for p in /proc/[0-9]*; do echo "$(awk '/^Pss:/{print $2}' $p/smaps_rollup 2>/dev/null) $(cat $p/comm 2>/dev/null)"; done | sort -rn | head
 ```
 
 ---
